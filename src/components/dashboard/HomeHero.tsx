@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { m, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { EmptyTicket } from "./EmptyTicket";
 import { DashboardGreeting } from "./DashboardGreeting";
@@ -24,13 +23,8 @@ export type HeroEvent = {
 
 const IST = { timeZone: "Asia/Kolkata" } as const;
 const pad = (n: number) => String(n).padStart(2, "0");
-const EASE_SLEEVE = [0.22, 1, 0.36, 1] as const;
 
-/**
- * Signed-in Home hero in the Tape Room editorial system:
- * Inset rounded-24px hairline panel with full-bleed photograph, bottom scrim,
- * Gloock title bottom-left, live countdown + gold pill CTA bottom-right.
- */
+/** Signed-in Home hero: inset violet block with the next event, and a white countdown card. */
 export function HomeHero({
   e,
   mine,
@@ -47,7 +41,6 @@ export function HomeHero({
   isOrganizer?: boolean;
 }) {
   const [now, setNow] = useState<number | null>(null);
-  const reduce = useReducedMotion();
 
   useEffect(() => {
     setNow(Date.now());
@@ -93,86 +86,59 @@ export function HomeHero({
         asHeading={false}
       />
 
-      <div className="relative overflow-hidden rounded-[8px] border border-[#2E3342] bg-[#1E212B]">
-        <div className="relative min-h-[clamp(420px,60vh,620px)] overflow-hidden">
-          <m.img
-            src={e.bannerUrl || "/images/hero-hall.jpg"}
-            alt={e.title}
-            fetchPriority="high"
-            initial={reduce ? false : { scale: 1.03 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 1.1, ease: EASE_SLEEVE }}
-            className="absolute inset-0 size-full object-cover"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-[74%]"
-            style={{
-              background:
-                "linear-gradient(to top, rgba(22,24,32,0.96) 0%, rgba(22,24,32,0.58) 52%, rgba(22,24,32,0) 100%)",
-            }}
-          />
+      <div className="grid gap-8 overflow-hidden rounded-[32px] bg-violet p-6 text-white md:grid-cols-[1.25fr_1fr] md:items-center md:p-12">
+        <div className="min-w-0">
+          <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[14px] font-medium text-[#1A1033] ${live ? "bg-mint" : mine ? "bg-mint" : "bg-coral"}`}>
+            {live && <span className="size-1.5 rounded-full bg-[#0F7A4D]" aria-hidden />}
+            {live ? "Live now" : mine ? "Your pass" : "Featured"}
+          </span>
+          <h1 id="hero-title" className="mt-5 font-display text-[clamp(40px,5.4vw,72px)] leading-[0.98] tracking-[-0.02em]">
+            {e.title}
+          </h1>
+          <p className="mt-3 text-[16px] tabular-nums text-[#D9D2FF]">
+            {when}
+            {e.venueName ? `, ${e.venueName}` : ""}
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href={href} className="inline-flex h-12 items-center gap-1.5 rounded-full bg-white px-6 text-[16px] font-medium text-[#1A1033] transition-opacity duration-fast hover:opacity-90">
+              {live ? (mine ? "Show pass" : "Go now") : mine ? "Open pass" : "Claim seat"}
+              <ArrowUpRight className="size-4" aria-hidden />
+            </Link>
+            <Link href={`/events/${e.slug}`} className="inline-flex h-12 items-center rounded-full border border-white/45 px-6 text-[16px] font-medium text-white transition-colors duration-fast hover:bg-white/10">
+              Details
+            </Link>
+          </div>
+        </div>
 
-          <div className="relative z-10 flex min-h-[clamp(420px,60vh,620px)] flex-col justify-between p-6 text-[#EFEAE0] md:p-10">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="tr-meta inline-flex items-center gap-2 text-[#D4B87A]">
-                <span className="size-1.5 rounded-full bg-[#D4B87A]" aria-hidden />
-                {live ? "Live now" : mine ? "Your pass" : "Featured event"}
+        <div className="rounded-[24px] bg-white p-6 text-[#1A1033]">
+          <p className="text-[14px] text-[#5E5670]">{live ? "In progress" : mine ? "Doors open in" : "Starts in"}</p>
+          {live ? (
+            <p className="mt-1 font-display text-[64px] leading-none">Now</p>
+          ) : (
+            <p className="mt-1 flex items-baseline gap-2 tabular-nums">
+              {days !== null && days >= 1 && (
+                <>
+                  <span className="font-display text-[72px] leading-none">{days}</span>
+                  <span className="mr-3 font-display text-[28px]">{days === 1 ? "day" : "days"}</span>
+                </>
+              )}
+              <span className="text-[22px] font-medium">{hms}</span>
+            </p>
+          )}
+          <div className="mt-6 flex items-center justify-between gap-4 border-t border-[rgba(26,16,51,0.14)] pt-4">
+            {mine && e.passSerial ? (
+              <span className="min-w-0">
+                <span className="block font-display text-[24px] leading-tight">{passName(e.passSerial).name}</span>
+                <span className="block font-mono text-[13px] text-[#5E5670]">No. {passName(e.passSerial).no}</span>
               </span>
-              <span className="tr-meta text-[#EFEAE0]/80">
-                {e.feePaise > 0 ? `INR ${(e.feePaise / 100).toLocaleString("en-IN")}` : "Free"}
-                {e.registered > 0 ? ` · ${e.registered.toLocaleString("en-IN")} going` : ""}
+            ) : (
+              <span className="text-[15px] tabular-nums text-[#5E5670]">
+                {e.registered > 0 ? `${e.registered.toLocaleString("en-IN")} going` : "Be the first in"}
               </span>
-            </div>
-
-            <div className="grid grid-cols-1 items-end gap-8 md:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
-              <div>
-                <h1
-                  id="hero-title"
-                  className="font-display text-[clamp(42px,5.8vw,80px)] font-bold italic leading-[0.94] tracking-[-0.02em] text-[#EFEAE0]"
-                >
-                  {e.title}
-                </h1>
-                <p className="tr-meta mt-4 text-[#EFEAE0]/75">
-                  {when}
-                  {e.venueName ? ` · ${e.venueName}` : ""}
-                  {mine && e.passSerial ? ` · ${passName(e.passSerial).name} No. ${passName(e.passSerial).no}` : ""}
-                </p>
-              </div>
-
-              <div className="flex flex-col items-start gap-4 md:items-end md:text-right">
-                <div>
-                  <p className="tr-meta text-[#9D978C]">
-                    {live ? "In progress" : mine ? "Doors open in" : "Starts in"}
-                  </p>
-                  <p className="mt-1 font-display text-[clamp(32px,3.6vw,48px)] font-semibold italic leading-none tabular-nums text-[#EFEAE0]">
-                    {live
-                      ? "Now"
-                      : days !== null && days >= 1
-                        ? `${days}d ${hms}`
-                        : hms}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-4">
-                  <Link
-                    href={href}
-                    className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#D4B87A] px-6 text-[11px] font-medium uppercase tracking-[0.14em] text-[#161820] transition-colors hover:bg-[#E0C78E]"
-                  >
-                    <span>
-                      {live ? (mine ? "Show pass" : "Go now") : mine ? "Open pass" : "Claim seat"}
-                    </span>
-                    <ArrowUpRight className="size-4 transition-transform duration-base group-hover:translate-x-0.5" strokeWidth={1.75} aria-hidden />
-                  </Link>
-                  <Link
-                    href={`/events/${e.slug}`}
-                    className="tr-meta tr-link inline-flex min-h-[44px] items-center text-[#EFEAE0]/80 hover:text-[#D4B87A]"
-                  >
-                    Details
-                  </Link>
-                </div>
-              </div>
-            </div>
+            )}
+            <span className="shrink-0 rounded-full bg-[#ECE7DC] px-3 py-1 text-[14px] font-medium tabular-nums">
+              {e.feePaise > 0 ? `₹${(e.feePaise / 100).toLocaleString("en-IN")}` : "Free"}
+            </span>
           </div>
         </div>
       </div>

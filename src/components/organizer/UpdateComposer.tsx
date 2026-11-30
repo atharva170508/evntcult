@@ -79,13 +79,13 @@ export function UpdateComposer({ eventId, optedIn, connected }: { eventId: strin
           className="min-h-[96px]"
           placeholder={kind === "venue" ? "e.g. Moved to Hall B. Enter through Gate 3." : kind === "schedule" ? "e.g. Doors now open at 6:30 pm." : "e.g. Bring a photo ID."}
         />
-        <p className="mt-1 text-right font-mono text-[11px] tabular-nums text-ink-subtle">{body.length}/500</p>
+        <p className="mt-1 text-right tabular-nums text-[11px] text-ink-subtle">{body.length}/500</p>
       </div>
       <label className="flex cursor-pointer items-start gap-2.5 text-[13.5px] text-ink-2">
         <input type="checkbox" checked={whatsapp} onChange={(e) => setWhatsapp(e.target.checked)} className="peer sr-only" />
         <CheckMark />
         <span>
-          Also send on WhatsApp to the <span className="font-mono font-medium tabular-nums text-ink">{optedIn}</span> registered {optedIn === 1 ? "person" : "people"} who opted in
+          Also send on WhatsApp to the <span className="tabular-nums font-medium text-ink">{optedIn}</span> registered {optedIn === 1 ? "person" : "people"} who opted in
           {!connected && <span className="text-ink-muted"> (queued until WhatsApp is connected)</span>}
         </span>
       </label>

@@ -178,7 +178,7 @@ export function OnePassInteractive() {
                         <p className="truncate text-[15px] font-semibold text-ink">{ev.title}</p>
                         <p className="truncate text-[13.5px] text-ink-muted">{ev.meta}</p>
                       </div>
-                      <span className="shrink-0 font-mono text-[13px] font-medium tabular-nums text-ink-2">
+                      <span className="shrink-0 tabular-nums text-[13px] font-medium text-ink-2">
                         {ev.fee}
                       </span>
                     </m.li>

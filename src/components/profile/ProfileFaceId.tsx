@@ -54,20 +54,20 @@ export function ProfileFaceId({ initialHasFaceId, initialUpdatedAt }: ProfileFac
   }
 
   return (
-    <div className="rounded-[4px] border border-line bg-surface p-6">
+    <div className="rounded-[10px] border border-line bg-surface p-6">
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-1">
-          <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#D4B87A]">
+          <p className="flex items-center gap-1.5 text-[13px] text-violet">
             <ScanFace className="size-3.5" aria-hidden /> Photo Vault
           </p>
-          <h3 className="font-display text-[26px] italic leading-tight text-ink">Face ID Matching</h3>
+          <h3 className="font-display text-[26px] leading-tight text-ink">Face ID Matching</h3>
           <p className="text-[13.5px] leading-relaxed text-ink-muted">
             Match your photos automatically across every event gallery you attend.
           </p>
         </div>
 
         {hasFaceId && !isEditing && (
-          <span className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#D4B87A]/40 bg-[#D4B87A]/15 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#D4B87A]">
+          <span className="inline-flex items-center gap-1.5 rounded-[10px] border border-violet/40 bg-violet/15 px-2.5 py-1 text-[13px] text-violet">
             <CheckCircle2 className="size-3.5" aria-hidden /> Active
           </span>
         )}
@@ -76,15 +76,15 @@ export function ProfileFaceId({ initialHasFaceId, initialUpdatedAt }: ProfileFac
       <div className="mt-5 border-t border-line pt-4">
         {hasFaceId && !isEditing ? (
           <div className="space-y-4">
-            <div className="rounded-[4px] border border-line bg-canvas/60 p-4">
+            <div className="rounded-[10px] border border-line bg-canvas/60 p-4">
               <div className="flex items-center justify-between text-[13px]">
                 <span className="font-medium text-ink">Automatic Tagging</span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#D4B87A]">Enabled</span>
+                <span className="text-[13px] text-violet">Enabled</span>
               </div>
               {updatedAt && (
                 <div className="mt-1.5 flex items-center justify-between text-[12px] text-ink-muted">
                   <span>Configured</span>
-                  <span className="font-mono">
+                  <span className="tabular-nums">
                     {fmtDate(new Date(updatedAt), { day: "numeric", month: "short", year: "numeric" })}
                   </span>
                 </div>
@@ -92,7 +92,7 @@ export function ProfileFaceId({ initialHasFaceId, initialUpdatedAt }: ProfileFac
             </div>
 
             {syncMsg && (
-              <p className="rounded-[4px] border border-[#D4B87A]/30 bg-[#D4B87A]/10 p-2.5 text-center text-[12.5px] font-medium text-ink">
+              <p className="rounded-[10px] border border-violet/30 bg-violet/10 p-2.5 text-center text-[12.5px] font-medium text-ink">
                 {syncMsg}
               </p>
             )}
@@ -102,7 +102,7 @@ export function ProfileFaceId({ initialHasFaceId, initialUpdatedAt }: ProfileFac
                 type="button"
                 disabled={syncing}
                 onClick={handleSync}
-                className="inline-flex h-10 items-center gap-1.5 rounded-[4px] bg-[#D4B87A] px-4 text-[12px] font-medium uppercase tracking-[0.1em] text-[#161820] transition-opacity hover:opacity-90 disabled:opacity-40"
+                className="inline-flex h-10 items-center gap-1.5 rounded-full bg-violet px-4 text-[13px] font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-40"
               >
                 <RefreshCw className={`size-3.5 ${syncing ? "animate-spin" : ""}`} aria-hidden />
                 Sync events
@@ -111,7 +111,7 @@ export function ProfileFaceId({ initialHasFaceId, initialUpdatedAt }: ProfileFac
               <button
                 type="button"
                 onClick={() => setIsEditing(true)}
-                className="inline-flex h-10 items-center gap-1.5 rounded-[4px] border border-line px-3.5 text-[12px] font-medium uppercase tracking-[0.1em] text-ink transition-colors hover:border-[#D4B87A]/60"
+                className="inline-flex h-10 items-center gap-1.5 rounded-full border border-line px-3.5 text-[13px] font-medium text-ink transition-colors hover:border-violet/60"
               >
                 Update selfie
               </button>
@@ -120,7 +120,7 @@ export function ProfileFaceId({ initialHasFaceId, initialUpdatedAt }: ProfileFac
                 type="button"
                 disabled={deleting}
                 onClick={handleDelete}
-                className="ml-auto inline-flex h-10 items-center gap-1.5 rounded-[4px] px-3 text-[12px] font-medium text-danger hover:bg-danger-soft disabled:opacity-40"
+                className="ml-auto inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-[12px] font-medium text-danger hover:bg-danger-soft disabled:opacity-40"
               >
                 {deleting ? <Loader2 className="size-3 animate-spin" aria-hidden /> : <Trash2 className="size-3" aria-hidden />}
                 Remove

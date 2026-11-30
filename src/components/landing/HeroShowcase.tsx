@@ -172,7 +172,7 @@ export function HeroShowcase({ qr }: { qr: string }) {
                     )}
                     style={{ background: item.accentHex }}
                   />
-                  <span className="font-mono text-[11.5px] font-medium tabular-nums text-[#9B9589]">
+                  <span className="tabular-nums text-[11.5px] font-medium text-[#9B9589]">
                     0{i + 1}
                   </span>
                   <span className="min-w-0 flex-1">
@@ -283,7 +283,7 @@ export function HeroShowcase({ qr }: { qr: string }) {
                       aria-hidden
                       className="h-[3.5px] w-full"
                       style={{
-                        background: `linear-gradient(90deg, #E7DFCE 0%, #F0D7FF ${Math.max(16, Math.min(80, tilt.mx))}%, #FFE0A3 ${Math.max(28, Math.min(92, tilt.mx + 14))}%, #E7DFCE 100%)`,
+                        background: `linear-gradient(90deg, #E7DFCE 0%, #E9E4FF ${Math.max(16, Math.min(80, tilt.mx))}%, #FFE0A3 ${Math.max(28, Math.min(92, tilt.mx + 14))}%, #E7DFCE 100%)`,
                       }}
                     />
 
@@ -333,7 +333,7 @@ export function HeroShowcase({ qr }: { qr: string }) {
 
                       <div className="relative shrink-0 rounded-[14px] bg-white p-2 shadow-[inset_0_0_0_1px_rgba(26,26,26,0.1)]">
                         <div
-                          className="size-[104px] overflow-hidden rounded-[8px] bg-white [&>svg]:size-full"
+                          className="size-[104px] overflow-hidden rounded-[16px] bg-white [&>svg]:size-full"
                           dangerouslySetInnerHTML={{ __html: qr }}
                         />
                       </div>
@@ -350,7 +350,7 @@ export function HeroShowcase({ qr }: { qr: string }) {
                           />
                         ))}
                       </div>
-                      <span className="font-mono text-[10.5px] font-medium tabular-nums text-[#666666]">
+                      <span className="tabular-nums text-[10.5px] font-medium text-[#666666]">
                         {current.serial} · {current.gate}
                       </span>
                     </div>
@@ -363,7 +363,7 @@ export function HeroShowcase({ qr }: { qr: string }) {
                   >
                     <div>
                       <div className="flex items-center justify-between border-b border-[#ECE8DD] pb-3">
-                        <span className="font-mono text-[12px] font-medium text-[#666666]">
+                        <span className="tabular-nums text-[12px] font-medium text-[#666666]">
                           {current.serial}
                         </span>
                         <span className="rounded-full bg-[#E3F3EC] px-2.5 py-0.5 text-[11px] font-semibold text-[#0B7A54]">
@@ -391,7 +391,7 @@ export function HeroShowcase({ qr }: { qr: string }) {
                       </dl>
                     </div>
                     <div className="flex items-center justify-between border-t border-[#ECE8DD] pt-3 text-[12px] text-[#666666]">
-                      <span className="font-mono font-semibold text-[#1A1A1A]">Velvet Comet</span>
+                      <span className="tabular-nums font-semibold text-[#1A1A1A]">Velvet Comet</span>
                       <button
                         type="button"
                         onClick={() => setFlipped(false)}

@@ -78,7 +78,7 @@ export function SocialPulseDemo() {
                   <Bell className="size-3.5 text-accent-ink" aria-hidden />
                   Host update
                 </span>
-                <span className="font-mono text-[11.5px] text-ink-muted tabular-nums">
+                <span className="tabular-nums text-[11.5px] text-ink-muted">
                   {sentAt ? `Sent ${sentAt}` : "Just now"}
                 </span>
               </div>

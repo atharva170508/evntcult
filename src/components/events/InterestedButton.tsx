@@ -54,7 +54,7 @@ export function InterestedButton({ slug, saved: initial, signedIn, className }: 
               <span
                 key={i}
                 className="star-spark absolute size-[5px] rounded-full"
-                style={{ background: i % 2 ? "#FFD166" : "#F0D7FF", "--a": `${i * 45}deg` } as React.CSSProperties}
+                style={{ background: i % 2 ? "#FFD166" : "#E9E4FF", "--a": `${i * 45}deg` } as React.CSSProperties}
               />
             ))}
           </span>

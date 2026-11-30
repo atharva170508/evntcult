@@ -113,7 +113,7 @@ export function LiveHeadcount({
         <div className="absolute inset-0 grid place-items-center text-center">
           <div>
             <div
-              className="font-mono text-[36px] font-medium leading-none tracking-[-0.05em] tabular-nums transition-transform duration-base ease-spring"
+              className="tabular-nums text-[36px] font-medium leading-none tracking-[-0.05em] transition-transform duration-base ease-spring"
               style={{ transform: bump ? "scale(1.06)" : "scale(1)" }}
               aria-live="polite"
             >
@@ -146,7 +146,7 @@ export function LiveHeadcount({
           ).map(([l, v]) => (
             <div key={l} className="flex flex-col-reverse px-2">
               <dt className="text-[11.5px] text-ink-muted">{l}</dt>
-              <dd className="font-mono text-[18px] font-medium tabular-nums">{v}</dd>
+              <dd className="tabular-nums text-[18px] font-medium">{v}</dd>
             </div>
           ))}
         </dl>

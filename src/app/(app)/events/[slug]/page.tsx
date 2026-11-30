@@ -196,7 +196,7 @@ export default async function EventPage({
 
   const cover = (cls: string, aspect = "aspect-square") => (
     <div
-      className={`relative ${aspect} overflow-hidden rounded-[4px] border border-line bg-sunken ${cls}`}
+      className={`relative ${aspect} overflow-hidden rounded-[24px] bg-sunken ${cls}`}
     >
       <EventArt accent={s.accent} seed={s.id} scrim={false} />
       {e.banner_url && (
@@ -222,7 +222,7 @@ export default async function EventPage({
           className="group -mx-2 mt-1.5 flex items-center gap-3 rounded-lg p-2 transition-colors duration-fast hover:bg-sunken"
         >
           <span
-            className="grid size-9 shrink-0 place-items-center rounded-[4px] border border-line bg-surface font-mono text-[12px] font-medium text-[#D4B87A]"
+            className="grid size-9 shrink-0 place-items-center rounded-[10px] border border-line bg-surface tabular-nums text-[12px] font-medium text-violet"
             aria-hidden
           >
             {initials(hostRow?.name ?? "EvntCult")}
@@ -277,7 +277,7 @@ export default async function EventPage({
               {goingInitials.map((ini, i) => (
                 <span
                   key={i}
-                  className="relative grid size-9 place-items-center rounded-full border-2 border-canvas text-[12px] font-semibold text-[#161820]"
+                  className="relative grid size-9 place-items-center rounded-full border-2 border-canvas text-[12px] font-semibold text-[#1A1033]"
                   style={{ background: AVATAR_TINTS[i % AVATAR_TINTS.length], ["--i" as string]: i }}
                   aria-hidden
                 >
@@ -387,7 +387,7 @@ export default async function EventPage({
             {e.category && (
               <Link
                 href={`/category/${e.category.toLowerCase()}`}
-                className="mt-3 flex items-center justify-between gap-3 rounded-[4px] border border-line bg-surface px-4 py-2.5 text-[13px] transition-colors duration-fast hover:border-[#D4B87A]/50"
+                className="mt-3 flex items-center justify-between gap-3 rounded-[10px] border border-line bg-surface px-4 py-2.5 text-[13px] transition-colors duration-fast hover:border-violet/50"
               >
                 <span className="text-ink-muted">
                   Featured in <strong className="font-semibold text-ink">{kind}</strong>
@@ -431,13 +431,13 @@ export default async function EventPage({
             <div className="flex items-center gap-4">
               <dt className="sr-only">When</dt>
               <span
-                className="flex w-12 shrink-0 flex-col overflow-hidden rounded-[4px] border border-line bg-surface text-center leading-none"
+                className="flex w-14 shrink-0 flex-col overflow-hidden rounded-[14px] border border-line bg-white text-center leading-none"
                 aria-hidden
               >
-                <span className="border-b border-line bg-sunken py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#D4B87A]">
+                <span className="bg-violet py-1 text-[13px] font-medium text-white">
                   {fmtDate(s.startsAt, { month: "short" })}
                 </span>
-                <span className="py-1.5 font-display text-[20px] italic tabular-nums text-ink">
+                <span className="py-1.5 font-display text-[24px] tabular-nums text-[#1A1033]">
                   {fmtDate(s.startsAt, { day: "numeric" })}
                 </span>
               </span>
@@ -526,10 +526,10 @@ export default async function EventPage({
           <section
             id="register"
             aria-labelledby="reg-h"
-            className="mt-8 scroll-mt-28 overflow-hidden rounded-[4px] border border-line bg-surface"
+            className="mt-8 scroll-mt-28 overflow-hidden rounded-[24px] border border-line bg-surface"
           >
-            <div className="flex items-center justify-between gap-3 border-b border-line bg-canvas/50 px-5 py-3">
-              <h2 id="reg-h" className="text-[14px] font-semibold text-ink">
+            <div className="flex items-center justify-between gap-3 px-5 pb-2 pt-4">
+              <h2 id="reg-h" className="font-display text-[24px] leading-none text-ink">
                 {d.isOwner
                   ? "Your event"
                   : reg?.status === "registered"
@@ -548,6 +548,16 @@ export default async function EventPage({
                 )}
               </p>
             </div>
+            {e.capacity !== null && e.capacity > 0 && (
+              <div className="px-5 pt-1" aria-hidden>
+                <div className="flex h-2.5 overflow-hidden rounded-full bg-sunken">
+                  <span
+                    className={e.taken / e.capacity >= 0.8 ? "bg-coral" : "bg-mint"}
+                    style={{ width: `${Math.min(100, (e.taken / e.capacity) * 100)}%` }}
+                  />
+                </div>
+              </div>
+            )}
             <div className="p-5">
               {!reg && !d.isOwner && canSell && (
                 <div className="mb-4 flex items-baseline justify-between gap-3">
@@ -598,7 +608,7 @@ export default async function EventPage({
                     {e.access === "code" && e.access_code ? (
                       <>
                         . Code{" "}
-                        <span className="font-mono font-medium tracking-[0.12em] text-ink">
+                        <span className="tabular-nums font-medium tracking-[0.12em] text-ink">
                           {e.access_code}
                         </span>
                       </>
@@ -891,8 +901,8 @@ export default async function EventPage({
                   className="pointer-events-none relative h-56 w-full grayscale-[35%] transition-[filter] duration-300 group-hover:grayscale-0 dark:invert dark:hue-rotate-180"
                   src={`https://www.openstreetmap.org/export/embed.html?bbox=${e.venue_lng - 0.006}%2C${e.venue_lat - 0.0035}%2C${e.venue_lng + 0.006}%2C${e.venue_lat + 0.0035}&layer=mapnik&marker=${e.venue_lat}%2C${e.venue_lng}`}
                 />
-                <span className="absolute bottom-3 right-3 inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-line bg-surface px-3 text-[12px] font-medium uppercase tracking-[0.1em] text-ink">
-                  <Navigation className="size-3.5 text-[#D4B87A]" aria-hidden /> Directions
+                <span className="absolute bottom-3 right-3 inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-[13px] font-medium text-ink">
+                  <Navigation className="size-3.5 text-violet" aria-hidden /> Directions
                 </span>
               </a>
             </section>
@@ -926,7 +936,7 @@ export default async function EventPage({
           </div>
           <Link
             href="/passes"
-            className="inline-flex h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-[4px] bg-[#D4B87A] px-5 text-[13px] font-medium uppercase tracking-[0.12em] text-[#161820] active:scale-[0.97]"
+            className="inline-flex h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-violet px-5 text-[13px] font-medium text-white active:scale-[0.97]"
           >
             <Ticket className="size-[18px]" aria-hidden /> Show pass
           </Link>
@@ -955,7 +965,7 @@ export default async function EventPage({
                 ? "#register"
                 : `/signin?next=${encodeURIComponent(`/events/${e.slug}`)}`
             }
-            className="inline-flex h-12 items-center whitespace-nowrap rounded-[4px] bg-[#D4B87A] px-6 text-[13px] font-medium uppercase tracking-[0.12em] text-[#161820]"
+            className="inline-flex h-12 items-center whitespace-nowrap rounded-full bg-violet px-6 text-[13px] font-medium text-white"
           >
             {viewer
               ? d.seatsLeft === 0
@@ -975,8 +985,8 @@ const UPDATE_LABEL: Record<string, string> = {
   update: "Update",
 };
 const AVATAR_TINTS = [
-  "#D4B87A",
-  "#EFEAE0",
+  "#4B2BD6",
+  "#F6F3EC",
   "#C7B48A",
   "#DFD5C3",
   "#B9A682",

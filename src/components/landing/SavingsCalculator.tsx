@@ -61,7 +61,7 @@ export function SavingsCalculator() {
                   <label htmlFor="calc-price" className="text-[14px] font-semibold text-ink">
                     Ticket price
                   </label>
-                  <span className="font-mono text-[16px] font-semibold tabular-nums text-ink">
+                  <span className="tabular-nums text-[16px] font-semibold text-ink">
                     ₹{inr.format(price)}
                   </span>
                 </div>
@@ -75,7 +75,7 @@ export function SavingsCalculator() {
                   onChange={(e) => setPrice(Number(e.target.value))}
                   className="mt-2.5 h-2 w-full cursor-pointer appearance-none rounded-full bg-mist accent-[#1A1A1A]"
                 />
-                <div className="mt-1 flex justify-between font-mono text-[11px] text-ink-subtle">
+                <div className="mt-1 flex justify-between tabular-nums text-[11px] text-ink-subtle">
                   <span>₹50</span>
                   <span>₹2,000</span>
                 </div>
@@ -86,7 +86,7 @@ export function SavingsCalculator() {
                   <label htmlFor="calc-guests" className="text-[14px] font-semibold text-ink">
                     Paid attendees
                   </label>
-                  <span className="font-mono text-[16px] font-semibold tabular-nums text-ink">
+                  <span className="tabular-nums text-[16px] font-semibold text-ink">
                     {inr.format(guests)}
                   </span>
                 </div>
@@ -100,7 +100,7 @@ export function SavingsCalculator() {
                   onChange={(e) => setGuests(Number(e.target.value))}
                   className="mt-2.5 h-2 w-full cursor-pointer appearance-none rounded-full bg-mist accent-[#1A1A1A]"
                 />
-                <div className="mt-1 flex justify-between font-mono text-[11px] text-ink-subtle">
+                <div className="mt-1 flex justify-between tabular-nums text-[11px] text-ink-subtle">
                   <span>20</span>
                   <span>1,000</span>
                 </div>
@@ -119,17 +119,17 @@ export function SavingsCalculator() {
               <dl className="mt-7 divide-y divide-line border-y border-line text-[14.5px]">
                 <div className="flex items-center justify-between py-3">
                   <dt className="text-ink-muted">EvntCult platform fee</dt>
-                  <dd className="font-mono font-semibold text-live">₹0 (0%)</dd>
+                  <dd className="tabular-nums font-semibold text-live">₹0 (0%)</dd>
                 </div>
                 <div className="flex items-center justify-between py-3">
                   <dt className="text-ink-muted">Typical 5% ticketing platform</dt>
-                  <dd className="font-mono font-medium text-ink-2 tabular-nums">
+                  <dd className="tabular-nums font-medium text-ink-2">
                     − ₹{inr.format(typicalFee)}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between py-3">
                   <dt className="font-semibold text-ink">Saved for your event budget</dt>
-                  <dd className="font-mono font-semibold text-ink tabular-nums">
+                  <dd className="tabular-nums font-semibold text-ink">
                     ₹{inr.format(typicalFee)}
                   </dd>
                 </div>

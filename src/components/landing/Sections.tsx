@@ -35,7 +35,7 @@ const cta =
 export function Hero() {
   const qr = qrArtSvg("https://evntcult.caliper.workers.dev", {
     ink: "#1A1A1A",
-    accent: "#E3264F",
+    accent: "#4B2BD6",
   });
   return (
     <section
@@ -491,7 +491,7 @@ export function Closing() {
       <div className="p-8 md:p-14">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-mono text-[12px] font-medium text-ink-subtle">
+            <p className="tabular-nums text-[12px] font-medium text-ink-subtle">
               ADMIT ONE · EVNTCULT CAMPUS PASS
             </p>
             <h2 className="mt-3 max-w-[14ch] font-display text-[clamp(48px,6.4vw,92px)] leading-[0.92] tracking-[-0.02em] text-ink">

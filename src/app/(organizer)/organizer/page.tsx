@@ -36,7 +36,7 @@ function EventRow({ e, draft }: { e: HomeEvent; draft?: boolean }) {
           {e.title || "Untitled event"}
         </Link>
         <p className="mt-0.5 truncate text-[12.5px] text-ink-muted">
-          <span className="font-mono">{istTime(start)}</span>
+          <span className="tabular-nums">{istTime(start)}</span>
           {", "}
           {draft ? (missing.length ? <span className="text-warn">Needs {missing.join(", ").toLowerCase()}</span> : "Ready to publish") : e.venue_status === "tba" ? "Venue TBA" : e.venue}
         </p>
@@ -50,7 +50,7 @@ function EventRow({ e, draft }: { e: HomeEvent; draft?: boolean }) {
           </Chip>
         ) : (
           <div>
-            <div className="mb-1.5 flex justify-between font-mono text-[12px] tabular-nums">
+            <div className="mb-1.5 flex justify-between tabular-nums text-[12px]">
               <span>{e.taken}</span>
               <span className="text-ink-subtle">{e.capacity === null ? "no limit" : `/ ${e.capacity}`}</span>
             </div>
@@ -58,7 +58,7 @@ function EventRow({ e, draft }: { e: HomeEvent; draft?: boolean }) {
           </div>
         )}
       </div>
-      <div className="hidden text-right font-mono text-[13px] tabular-nums md:block">{e.price_paise ? formatINR(e.price_paise) : <span className="text-live">Free</span>}</div>
+      <div className="hidden text-right tabular-nums text-[13px] md:block">{e.price_paise ? formatINR(e.price_paise) : <span className="text-live">Free</span>}</div>
       <div className="flex items-center justify-end gap-1.5">
         <span className="hidden lg:inline-flex">
           <DuplicateButton id={e.id} />
@@ -91,7 +91,7 @@ function Group({ title, count, children }: { title: string; count: number; child
     <section className="mt-10">
       <div className="mb-3 flex items-baseline gap-2.5">
         <h2 className="text-h4 font-semibold">{title}</h2>
-        <span className="font-mono text-[12px] tabular-nums text-ink-subtle">{count}</span>
+        <span className="tabular-nums text-[12px] text-ink-subtle">{count}</span>
       </div>
       <ul className="card overflow-hidden">{children}</ul>
     </section>
@@ -122,25 +122,25 @@ export default async function OrganizerHome({ searchParams }: { searchParams: Pr
   return (
     <div className="pb-12 pt-8 md:pt-10">
       {deleted && (
-        <p role="status" className="mb-6 rounded-[4px] border border-line bg-surface px-4 py-3 text-[14.5px] font-medium text-ink">
+        <p role="status" className="mb-6 rounded-[10px] border border-line bg-surface px-4 py-3 text-[14.5px] font-medium text-ink">
           Draft deleted.
         </p>
       )}
       <header className="flex flex-col gap-5 border-b border-line pb-7 sm:flex-row sm:items-end sm:justify-between">
-        <h1 className="font-display text-[clamp(42px,5.2vw,64px)] font-bold italic leading-[0.94] tracking-[-0.02em] text-ink">
-          Hosted <span className="text-[#D4B87A]">Events.</span>
+        <h1 className="font-display text-[clamp(42px,5.2vw,64px)] leading-[0.94] tracking-[-0.02em] text-ink">
+          Hosted <em>events</em>
         </h1>
         <div className="flex flex-wrap items-center gap-3">
           <Link
             href="/organizer/calendar"
-            className="tr-meta inline-flex h-11 items-center gap-2 rounded-[4px] border border-line-strong px-4 text-ink transition-colors hover:border-[#D4B87A] hover:text-[#D4B87A]"
+            className="tr-meta inline-flex h-11 items-center gap-2 rounded-full border border-line-strong px-4 text-ink transition-colors hover:border-violet hover:text-violet"
           >
             <CalendarDays className="size-3.5" aria-hidden />
             Schedule
           </Link>
           <Link
             href="/organizer/events/new"
-            className="tr-meta inline-flex h-11 items-center gap-2 rounded-[4px] bg-[#D4B87A] px-5 text-[#161820] transition-colors hover:bg-[#E0C78E]"
+            className="tr-meta inline-flex h-11 items-center gap-2 rounded-full bg-violet px-5 text-white transition-colors hover:bg-violet-hover"
           >
             <Plus className="size-3.5" strokeWidth={2.5} aria-hidden />
             New Event
@@ -148,7 +148,7 @@ export default async function OrganizerHome({ searchParams }: { searchParams: Pr
         </div>
       </header>
 
-      <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-[4px] border border-line bg-line lg:grid-cols-4">
+      <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-[10px] border border-line bg-line lg:grid-cols-4">
         {[
           { l: "Upcoming events", v: String(upcoming.length) },
           { l: "Registrations (upcoming)", v: registrations.toLocaleString("en-IN") },
@@ -157,7 +157,7 @@ export default async function OrganizerHome({ searchParams }: { searchParams: Pr
         ].map((k) => (
           <div key={k.l} className="bg-surface p-5">
             <dt className="text-[12.5px] text-ink-muted">{k.l}</dt>
-            <dd className={k.warn ? "mt-3 font-mono text-[28px] font-medium leading-none tracking-[-0.04em] tabular-nums text-warn" : "mt-3 font-mono text-[28px] font-medium leading-none tracking-[-0.04em] tabular-nums"}>{k.v}</dd>
+            <dd className={k.warn ? "mt-3 tabular-nums text-[28px] font-medium leading-none tracking-[-0.04em] text-warn" : "mt-3 tabular-nums text-[28px] font-medium leading-none tracking-[-0.04em]"}>{k.v}</dd>
           </div>
         ))}
       </dl>

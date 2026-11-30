@@ -35,7 +35,7 @@ const KIND_ICON: Record<InboxKind, typeof Bell> = {
 };
 
 const KIND_TINT: Record<InboxKind, string> = {
-  pass: "bg-[#F0D7FF]/60 text-[#5B21B6] dark:bg-[#F0D7FF]/15 dark:text-[#E9D5FF]",
+  pass: "bg-violet-soft/60 text-[#5B21B6] dark:bg-violet-soft/15 dark:text-[#E9D5FF]",
   reminder: "bg-[#FEF3C7] text-[#92400E] dark:bg-[#FEF3C7]/15 dark:text-[#FDE68A]",
   venue: "bg-[#DBEAFE] text-[#1D4ED8] dark:bg-[#DBEAFE]/15 dark:text-[#BFDBFE]",
   announcement: "bg-[#FFE4E6] text-[#BE123C] dark:bg-[#FFE4E6]/15 dark:text-[#FDA4AF]",
@@ -101,7 +101,7 @@ export function NotificationBell({ tone = "light" }: { tone?: "light" | "dark" }
       >
         <Bell className="size-[18px]" aria-hidden />
         {unread > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 grid h-[17px] min-w-[17px] place-items-center rounded-lg bg-accent px-1 font-mono text-[10px] font-medium text-white ring-2 ring-white dark:ring-canvas">
+          <span className="absolute -right-0.5 -top-0.5 grid h-[17px] min-w-[17px] place-items-center rounded-lg bg-accent px-1 tabular-nums text-[10px] font-medium text-white ring-2 ring-white dark:ring-canvas">
             {unread > 9 ? "9+" : unread}
           </span>
         )}
@@ -152,7 +152,7 @@ export function NotificationBell({ tone = "light" }: { tone?: "light" | "dark" }
                         <span className={`block text-[13.5px] leading-snug ${n.read ? "text-ink-2" : "font-medium text-ink"}`}>
                           {n.text}
                         </span>
-                        <span className="mt-1 block font-mono text-[11px] text-ink-subtle">
+                        <span className="mt-1 block tabular-nums text-[11px] text-ink-subtle">
                           {relative(new Date(n.at))}
                         </span>
                       </span>

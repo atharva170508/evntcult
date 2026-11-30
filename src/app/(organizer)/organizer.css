@@ -485,3 +485,73 @@
   .o-acc .o-section.is-open > .o-section-head::after { transform: translateY(2px) rotate(-135deg); }
   .o-sticky .o-ticket, .o-sticky .o-rail { display: none; }
 }
+
+/* ══ Halfpenny system (2026-11-30): same cream, aubergine, violet and hairlines as the rest ════ */
+.o-root {
+  --page: #F6F3EC;
+  --panel: #FFFFFF;
+  --field: #FFFFFF;
+  --sunken: #ECE7DC;
+  --hair: rgba(26, 16, 51, 0.14);
+  --hair-2: rgba(26, 16, 51, 0.08);
+  --hair-strong: rgba(26, 16, 51, 0.28);
+  --text: #1A1033;
+  --text-2: #3A3152;
+  --muted: #5E5670;
+  --dim: #5E5670;
+  --ink: #1A1033;
+  --accent: #4B2BD6;
+  --accent-ink: #3F22BF;
+  --accent-soft: #E9E4FF;
+  --ok: #0F7A4D;
+  --ok-soft: #B8F5D4;
+  --warn: #8A3A1E;
+  --warn-soft: #FFB8A3;
+  --bad: #B4232C;
+  --bad-soft: #FDE2E0;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+  --shadow-card: 0 0 0 1px rgba(26, 16, 51, 0.14);
+  --shadow-raised: 0 0 0 1px rgba(26, 16, 51, 0.14);
+  --shadow-pop: 0 0 0 1px rgba(26, 16, 51, 0.2), 0 16px 40px -20px rgba(26, 16, 51, 0.25);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dark .o-root {
+  --page: #140F24;
+  --panel: #1E1736;
+  --field: #1E1736;
+  --sunken: #282046;
+  --hair: rgba(246, 243, 236, 0.14);
+  --hair-2: rgba(246, 243, 236, 0.08);
+  --hair-strong: rgba(246, 243, 236, 0.28);
+  --text: #F6F3EC;
+  --text-2: #D9D2E6;
+  --muted: #B0A8C4;
+  --dim: #B0A8C4;
+  --ink: #F6F3EC;
+  --accent: #6A4BF0;
+  --accent-ink: #B5A6FF;
+  --accent-soft: #2D225C;
+  --ok: #78E6AA;
+  --ok-soft: #1C3C30;
+  --warn: #FFB8A3;
+  --warn-soft: #462620;
+  --bad: #FF8C8C;
+  --bad-soft: #461A1E;
+  --shadow-card: 0 0 0 1px rgba(246, 243, 236, 0.14);
+  --shadow-raised: 0 0 0 1px rgba(246, 243, 236, 0.14);
+}
+.o-title,
+.o-edit-head h1,
+.o-cal-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.o-btn { border-radius: 999px; }
+.o-btn-primary { background: var(--ink); color: var(--page); }
+.o-btn-accent { background: var(--accent); color: #FFFFFF; }
+.o-section { border-radius: var(--radius-lg); box-shadow: none; border: 1px solid var(--hair); }
+.o-chip { border-radius: 999px; }
+.o-section-n { border-radius: 999px; font-family: var(--font-sans); font-size: 13px; }

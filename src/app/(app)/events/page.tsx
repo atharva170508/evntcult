@@ -58,10 +58,8 @@ export default async function EventsPage({
 
   const chip = (active: boolean) =>
     cn(
-      "tr-meta inline-flex h-10 shrink-0 items-center gap-1.5 rounded-[4px] border px-4 transition-colors duration-fast",
-      active
-        ? "border-[#D4B87A] bg-[#D4B87A] text-[#161820]"
-        : "border-line bg-surface text-ink-muted hover:border-[#D4B87A]/50 hover:text-ink",
+      "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full px-4 text-[14px] font-medium transition-colors duration-fast",
+      active ? "bg-ink text-canvas" : "bg-sunken text-ink hover:bg-mist",
     );
 
   const nextHref = nextCursor
@@ -75,15 +73,15 @@ export default async function EventsPage({
     q.when ? WHEN[q.when].toLowerCase() : null,
   ].filter(Boolean);
 
-  const spotlight = !hasFilters && view === "grid" && events.length >= 2 ? events[0] : null;
+  const spotlight = !hasFilters && view === "grid" && events.length >= 1 ? events[0] : null;
   const gridEvents = spotlight ? events.slice(1) : events;
 
   return (
     <div className="pb-12">
       {/* Editorial Discovery Masthead */}
-      <header className="flex flex-col gap-5 pb-6 pt-8 md:flex-row md:items-end md:justify-between md:pt-10">
+      <header className="flex flex-col gap-5 pb-6 pt-6 md:flex-row md:items-end md:justify-between md:pt-10">
         <div>
-          <h1 className="font-display text-[clamp(40px,5vw,64px)] leading-[0.95] tracking-[-0.03em] text-ink">
+          <h1 className="font-display text-display-xl text-ink">
             {hasFilters && titleParts.length > 0 ? (
               <>
                 {titleParts.join(" ")} <em>events.</em>
@@ -114,14 +112,14 @@ export default async function EventsPage({
               name="q"
               defaultValue={q.q ?? ""}
               placeholder="Search events, hosts, venues…"
-              className="h-11 w-full rounded-full border border-line-strong bg-surface pl-10 pr-4 text-[14px] text-ink placeholder:text-ink-subtle focus:border-ink focus-visible:shadow-[var(--focus-field)]"
+              className="h-11 w-full rounded-full border border-line bg-surface pl-10 pr-4 text-[15px] text-ink placeholder:text-ink-subtle focus:border-violet focus-visible:shadow-[var(--focus-field)]"
             />
           </div>
         </form>
       </header>
 
       {/* Category Icon Rail */}
-      <div className="border-y border-line">
+      <div>
         <Suspense>
           <KindRail />
         </Suspense>
@@ -185,9 +183,9 @@ export default async function EventsPage({
       {spotlight && (
         <Link
           href={`/events/${spotlight.slug}`}
-          className="group mt-8 grid overflow-hidden rounded-[6px] border border-line bg-surface transition-colors hover:border-[#D4B87A]/60 md:grid-cols-[1.15fr_1fr]"
+          className="group mt-8 grid gap-2 overflow-hidden rounded-[28px] bg-violet p-2.5 text-white md:grid-cols-[1.15fr_1fr]"
         >
-          <div className="relative min-h-[240px] overflow-hidden md:min-h-[300px]" style={{ background: accentHex(spotlight.accent) }}>
+          <div className="relative min-h-[240px] overflow-hidden rounded-[20px] md:min-h-[320px]" style={{ background: accentHex(spotlight.accent) }}>
             <div className="absolute inset-0 transition-transform duration-slow ease-out group-hover:scale-[1.03]">
               {spotlight.bannerUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -197,28 +195,28 @@ export default async function EventsPage({
               )}
             </div>
           </div>
-          <div className="flex flex-col justify-between p-6 sm:p-9">
+          <div className="flex flex-col justify-between p-5 sm:p-8">
             <div>
               <div className="flex items-center justify-between gap-2">
-                <span className="tr-meta text-[#D4B87A]">Featured</span>
-                <span className="tr-meta tabular-nums text-ink">
+                <span className="rounded-full bg-mint px-3 py-1 text-[14px] font-medium text-[#1A1033]">Featured</span>
+                <span className="text-[15px] font-medium tabular-nums">
                   {spotlight.feePaise > 0 ? formatINR(spotlight.feePaise) : "Free"}
                 </span>
               </div>
-              <h2 className="mt-3 font-display text-[clamp(32px,3.6vw,48px)] font-bold italic leading-[0.95] text-ink transition-colors group-hover:text-[#D4B87A]">
+              <h2 className="mt-5 font-display text-[clamp(34px,3.8vw,52px)] leading-[0.98]">
                 {spotlight.title}
               </h2>
-              <p className="tr-meta mt-4 text-ink-muted">
-                {fmtDate(spotlight.startsAt, { weekday: "short", day: "numeric", month: "short" })} · {fmtTime(spotlight.startsAt)}
-                {spotlight.venueName ? ` · ${spotlight.venueName}` : ""}
+              <p className="mt-3 text-[16px] tabular-nums text-[#D9D2FF]">
+                {fmtDate(spotlight.startsAt, { weekday: "short", day: "numeric", month: "short" })}, {fmtTime(spotlight.startsAt)}
+                {spotlight.venueName ? `, ${spotlight.venueName}` : ""}
               </p>
             </div>
-            <div className="mt-8 flex items-center justify-between border-t border-line pt-4">
-              <span className="tr-meta text-ink-muted">
+            <div className="mt-8 flex items-center justify-between border-t border-white/20 pt-4">
+              <span className="text-[15px] tabular-nums text-[#D9D2FF]">
                 {spotlight.registered > 0 ? `${spotlight.registered.toLocaleString("en-IN")} going` : "Open"}
               </span>
-              <span className="tr-meta inline-flex items-center gap-1 text-[#D4B87A]">
-                View <ArrowUpRight className="size-3.5" aria-hidden />
+              <span className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-4 text-[14px] font-medium text-[#1A1033] transition-opacity group-hover:opacity-90">
+                View event <ArrowUpRight className="size-4" aria-hidden />
               </span>
             </div>
           </div>
@@ -227,7 +225,7 @@ export default async function EventsPage({
 
       {/* Results Grid / List / Editorial Empty State */}
       {events.length === 0 ? (
-        <div className="mt-8 rounded-[26px] border border-line-strong bg-sunken/70 p-8 text-center sm:p-12">
+        <div className="mt-8 rounded-[24px] bg-sunken p-8 text-center sm:p-12">
           <p className="font-display text-[32px] leading-tight tracking-[-0.02em] text-ink">
             {hasFilters ? "Nothing matches those filters yet." : "The board is clear."}
           </p>
@@ -240,14 +238,14 @@ export default async function EventsPage({
             {hasFilters && (
               <Link
                 href="/events"
-                className="inline-flex h-11 items-center rounded-[4px] bg-ink px-5 text-[11px] font-medium uppercase tracking-[0.14em] text-canvas transition-opacity hover:opacity-90"
+                className="inline-flex h-11 items-center rounded-full bg-ink px-5 text-[15px] font-medium text-canvas transition-opacity hover:opacity-90"
               >
                 Show all events
               </Link>
             )}
             <Link
               href={isOrganizer ? "/organizer/events/new" : "/host"}
-              className="inline-flex h-11 items-center rounded-[4px] bg-[#D4B87A] px-5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#161820] transition-colors hover:bg-[#E0C78E]"
+              className="inline-flex h-11 items-center rounded-full bg-violet px-5 text-[15px] font-medium text-white transition-colors hover:bg-violet-hover"
             >
               {isOrganizer ? "Create an event" : "Apply to host"}
             </Link>
@@ -260,7 +258,7 @@ export default async function EventsPage({
               <EventTimeline events={events} />
             </div>
           ) : (
-            <ul className="mt-7 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-10 md:gap-x-6 lg:grid-cols-3 xl:grid-cols-4">
+            <ul className="mt-7 grid grid-cols-1 gap-y-5 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
               {gridEvents.map((e) => (
                 <li key={e.id} data-peek={e.slug}>
                   <EventCard e={e} rows />
@@ -275,7 +273,7 @@ export default async function EventsPage({
         <div className="mt-14 flex flex-col items-center gap-3">
           <Link
             href={nextHref}
-            className="inline-flex h-12 items-center rounded-xl bg-ink px-7 text-[15px] font-semibold text-[#FFFEF6] transition-opacity hover:opacity-90"
+            className="inline-flex h-12 items-center rounded-full bg-ink px-7 text-[15px] font-medium text-canvas transition-opacity hover:opacity-90"
           >
             Load more events
           </Link>
@@ -283,10 +281,10 @@ export default async function EventsPage({
       )}
 
       {/* Category directory with live counts */}
-      <section aria-labelledby="discover-hubs-h" className="mt-16 border-t border-line pt-12">
+      <section aria-labelledby="discover-hubs-h" className="mt-16">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <h2 id="discover-hubs-h" className="font-display text-[32px] leading-none tracking-[-0.02em] text-ink">
-            Browse by category
+          <h2 id="discover-hubs-h" className="font-display text-display-lg text-ink">
+            Browse by <em>category</em>
           </h2>
           <Link href="/calendar" className="text-[14px] font-semibold text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink">
             Open monthly calendar
@@ -299,13 +297,13 @@ export default async function EventsPage({
               <li key={c.slug}>
                 <Link
                   href={`/category/${c.slug}`}
-                  className="group flex flex-col justify-between rounded-2xl border border-line-strong bg-surface p-4 shadow-card transition-[transform,box-shadow] duration-fast hover:-translate-y-0.5 hover:shadow-raised"
+                  className="group flex flex-col justify-between rounded-[20px] border border-line bg-surface p-4 transition-colors duration-fast hover:border-line-strong"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <span className="text-[15px] font-semibold text-ink">{c.name}</span>
+                    <span className="font-display text-[22px] leading-tight text-ink">{c.name}</span>
                     <ArrowUpRight className="size-4 text-ink-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" aria-hidden />
                   </div>
-                  <span className="mt-2 font-mono text-[12px] tabular-nums text-ink-muted">
+                  <span className="mt-3 inline-flex w-fit rounded-full bg-sunken px-2.5 py-0.5 text-[13px] tabular-nums text-ink-2">
                     {n} upcoming
                   </span>
                 </Link>

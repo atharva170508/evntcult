@@ -45,7 +45,7 @@ export function PhotoMatchCard({ match, index }: { match: PhotoMatch; index: num
             </span>
           </div>
         )}
-        <span className="absolute left-2.5 top-2.5 rounded-xl bg-white/95 px-2.5 py-1 font-mono text-[11.5px] font-medium tabular-nums text-ink shadow-[0_1px_2px_rgba(20,22,27,0.2)]">
+        <span className="absolute left-2.5 top-2.5 rounded-xl bg-white/95 px-2.5 py-1 tabular-nums text-[11.5px] font-medium text-ink shadow-[0_1px_2px_rgba(20,22,27,0.2)]">
           {pct}% Match
         </span>
       </div>

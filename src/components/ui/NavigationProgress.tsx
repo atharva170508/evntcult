@@ -78,7 +78,7 @@ export function NavigationProgress() {
       className="pointer-events-none fixed inset-x-0 top-0 z-[100] h-[2.5px] overflow-hidden print:hidden"
     >
       <div
-        className="h-full bg-[linear-gradient(90deg,#1A1A1A_0%,#E3264F_65%,#F0D7FF_100%)] transition-[width,opacity] duration-200 ease-out"
+        className="h-full bg-[linear-gradient(90deg,#1A1A1A_0%,#4B2BD6_65%,#E9E4FF_100%)] transition-[width,opacity] duration-200 ease-out"
         style={{ width: `${pct}%`, opacity: pct >= 100 ? 0 : 1 }}
       />
     </div>

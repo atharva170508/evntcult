@@ -33,7 +33,7 @@ export function HeroPassArt({ kind }: { kind: HeroArtKind }) {
             <linearGradient id="waveLine" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor="#FFE8B6" stopOpacity="0" />
               <stop offset="50%" stopColor="#FFE8B6" stopOpacity="0.65" />
-              <stop offset="100%" stopColor="#F0D7FF" stopOpacity="0" />
+              <stop offset="100%" stopColor="#E9E4FF" stopOpacity="0" />
             </linearGradient>
             <pattern id="sunDots" width="12" height="12" patternUnits="userSpaceOnUse">
               <circle cx="2" cy="2" r="0.7" fill="#FFF7E8" fillOpacity="0.16" />
@@ -63,7 +63,7 @@ export function HeroPassArt({ kind }: { kind: HeroArtKind }) {
           <path
             d="M0 162 Q 64 146, 128 158 T 256 150 T 360 158"
             fill="none"
-            stroke="#F0D7FF"
+            stroke="#E9E4FF"
             strokeOpacity="0.28"
             strokeWidth="1"
           />

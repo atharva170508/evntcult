@@ -99,13 +99,13 @@ export default async function DashboardPage({
           {live && (
             <Link
               href={`/organizer/events/${live.id}/manage`}
-              className="group flex items-center justify-between gap-4 border border-[#D4B87A]/40 bg-surface p-5 transition-colors hover:border-[#D4B87A]"
+              className="group flex items-center justify-between gap-4 border border-violet/40 bg-surface p-5 transition-colors hover:border-violet"
             >
               <span className="min-w-0">
-                <span className="tr-meta block text-[#D4B87A]">Live · {live.checkedIn}/{live.registered} checked in</span>
-                <span className="mt-1 block truncate font-display text-[24px] font-semibold italic text-ink">{live.title}</span>
+                <span className="tr-meta block text-violet">Live · {live.checkedIn}/{live.registered} checked in</span>
+                <span className="mt-1 block truncate font-display text-[24px] text-ink">{live.title}</span>
               </span>
-              <ArrowRight className="size-4 shrink-0 text-[#D4B87A] transition-transform group-hover:translate-x-1" aria-hidden />
+              <ArrowRight className="size-4 shrink-0 text-violet transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
           )}
 
@@ -131,12 +131,12 @@ export default async function DashboardPage({
 
       <section aria-labelledby="dash-cal-h" className="pt-14">
         <div className="mb-5 flex flex-wrap items-baseline justify-between gap-4 border-b border-line pb-3">
-          <h2 id="dash-cal-h" className="font-display text-[clamp(28px,3vw,40px)] font-bold italic leading-none text-ink">
+          <h2 id="dash-cal-h" className="font-display text-[clamp(28px,3vw,40px)] leading-none text-ink">
             Your Month
           </h2>
           <Link
             href="/calendar"
-            className="tr-meta tr-link inline-flex min-h-[44px] items-center gap-1 text-ink-muted hover:text-[#D4B87A]"
+            className="tr-meta tr-link inline-flex min-h-[44px] items-center gap-1 text-ink-muted hover:text-violet"
           >
             Calendar <ArrowRight className="size-3.5" aria-hidden />
           </Link>
@@ -146,12 +146,12 @@ export default async function DashboardPage({
 
       <section aria-labelledby="dash-hubs-h" className="pt-14">
         <div className="mb-2 flex flex-wrap items-baseline justify-between gap-4 border-b border-line pb-3">
-          <h2 id="dash-hubs-h" className="font-display text-[clamp(28px,3vw,40px)] font-bold italic leading-none text-ink">
+          <h2 id="dash-hubs-h" className="font-display text-[clamp(28px,3vw,40px)] leading-none text-ink">
             Explore
           </h2>
           <Link
             href="/events"
-            className="tr-meta tr-link inline-flex min-h-[44px] items-center gap-1 text-ink-muted hover:text-[#D4B87A]"
+            className="tr-meta tr-link inline-flex min-h-[44px] items-center gap-1 text-ink-muted hover:text-violet"
           >
             All events <ArrowRight className="size-3.5" aria-hidden />
           </Link>
@@ -161,12 +161,12 @@ export default async function DashboardPage({
             <li key={cat.slug} className="border-b border-line">
               <Link
                 href={`/category/${cat.slug}`}
-                className="group flex min-h-[58px] items-center justify-between gap-4 py-3.5 transition-colors hover:text-[#D4B87A]"
+                className="group flex min-h-[58px] items-center justify-between gap-4 py-3.5 transition-colors hover:text-violet"
               >
-                <span className="font-display text-[26px] font-semibold italic leading-tight text-ink transition-colors group-hover:text-[#D4B87A]">
+                <span className="font-display text-[26px] leading-tight text-ink transition-colors group-hover:text-violet">
                   {cat.name}
                 </span>
-                <ArrowRight className="size-4 shrink-0 text-[#D4B87A] transition-transform group-hover:translate-x-1" aria-hidden />
+                <ArrowRight className="size-4 shrink-0 text-violet transition-transform group-hover:translate-x-1" aria-hidden />
               </Link>
             </li>
           ))}

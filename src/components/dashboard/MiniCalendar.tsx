@@ -45,7 +45,7 @@ export function MiniCalendar({ data }: { data: Record<string, { campus: number; 
             <div key={i} className="flex flex-col items-center py-0.5" aria-label={label}>
               <span
                 className={cn(
-                  "grid size-8 place-items-center rounded-full font-mono text-[12.5px] tabular-nums",
+                  "grid size-8 place-items-center rounded-full tabular-nums text-[12.5px]",
                   isToday ? "bg-night font-medium text-white" : info ? "font-medium text-ink" : "text-ink-subtle",
                 )}
               >

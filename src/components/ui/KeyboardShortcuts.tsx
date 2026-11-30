@@ -143,7 +143,7 @@ export function KeyboardShortcuts({
           <div className="relative mx-auto mt-[14vh] w-[calc(100%-32px)] max-w-[440px] rounded-[20px] border border-line-strong bg-surface p-6 shadow-pop">
             <div className="flex items-baseline justify-between border-b border-line pb-3">
               <h2 className="font-display text-[26px] leading-none text-ink">Keyboard shortcuts</h2>
-              <span className="font-mono text-[11.5px] text-ink-muted">Esc to close</span>
+              <span className="tabular-nums text-[11.5px] text-ink-muted">Esc to close</span>
             </div>
             <ul className="mt-3 divide-y divide-line">
               {rows.map((r) => (

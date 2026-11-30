@@ -59,7 +59,7 @@ export function FirstVisitCard({
       <ol className="mt-4 grid divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         {steps.map((s) => (
           <li key={s.num} className="py-3 first:pt-0 last:pb-0 sm:px-5 sm:py-0 sm:first:pl-0 sm:last:pr-0">
-            <span className="font-mono text-[11px] font-medium text-ink-subtle">{s.num}</span>
+            <span className="tabular-nums text-[11px] font-medium text-ink-subtle">{s.num}</span>
             <p className="mt-1 text-[14.5px] font-semibold text-ink">{s.label}</p>
             <p className="mt-1 text-[13.5px] leading-relaxed text-ink-muted">{s.detail}</p>
           </li>

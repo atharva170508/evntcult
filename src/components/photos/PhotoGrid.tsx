@@ -107,7 +107,7 @@ export function PhotoGrid({ photos, canTag, canManage }: { photos: GridPhoto[]; 
                 className={cn("inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-[13.5px] font-medium transition-colors duration-fast", t.on ? "bg-ink text-white" : "text-ink-2 hover:bg-sunken")}
               >
                 {t.label}
-                <span className={cn("font-mono text-[12px] tabular-nums", t.on ? "text-white/70" : "text-ink-subtle")}>{t.n}</span>
+                <span className={cn("tabular-nums text-[12px]", t.on ? "text-white/70" : "text-ink-subtle")}>{t.n}</span>
               </button>
             ))}
           </div>
@@ -167,7 +167,7 @@ export function PhotoGrid({ photos, canTag, canManage }: { photos: GridPhoto[]; 
               <button onClick={() => setOpen((o) => (o! < list.length - 1 ? o! + 1 : 0))} aria-label="Next photo" className={iconBtn}>
                 <ChevronRight className="size-5" />
               </button>
-              <span className="px-1 font-mono text-[12.5px] tabular-nums text-white/60">
+              <span className="px-1 tabular-nums text-[12.5px] text-white/60">
                 {open! + 1} / {list.length}
               </span>
               <span className="flex-1" />

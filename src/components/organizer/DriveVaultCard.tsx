@@ -123,7 +123,7 @@ export function DriveVaultCard({
             <div className="flex min-w-0 items-center gap-2.5">
               <FolderOpen className="size-4 shrink-0 text-live" aria-hidden />
               <div className="min-w-0">
-                <p className="truncate font-mono text-[12px] font-medium text-ink">
+                <p className="truncate tabular-nums text-[12px] font-medium text-ink">
                   {folderId}
                 </p>
                 {linkedAt && (
@@ -195,7 +195,7 @@ export function DriveVaultCard({
               placeholder="https://drive.google.com/drive/folders/..."
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              className="field font-mono text-[13px]"
+              className="field tabular-nums text-[13px]"
             />
           </div>
           {error && (

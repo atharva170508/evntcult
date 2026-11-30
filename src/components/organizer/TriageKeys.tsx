@@ -160,7 +160,7 @@ export function TriageKeys({ tableId }: { tableId: string }) {
               <span>{toast.text}</span>
               {toast.undo && (
                 <button type="button" onClick={() => void undo()} className="rounded-md bg-white/15 px-2.5 py-1 text-[13px] font-semibold transition-colors duration-fast hover:bg-white/25">
-                  Undo <span className="ml-1 font-mono text-[11px] text-white/70">{mod} Z</span>
+                  Undo <span className="ml-1 tabular-nums text-[11px] text-white/70">{mod} Z</span>
                 </button>
               )}
             </m.div>

@@ -124,7 +124,7 @@ export function StatTile({
         <p className="text-[13px] font-medium text-ink-2">{label}</p>
         <Icon className="size-4 text-ink-subtle" />
       </div>
-      <p className="mt-6 truncate font-mono text-[34px] font-medium leading-none tracking-[-0.05em] tabular-nums text-ink md:text-[40px]">{value}</p>
+      <p className="mt-6 truncate tabular-nums text-[34px] font-medium leading-none tracking-[-0.05em] text-ink md:text-[40px]">{value}</p>
       {hint && <p className="mt-2 truncate text-[12.5px] text-ink-muted">{hint}</p>}
     </>
   );
@@ -181,8 +181,8 @@ export function NextUpHero({ event }: { event: NextUp }) {
             <>
               <Meter value={event.registered} max={event.capacity} className="mt-3" />
               <p className="mt-2 text-[12.5px] text-ink-muted">
-                <span className="font-mono tabular-nums text-ink">{Math.max(0, event.capacity - event.registered)}</span> spots left of{" "}
-                <span className="font-mono tabular-nums">{event.capacity}</span>
+                <span className="tabular-nums tabular-nums text-ink">{Math.max(0, event.capacity - event.registered)}</span> spots left of{" "}
+                <span className="tabular-nums tabular-nums">{event.capacity}</span>
               </p>
             </>
           )}
@@ -291,7 +291,7 @@ export function OrganizerConsole({ data }: { data: OrganizerPanel }) {
                   </p>
                 </div>
                 <div className="col-span-7 sm:col-span-4">
-                  <div className="mb-1.5 flex justify-between font-mono text-[12px] tabular-nums">
+                  <div className="mb-1.5 flex justify-between tabular-nums text-[12px]">
                     <span className="text-ink">{h.registered}</span>
                     <span className="text-ink-subtle">/ {h.capacity ?? "∞"}</span>
                   </div>
@@ -300,7 +300,7 @@ export function OrganizerConsole({ data }: { data: OrganizerPanel }) {
                 <div className="col-span-5 text-right sm:col-span-3">
                   {h.feePaise > 0 ? (
                     <>
-                      <p className="font-mono text-[13px] font-medium tabular-nums">{formatINR(h.paid * h.feePaise)}</p>
+                      <p className="tabular-nums text-[13px] font-medium">{formatINR(h.paid * h.feePaise)}</p>
                       {h.pendingPayments > 0 ? <p className="text-[12px] font-medium text-warn">{h.pendingPayments} pending</p> : <p className="text-[12px] text-ink-subtle">All settled</p>}
                     </>
                   ) : (
@@ -556,7 +556,7 @@ export function EventCard({ e }: { e: EventSummary }) {
           <div className="flex-1" />
           <div className="mt-4 flex items-center justify-between gap-2 border-t border-line pt-3.5">
             <Avatars id={e.id} count={e.registered} />
-            <span className={cn("font-mono text-[13px] font-medium tabular-nums", e.feePaise > 0 ? "text-ink" : "text-live")}>{e.feePaise > 0 ? formatINR(e.feePaise) : "Free"}</span>
+            <span className={cn("tabular-nums text-[13px] font-medium", e.feePaise > 0 ? "text-ink" : "text-live")}>{e.feePaise > 0 ? formatINR(e.feePaise) : "Free"}</span>
           </div>
         </div>
       </Link>
@@ -606,7 +606,7 @@ export function NavigatorTeaser({ next }: { next: NextUp | null }) {
           </g>
           <path d="M60 128 C 120 128, 130 110, 140 100 S 250 105, 330 54" fill="none" stroke="#222222" strokeWidth="2.5" strokeDasharray="6 6" strokeLinecap="round" />
           <circle cx="60" cy="128" r="6" fill="#FFFFFF" stroke="#222222" strokeWidth="2.5" />
-          <circle cx="330" cy="54" r="7" fill="#E3264F" stroke="#FFFFFF" strokeWidth="3" />
+          <circle cx="330" cy="54" r="7" fill="#4B2BD6" stroke="#FFFFFF" strokeWidth="3" />
         </svg>
       </div>
       <p className="mt-4 flex items-start gap-2 text-[13px] text-ink-muted">
@@ -622,7 +622,7 @@ export function UpiPending({ amountPaise }: { amountPaise: number }) {
     <div role="status" className="flex items-center gap-3 rounded-tile bg-warn-soft px-4 py-3 text-[13.5px]">
       <Clock className="size-4 shrink-0 text-warn" aria-hidden />
       <span className="text-ink-2">
-        <span className="font-mono font-medium text-warn">{formatINR(amountPaise)}</span> due, UPI payments are coming soon. Pay the organizer at the desk for now.
+        <span className="tabular-nums font-medium text-warn">{formatINR(amountPaise)}</span> due, UPI payments are coming soon. Pay the organizer at the desk for now.
       </span>
     </div>
   );

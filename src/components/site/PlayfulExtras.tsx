@@ -12,12 +12,12 @@ const AWAY_TITLES = [
 ];
 
 const STUBS = [
-  { x: 10, rot: -22, delay: 0.0, bg: "#F0D7FF", ink: "#1A1A1A", label: "VIP" },
-  { x: 24, rot: 14, delay: 0.08, bg: "#E3264F", ink: "#FFFEF6", label: "ADMIT 1" },
+  { x: 10, rot: -22, delay: 0.0, bg: "#E9E4FF", ink: "#1A1A1A", label: "VIP" },
+  { x: 24, rot: 14, delay: 0.08, bg: "#4B2BD6", ink: "#FFFEF6", label: "ADMIT 1" },
   { x: 39, rot: -11, delay: 0.04, bg: "#FFD27A", ink: "#1A1A1A", label: "BACKSTAGE" },
   { x: 54, rot: 19, delay: 0.12, bg: "#FFFEF6", ink: "#1A1A1A", label: "CULT" },
-  { x: 69, rot: -16, delay: 0.06, bg: "#F0D7FF", ink: "#1A1A1A", label: "GUEST" },
-  { x: 84, rot: 12, delay: 0.14, bg: "#E3264F", ink: "#FFFEF6", label: "PASS" },
+  { x: 69, rot: -16, delay: 0.06, bg: "#E9E4FF", ink: "#1A1A1A", label: "GUEST" },
+  { x: 84, rot: 12, delay: 0.14, bg: "#4B2BD6", ink: "#FFFEF6", label: "PASS" },
 ];
 
 /**
@@ -112,7 +112,7 @@ export function PlayfulExtras() {
               animate={{ y: "108vh", opacity: [0, 1, 1, 0], rotate: s.rot * 2.4 }}
               transition={{ duration: 1.75, delay: s.delay, ease: [0.22, 0.61, 0.36, 1] }}
               style={{ left: `${s.x}%`, backgroundColor: s.bg, color: s.ink }}
-              className="absolute top-0 inline-flex items-center rounded-[6px] border border-dashed border-ink/25 px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.08em] shadow-card"
+              className="absolute top-0 inline-flex items-center rounded-[10px] border border-dashed border-ink/25 px-2.5 py-1 tabular-nums text-[10px] font-bold tracking-[0.08em] shadow-card"
             >
               {s.label}
             </m.span>

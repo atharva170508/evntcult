@@ -138,11 +138,11 @@ export function VaultSpotlight() {
                     aria-hidden
                   >
                     <EventArt accent={item.accent} seed={`vault-${item.id}`} scrim={false} flat />
-                    <span className="absolute bottom-1.5 left-2 font-mono text-[9.5px] tracking-[0.06em] text-white/85">
+                    <span className="absolute bottom-1.5 left-2 tabular-nums text-[9.5px] tracking-[0.06em] text-white/85">
                       {item.frame}
                     </span>
                     {isHit && (
-                      <span className="paper-keep absolute right-1.5 top-1.5 inline-flex items-center gap-1 rounded-md bg-white/95 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-ink shadow-sm">
+                      <span className="paper-keep absolute right-1.5 top-1.5 inline-flex items-center gap-1 rounded-md bg-white/95 px-1.5 py-0.5 tabular-nums text-[10px] font-semibold text-ink shadow-sm">
                         <Check className="size-2.5 text-live" strokeWidth={3} />
                         Match
                       </span>

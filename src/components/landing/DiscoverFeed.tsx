@@ -1,12 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { EventArt } from "@/components/ui/EventArt";
+import { EventCard } from "./EventCard";
 import { Segmented } from "@/components/ui/Segmented";
 import { Select } from "@/components/ui/Select";
-import { formatINR } from "@/lib/money";
-import { cn, fmtDate, fmtTime } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import type { EventSummary } from "@/lib/data/types";
 
 type Kind = "all" | "tech" | "sports" | "party" | "learn";
@@ -89,12 +87,9 @@ export function DiscoverFeed({ events }: { events: Ev[] }) {
 
   return (
     <section aria-labelledby="discover-h" className="pt-14">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
-        <h2
-          id="discover-h"
-          className="font-display text-[clamp(34px,4vw,52px)] font-bold italic leading-none text-ink"
-        >
-          Discover.
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h2 id="discover-h" className="font-display text-display-lg text-ink">
+          Discover <em>more</em>
         </h2>
         <p className="tr-meta text-ink-muted" aria-live="polite">
           {shown.length} {shown.length === 1 ? "event" : "events"}
@@ -152,11 +147,11 @@ export function DiscoverFeed({ events }: { events: Ev[] }) {
       </div>
 
       {shown.length === 0 ? (
-        <div className="mt-6 border-y border-line py-12 text-center">
-          <p className="font-display text-[26px] italic text-ink">No matching events.</p>
+        <div className="mt-6 rounded-[24px] bg-sunken px-6 py-12 text-center">
+          <p className="font-display text-[26px] text-ink">No matching events.</p>
           <button
             type="button"
-            className="tr-meta tr-link mt-3 text-[#D4B87A]"
+            className="mt-4 inline-flex h-10 items-center rounded-full bg-ink px-5 text-[14px] font-medium text-canvas"
             onClick={() => (setKind("all"), setWhen("any"), setPrice("any"))}
           >
             Reset filters
@@ -165,7 +160,7 @@ export function DiscoverFeed({ events }: { events: Ev[] }) {
       ) : (
         <ul
           key={`${kind}-${sort}-${when}-${price}`}
-          className="mt-7 grid grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
         >
           {shown.slice(0, limit).map((e, i) => (
             <li key={e.id} className={cn(changed && "feed-in")} style={changed ? { animationDelay: `${Math.min(i, 8) * 35}ms` } : undefined}>
@@ -180,7 +175,7 @@ export function DiscoverFeed({ events }: { events: Ev[] }) {
           <button
             type="button"
             onClick={() => setLimit((l) => l + 8)}
-            className="tr-meta inline-flex h-11 items-center rounded-[4px] border border-line-strong px-6 text-ink transition-colors hover:border-[#D4B87A] hover:text-[#D4B87A]"
+            className="inline-flex h-11 items-center rounded-full border border-ink/20 px-6 text-[15px] font-medium text-ink transition-colors hover:bg-sunken"
           >
             Load more
           </button>
@@ -191,41 +186,5 @@ export function DiscoverFeed({ events }: { events: Ev[] }) {
 }
 
 function FeedCard({ e }: { e: Ev & { s: Date; en: Date } }) {
-  const live = +e.s <= Date.now() && Date.now() < +e.en;
-
-  return (
-    <Link href={`/events/${e.slug}`} className="group block">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[4px] border border-line bg-surface">
-        <div className="absolute inset-0 transition-transform duration-slow ease-out group-hover:scale-[1.03]">
-          {e.bannerUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={e.bannerUrl} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
-          ) : (
-            <EventArt accent={e.accent} seed={e.id} scrim={false} />
-          )}
-        </div>
-        <span className="tr-meta absolute right-2.5 top-2.5 z-[2] rounded-[3px] bg-[#161820]/90 px-2.5 py-1 text-[#D4B87A]">
-          {e.feePaise ? formatINR(e.feePaise) : "Free"}
-        </span>
-        {live && (
-          <span className="tr-meta absolute left-2.5 top-2.5 z-[2] inline-flex items-center gap-1.5 rounded-[3px] bg-[#161820]/90 px-2.5 py-1 text-[#EFEAE0]">
-            <span className="size-1.5 rounded-full bg-[#D4B87A]" aria-hidden />
-            Live
-          </span>
-        )}
-      </div>
-
-      <div className="pt-3.5">
-        <p className="tr-meta text-ink-muted">
-          {fmtDate(e.s, { weekday: "short", day: "numeric", month: "short" })} · {fmtTime(e.s)}
-        </p>
-        <h3 className="mt-1 line-clamp-2 font-display text-[24px] font-semibold italic leading-[1.08] text-ink transition-colors group-hover:text-[#D4B87A]">
-          {e.title}
-        </h3>
-        <p className="mt-1 truncate text-[13.5px] font-light text-ink-muted">
-          {e.venueName ?? "Venue TBA"}
-        </p>
-      </div>
-    </Link>
-  );
+  return <EventCard e={{ ...e, startsAt: e.s, endsAt: e.en }} />;
 }

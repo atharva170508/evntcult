@@ -74,7 +74,7 @@ export function SubscribeTopicButton({
       )}
       <span>{subscribed ? "Subscribed" : "Subscribe"}</span>
       {count > 0 && (
-        <span className="ml-0.5 rounded-md bg-ink/10 px-1.5 py-0.5 font-mono text-[12px] tabular-nums">
+        <span className="ml-0.5 rounded-md bg-ink/10 px-1.5 py-0.5 tabular-nums text-[12px]">
           <Odometer value={count} />
         </span>
       )}

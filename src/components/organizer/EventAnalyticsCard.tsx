@@ -356,7 +356,7 @@ function FeedbackBlock({ f }: { f: EventAnalytics["feedback"] }) {
       {f.notes.length > 0 && (
         <ul className="mt-4 space-y-3">
           {f.notes.map((n, i) => (
-            <li key={i} className="border-l-2 pl-3" style={{ borderColor: "#F0D7FF" }}>
+            <li key={i} className="border-l-2 pl-3" style={{ borderColor: "#E9E4FF" }}>
               <p className="text-[14px] leading-relaxed text-ink-2">{n.comment}</p>
               <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 {n.name}, {n.rating} of 5

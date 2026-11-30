@@ -10,7 +10,7 @@ export default function NotFound() {
         <LogoWordmark className="text-[23px]" />
       </Link>
       <div className="mx-auto flex max-w-xl flex-1 flex-col items-center justify-center text-center">
-        <p className="inline-flex items-center gap-3 rounded-xl bg-night px-4 py-2 font-mono text-[14px] tracking-[0.06em] text-[#E9CF94]">
+        <p className="inline-flex items-center gap-3 rounded-xl bg-night px-4 py-2 tabular-nums text-[14px] tracking-[0.06em] text-[#E9CF94]">
           GATE 404 <span className="rounded-md bg-white/10 px-2 py-0.5 text-[11px] font-semibold tracking-normal text-white/70">Not found</span>
         </p>
         <h1 className="mt-7 text-display-xl font-medium">This gate doesn&apos;t exist.</h1>

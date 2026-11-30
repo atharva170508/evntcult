@@ -672,7 +672,7 @@ export function EventEditor({ initial, host, today, lastVenue, defaultUpi, place
                   <Calendar className="size-4 text-ink-muted" aria-hidden />
                   <span>Date &amp; time</span>
                   {validDate && (
-                    <span className="ml-auto font-mono text-[12px] font-medium text-ink-muted">
+                    <span className="ml-auto tabular-nums text-[12px] font-medium text-ink-muted">
                       <Odometer value={endsLabel(f.date, f.time, f.durationMinutes)} />
                     </span>
                   )}
@@ -725,7 +725,7 @@ export function EventEditor({ initial, host, today, lastVenue, defaultUpi, place
                         const h = Number(e.target.value);
                         if (h > 0 && h <= 336) set("durationMinutes", Math.round(h * 60));
                       }}
-                      className="ml-1 h-7 w-16 rounded-lg border border-line-strong bg-canvas px-2 font-mono text-[12.5px] text-ink focus:border-ink focus:outline-none"
+                      className="ml-1 h-7 w-16 rounded-lg border border-line-strong bg-canvas px-2 tabular-nums text-[12.5px] text-ink focus:border-ink focus:outline-none"
                     />
                   )}
                 </div>
@@ -809,7 +809,7 @@ export function EventEditor({ initial, host, today, lastVenue, defaultUpi, place
                         value={f.priceRupees}
                         onChange={(e) => set("priceRupees", e.target.value.replace(/[^\d.]/g, ""))}
                         onBlur={() => blur("price")}
-                        className="mt-1 h-10 w-full rounded-xl border border-line-strong bg-canvas px-3 font-mono text-[14px] text-ink focus:border-ink focus:outline-none"
+                        className="mt-1 h-10 w-full rounded-xl border border-line-strong bg-canvas px-3 tabular-nums text-[14px] text-ink focus:border-ink focus:outline-none"
                       />
                       {errors.price && <p className="mt-1 text-[12px] text-danger">{errors.price}</p>}
                     </div>
@@ -824,7 +824,7 @@ export function EventEditor({ initial, host, today, lastVenue, defaultUpi, place
                         value={f.payoutUpi}
                         onChange={(e) => set("payoutUpi", e.target.value)}
                         onBlur={() => blur("upi")}
-                        className="mt-1 h-10 w-full rounded-xl border border-line-strong bg-canvas px-3 font-mono text-[14px] text-ink focus:border-ink focus:outline-none"
+                        className="mt-1 h-10 w-full rounded-xl border border-line-strong bg-canvas px-3 tabular-nums text-[14px] text-ink focus:border-ink focus:outline-none"
                       />
                       {errors.upi && <p className="mt-1 text-[12px] text-danger">{errors.upi}</p>}
                     </div>
@@ -846,7 +846,7 @@ export function EventEditor({ initial, host, today, lastVenue, defaultUpi, place
                     value={f.capacity}
                     onChange={(e) => set("capacity", e.target.value.replace(/\D/g, "").slice(0, 7))}
                     onBlur={() => blur("capacity")}
-                    className="h-9 w-28 rounded-xl border border-line-strong bg-canvas px-3 text-right font-mono text-[14px] text-ink placeholder:text-ink-subtle focus:border-ink focus:outline-none"
+                    className="h-9 w-28 rounded-xl border border-line-strong bg-canvas px-3 text-right tabular-nums text-[14px] text-ink placeholder:text-ink-subtle focus:border-ink focus:outline-none"
                   />
                   {f.capacity !== "" && (
                     <button
@@ -890,7 +890,7 @@ export function EventEditor({ initial, host, today, lastVenue, defaultUpi, place
                     value={f.accessCode}
                     onChange={(e) => set("accessCode", e.target.value)}
                     onBlur={() => blur("code")}
-                    className="h-10 w-full rounded-xl border border-line-strong bg-canvas px-3.5 font-mono text-[14px] text-ink placeholder:font-sans placeholder:text-ink-subtle focus:border-ink focus:outline-none"
+                    className="h-10 w-full rounded-xl border border-line-strong bg-canvas px-3.5 tabular-nums text-[14px] text-ink placeholder:font-sans placeholder:text-ink-subtle focus:border-ink focus:outline-none"
                   />
                   {errors.code || codeFree === false ? (
                     <p className="mt-1.5 text-[12.5px] font-medium text-danger">
@@ -903,7 +903,7 @@ export function EventEditor({ initial, host, today, lastVenue, defaultUpi, place
                           <Check className="size-3.5" aria-hidden /> Available
                         </span>
                       )}
-                      <span className="font-mono text-ink-muted">
+                      <span className="tabular-nums text-ink-muted">
                         {host}/c/{code.toLowerCase()}
                       </span>
                     </p>
@@ -941,7 +941,7 @@ export function EventEditor({ initial, host, today, lastVenue, defaultUpi, place
                     value={f.linkUrl}
                     onChange={(e) => set("linkUrl", e.target.value)}
                     onBlur={() => blur("link")}
-                    className="h-9 flex-1 rounded-xl border border-line bg-canvas px-3 font-mono text-[13px] text-ink placeholder:font-sans placeholder:text-ink-subtle focus:border-ink focus:outline-none"
+                    className="h-9 flex-1 rounded-xl border border-line bg-canvas px-3 tabular-nums text-[13px] text-ink placeholder:font-sans placeholder:text-ink-subtle focus:border-ink focus:outline-none"
                   />
                   {slugEditing ? (
                     <input
@@ -956,7 +956,7 @@ export function EventEditor({ initial, host, today, lastVenue, defaultUpi, place
                           setCustomSlug(s);
                         }
                       }}
-                      className="h-9 w-44 rounded-xl border border-ink bg-canvas px-3 font-mono text-[12.5px] text-ink focus:outline-none"
+                      className="h-9 w-44 rounded-xl border border-ink bg-canvas px-3 tabular-nums text-[12.5px] text-ink focus:outline-none"
                     />
                   ) : (
                     <button

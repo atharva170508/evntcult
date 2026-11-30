@@ -84,8 +84,8 @@ export function PassPrinter({ pass, onClose }: { pass: PrintedPass; onClose: () 
                 <span className="flex items-center gap-2 text-[11px] font-medium text-white/50">
                   {phase === "done" ? "Ready" : phase === "print" ? "Printing" : "Connecting"}
                   <span className="relative grid size-2.5 place-items-center" aria-hidden>
-                    <span className={`absolute inset-0 rounded-full ${phase === "done" ? "bg-[#3DDC97]" : "bg-[#E3264F]"}`} />
-                    {phase !== "done" && !reduce && <span className="absolute inset-0 animate-ping rounded-full bg-[#E3264F]/70" />}
+                    <span className={`absolute inset-0 rounded-full ${phase === "done" ? "bg-[#3DDC97]" : "bg-[#4B2BD6]"}`} />
+                    {phase !== "done" && !reduce && <span className="absolute inset-0 animate-ping rounded-full bg-[#4B2BD6]/70" />}
                   </span>
                 </span>
               </div>
@@ -265,7 +265,7 @@ function Row({ k, v }: { k: string; v: string }) {
 /* ------------------------------------------------------------------ */
 
 // Brand colours: red, lavender, ink, cream, plus a warm gold.
-const CONFETTI_COLORS = ["#E3264F", "#F0D7FF", "#1A1A1A", "#FFD166", "#E3264F", "#C9A2FF", "#FFFFEB"];
+const CONFETTI_COLORS = ["#4B2BD6", "#E9E4FF", "#1A1A1A", "#FFD166", "#4B2BD6", "#C9A2FF", "#FFFFEB"];
 
 /** One burst from the paper. Deterministic, so server and client agree. */
 function Confetti() {

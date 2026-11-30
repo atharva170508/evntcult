@@ -43,7 +43,7 @@ export function Countdown({ to, endsAt, compact }: { to: Date; endsAt: Date; com
     <div role="timer" className="flex items-stretch gap-1" aria-label={`Starts in ${d} days ${h} hours ${m} minutes`}>
       {cells.map((c) => (
         <div key={c.l} className={cn("rounded-xl bg-sunken text-center", compact ? "min-w-[44px] px-1.5 py-1.5" : "min-w-[56px] px-2 py-2")}>
-          <div className={cn("font-mono font-medium leading-none tracking-[-0.04em] tabular-nums text-ink", compact ? "text-[17px]" : "text-[22px]")}>
+          <div className={cn("tabular-nums font-medium leading-none tracking-[-0.04em] text-ink", compact ? "text-[17px]" : "text-[22px]")}>
             {String(c.v).padStart(2, "0")}
           </div>
           <div className="mt-1 text-[12.5px] text-ink-subtle">{c.l}</div>

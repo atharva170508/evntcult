@@ -163,7 +163,7 @@ function Window({ title, children }: { title: string; children: React.ReactNode 
     <div className="overflow-hidden rounded-[18px] bg-[#1F1E1B] shadow-[0_0_0_1px_rgba(255,254,246,.09),inset_0_1px_0_rgba(255,254,246,.08),0_40px_80px_-40px_rgba(0,0,0,.8)]">
       <div className="flex items-center justify-between border-b border-cream/[.07] px-4 py-2.5">
         <span className="flex items-center gap-2 text-[12.5px] font-medium text-cream/70">
-          <span className="font-bold tracking-[-0.02em] text-[#E3264F]">evntcult</span>
+          <span className="font-bold tracking-[-0.02em] text-[#4B2BD6]">evntcult</span>
           <span className="text-cream/25">/</span>
           {title}
         </span>
@@ -323,7 +323,7 @@ function ScannerDemo() {
               <span className="block font-semibold">
                 {g.name.split(" ")[0]}
               </span>
-              <span className="font-mono text-[11px]">
+              <span className="tabular-nums text-[11px]">
                 {admitted.has(g.id) ? "Inside" : "Not in"}
               </span>
             </button>
@@ -412,13 +412,13 @@ function UpiDemo() {
           <span className="text-[22px] font-semibold tabular-nums text-cream">
             ₹199
           </span>
-          <span className="rounded-md bg-white/10 px-2 py-0.5 font-mono text-[11px] text-cream/70">
+          <span className="rounded-md bg-white/10 px-2 py-0.5 tabular-nums text-[11px] text-cream/70">
             club@upi
           </span>
         </div>
         <div
           className={cn(
-            "mt-3 flex h-10 items-center rounded-[10px] bg-black/30 px-3 font-mono text-[13px] tabular-nums ring-1 ring-inset transition-shadow",
+            "mt-3 flex h-10 items-center rounded-[10px] bg-black/30 px-3 tabular-nums text-[13px] ring-1 ring-inset transition-shadow",
             step === 1 ? "ring-lavender/70" : "ring-white/10",
           )}
         >
@@ -477,7 +477,7 @@ function UpiDemo() {
                   ₹199
                 </span>
               </div>
-              <p className="mt-0.5 font-mono text-[11.5px] tabular-nums text-cream/65">
+              <p className="mt-0.5 tabular-nums text-[11.5px] text-cream/65">
                 UTR {FULL}
               </p>
               {step === 2 ? (
@@ -539,7 +539,7 @@ function VaultDemo() {
           <span
             key={i}
             className={cn(
-              "relative aspect-square rounded-[8px] transition-[opacity,transform] duration-500 ease-[var(--ease-enter)]",
+              "relative aspect-square rounded-[16px] transition-[opacity,transform] duration-500 ease-[var(--ease-enter)]",
               state === "done" && !MINE.has(i) && "scale-95 opacity-20",
               state === "done" &&
                 MINE.has(i) &&
@@ -554,7 +554,7 @@ function VaultDemo() {
             <span className="absolute left-1/2 top-[30%] size-[34%] -translate-x-1/2 rounded-full bg-white/30" />
             <span className="absolute bottom-0 left-1/2 h-[28%] w-[62%] -translate-x-1/2 rounded-t-full bg-white/25" />
             {state === "done" && MINE_SCORE[i] && (
-              <span className="absolute right-1 top-1 rounded bg-night/85 px-1 py-0.5 font-mono text-[9px] font-semibold text-cream">
+              <span className="absolute right-1 top-1 rounded bg-night/85 px-1 py-0.5 tabular-nums text-[9px] font-semibold text-cream">
                 {MINE_SCORE[i]}
               </span>
             )}

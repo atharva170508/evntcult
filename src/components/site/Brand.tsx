@@ -37,7 +37,7 @@ export function BrandLogo({
   return (
     <span
       className={cn(
-        "inline-flex items-baseline font-display italic tracking-[-0.02em] leading-none",
+        "inline-flex items-baseline font-display tracking-[-0.02em] leading-none",
         tone === "white" ? "text-white" : tone === "ink" ? "text-[#1A1033]" : "text-ink",
         className,
       )}

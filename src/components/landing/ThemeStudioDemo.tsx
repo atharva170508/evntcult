@@ -208,7 +208,7 @@ export function ThemeStudioDemo() {
                       </span>
                     </div>
                   </div>
-                  <span className="shrink-0 font-mono text-[11px] font-medium text-ink-subtle">
+                  <span className="shrink-0 tabular-nums text-[11px] font-medium text-ink-subtle">
                     {TITLE_FONTS[p.font].label}
                   </span>
                 </button>

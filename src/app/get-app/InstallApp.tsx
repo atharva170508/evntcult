@@ -41,7 +41,7 @@ export function InstallApp() {
     <ol className="card mt-4 divide-y divide-line/70">
       {items.map((t, i) => (
         <li key={t} className="flex items-center gap-4 px-5 py-4 text-[15px]">
-          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-sunken font-mono text-[12px] text-ink-2">{i + 1}</span>
+          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-sunken tabular-nums text-[12px] text-ink-2">{i + 1}</span>
           {t}
         </li>
       ))}

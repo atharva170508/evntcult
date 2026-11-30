@@ -35,7 +35,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
           Open my passes
         </Link>
       </div>
-      {error.digest && <p className="mt-8 font-mono text-[12px] text-ink-subtle">Reference {error.digest}</p>}
+      {error.digest && <p className="mt-8 tabular-nums text-[12px] text-ink-subtle">Reference {error.digest}</p>}
     </main>
   );
 }

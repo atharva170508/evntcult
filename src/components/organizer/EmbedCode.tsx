@@ -10,7 +10,7 @@ export function EmbedCode({ slug, origin }: { slug: string; origin: string }) {
   const code =
     kind === "card"
       ? `<iframe src="${origin}/embed/${slug}" width="100%" height="170" style="border:0;max-width:580px" title="Register on EvntCult" loading="lazy"></iframe>`
-      : `<a href="${origin}/events/${slug}?ref=embed" target="_blank" rel="noopener" style="display:inline-block;padding:12px 22px;border-radius:12px;background:#F0D7FF;border:2px solid #1A1A1A;color:#1A1A1A;font:600 15px system-ui,sans-serif;text-decoration:none">Register on EvntCult</a>`;
+      : `<a href="${origin}/events/${slug}?ref=embed" target="_blank" rel="noopener" style="display:inline-block;padding:12px 22px;border-radius:12px;background:#E9E4FF;border:2px solid #1A1A1A;color:#1A1A1A;font:600 15px system-ui,sans-serif;text-decoration:none">Register on EvntCult</a>`;
   return (
     <section aria-labelledby="emb-h" className="rounded-2xl border border-line-strong bg-white p-5">
       <h2 id="emb-h" className="flex items-center gap-2 text-[16px] font-semibold text-ink">

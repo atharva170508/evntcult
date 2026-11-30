@@ -54,7 +54,7 @@ export function TeamsCard({
                     {t.name}
                   </p>
                   <p
-                    className={`shrink-0 font-mono text-[12.5px] tabular-nums ${st === "ok" ? "text-ink-2" : "text-danger"}`}
+                    className={`shrink-0 tabular-nums text-[12.5px] ${st === "ok" ? "text-ink-2" : "text-danger"}`}
                   >
                     {t.members.length}
                     {rule ? `/${rule[1]}` : ""}

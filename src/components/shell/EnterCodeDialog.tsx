@@ -79,7 +79,7 @@ export function EnterCodeDialog({ open, onClose }: { open: boolean; onClose: () 
           aria-label="Event code"
           aria-invalid={state.status === "error" || undefined}
           aria-describedby="code-status"
-          className={cn("field mt-6 h-16 text-center font-mono text-[24px] font-medium tracking-[0.4em] placeholder:text-ink-subtle/40")}
+          className={cn("field mt-6 h-16 text-center tabular-nums text-[24px] font-medium tracking-[0.4em] placeholder:text-ink-subtle/40")}
         />
         <p
           id="code-status"

@@ -25,9 +25,9 @@ const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 function eventTone(e: CalendarEvent) {
   if (e.status === "cancelled") return "bg-danger-soft text-danger line-through";
-  if (e.mine === "registered") return "bg-[#D4B87A] text-[#161820] font-medium";
+  if (e.mine === "registered") return "bg-violet text-white font-medium";
   if (e.mine === "waitlisted") return "bg-warn-soft text-warn";
-  if (e.hosting) return "border border-[#D4B87A]/50 bg-accent-soft text-[#D4B87A]";
+  if (e.hosting) return "border border-violet/50 bg-accent-soft text-violet";
   return "bg-sunken text-ink-2";
 }
 
@@ -79,10 +79,10 @@ export default async function CalendarPage({
         actions={
           <div className="flex flex-wrap items-center gap-3">
             {feedUrl && <SubscribeCalendar feedUrl={feedUrl} />}
-            <div className="flex items-center rounded-[4px] border border-line bg-surface p-0.5">
+            <div className="flex items-center rounded-[10px] border border-line bg-surface p-0.5">
               <Link
                 href={href(range.prev)}
-                className="grid size-9 place-items-center text-ink-muted transition-colors hover:text-[#D4B87A]"
+                className="grid size-9 place-items-center text-ink-muted transition-colors hover:text-violet"
                 aria-label="Previous month"
               >
                 <ChevronLeft className="size-4" aria-hidden />
@@ -90,7 +90,7 @@ export default async function CalendarPage({
               <Link
                 href={href(thisMonth)}
                 className={cn(
-                  "tr-meta inline-flex h-9 items-center px-3 text-ink transition-colors hover:text-[#D4B87A]",
+                  "tr-meta inline-flex h-9 items-center px-3 text-ink transition-colors hover:text-violet",
                   range.key === thisMonth && "pointer-events-none opacity-40",
                 )}
                 aria-disabled={range.key === thisMonth || undefined}
@@ -99,7 +99,7 @@ export default async function CalendarPage({
               </Link>
               <Link
                 href={href(range.next)}
-                className="grid size-9 place-items-center text-ink-muted transition-colors hover:text-[#D4B87A]"
+                className="grid size-9 place-items-center text-ink-muted transition-colors hover:text-violet"
                 aria-label="Next month"
               >
                 <ChevronRight className="size-4" aria-hidden />
@@ -110,7 +110,7 @@ export default async function CalendarPage({
       />
 
       {viewer && (
-        <nav aria-label="Filter events" className="inline-flex rounded-[4px] border border-line bg-surface p-1">
+        <nav aria-label="Filter events" className="inline-flex rounded-[10px] border border-line bg-surface p-1">
           {[
             { view: undefined, text: "All" },
             { view: "mine", text: "Mine" },
@@ -122,8 +122,8 @@ export default async function CalendarPage({
                 href={href(range.key, t.view)}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "tr-meta rounded-[3px] px-4 py-2 transition-colors",
-                  active ? "bg-[#D4B87A] text-[#161820]" : "text-ink-muted hover:text-ink",
+                  "tr-meta rounded-[10px] px-4 py-2 transition-colors",
+                  active ? "bg-violet text-white" : "text-ink-muted hover:text-ink",
                 )}
               >
                 {t.text}
@@ -135,7 +135,7 @@ export default async function CalendarPage({
 
       {/* Architectural hairline calendar grid */}
       <section
-        className="overflow-hidden rounded-[6px] border border-line bg-surface"
+        className="overflow-hidden rounded-[10px] border border-line bg-surface"
         aria-label={`${monthName} month view`}
       >
         <div className="grid grid-cols-7 border-b border-line">
@@ -157,7 +157,7 @@ export default async function CalendarPage({
                   key={day}
                   className={cn(
                     "relative min-h-[58px] p-1.5 transition-colors md:min-h-[112px] md:p-2.5",
-                    isToday ? "bg-[#D4B87A]/[0.07]" : "hover:bg-sunken/60",
+                    isToday ? "bg-violet/[0.07]" : "hover:bg-sunken/60",
                   )}
                 >
                   {list.length > 0 && (
@@ -169,8 +169,8 @@ export default async function CalendarPage({
                   )}
                   <p
                     className={cn(
-                      "mx-auto grid size-7 place-items-center rounded-full font-mono text-[12px] tabular-nums md:mx-0",
-                      isToday ? "bg-[#D4B87A] font-medium text-[#161820]" : list.length ? "text-ink" : "text-ink-muted",
+                      "mx-auto grid size-7 place-items-center rounded-full tabular-nums text-[12px] md:mx-0",
+                      isToday ? "bg-violet font-medium text-white" : list.length ? "text-ink" : "text-ink-muted",
                     )}
                   >
                     {Number(day.slice(8))}
@@ -181,7 +181,7 @@ export default async function CalendarPage({
                       {list.slice(0, 4).map((e) => (
                         <span
                           key={e.id}
-                          className={cn("size-1.5 rounded-full", e.mine || e.hosting ? "bg-[#D4B87A]" : "bg-ink-muted")}
+                          className={cn("size-1.5 rounded-full", e.mine || e.hosting ? "bg-violet" : "bg-ink-muted")}
                         />
                       ))}
                     </div>
@@ -192,15 +192,15 @@ export default async function CalendarPage({
                         <Link
                           href={`/events/${e.slug}`}
                           className={cn(
-                            "block truncate rounded-[3px] px-1.5 py-1 text-[11.5px] leading-tight transition-opacity hover:opacity-85",
+                            "block truncate rounded-[10px] px-1.5 py-1 text-[11.5px] leading-tight transition-opacity hover:opacity-85",
                             eventTone(e),
                           )}
                         >
-                          <span className="font-mono tabular-nums opacity-75">{fmtTime(new Date(e.startsAt))}</span> {e.title}
+                          <span className="tabular-nums tabular-nums opacity-75">{fmtTime(new Date(e.startsAt))}</span> {e.title}
                         </Link>
                       </li>
                     ))}
-                    {list.length > 3 && <li className="px-1.5 font-mono text-[10.5px] text-ink-muted">+{list.length - 3}</li>}
+                    {list.length > 3 && <li className="px-1.5 tabular-nums text-[10.5px] text-ink-muted">+{list.length - 3}</li>}
                   </ul>
                 </div>
               );
@@ -211,7 +211,7 @@ export default async function CalendarPage({
 
       {/* Hairline Agenda */}
       <section aria-labelledby="agenda-heading" className="space-y-4">
-        <h2 id="agenda-heading" className="border-b border-line pb-3 font-display text-[clamp(28px,3.2vw,42px)] font-bold italic text-ink">
+        <h2 id="agenda-heading" className="border-b border-line pb-3 font-display text-[clamp(28px,3.2vw,42px)] text-ink">
           Agenda
         </h2>
         {events.length === 0 ? (
@@ -230,23 +230,23 @@ export default async function CalendarPage({
                 className="grid scroll-mt-[calc(var(--header-h)+16px)] gap-4 py-5 md:grid-cols-[120px_1fr]"
               >
                 <div className="flex items-baseline gap-2 md:block">
-                  <p className={cn("tr-meta", day === today ? "text-[#D4B87A]" : "text-ink-muted")}>
+                  <p className={cn("tr-meta", day === today ? "text-violet" : "text-ink-muted")}>
                     {new Intl.DateTimeFormat("en-IN", { weekday: "short", timeZone: "UTC" }).format(new Date(`${day}T00:00:00Z`))}
                   </p>
-                  <p className="font-display text-[36px] font-semibold italic leading-none tabular-nums text-ink">
+                  <p className="font-display text-[36px] leading-none tabular-nums text-ink">
                     {Number(day.slice(8))}
                   </p>
                 </div>
                 <ul className="min-w-0 divide-y divide-line">
                   {list.map((e) => (
                     <li key={e.id} className="flex flex-wrap items-center gap-x-5 gap-y-1 py-3 first:pt-0 last:pb-0">
-                      <span className="w-[72px] shrink-0 font-mono text-[12px] tabular-nums text-ink-muted">
+                      <span className="w-[72px] shrink-0 tabular-nums text-[12px] text-ink-muted">
                         {fmtTime(new Date(e.startsAt))}
                       </span>
                       <Link
                         href={`/events/${e.slug}`}
                         className={cn(
-                          "min-w-0 flex-1 truncate font-display text-[22px] font-semibold italic text-ink transition-colors hover:text-[#D4B87A]",
+                          "min-w-0 flex-1 truncate font-display text-[22px] text-ink transition-colors hover:text-violet",
                           e.status === "cancelled" && "line-through opacity-55",
                         )}
                       >
@@ -255,7 +255,7 @@ export default async function CalendarPage({
                       <span className="flex items-center gap-1 text-[13px] font-light text-ink-muted">
                         <MapPin className="size-3.5" aria-hidden /> {e.venue}
                       </span>
-                      {label(e) && <span className="tr-meta text-[#D4B87A]">{label(e)}</span>}
+                      {label(e) && <span className="tr-meta text-violet">{label(e)}</span>}
                     </li>
                   ))}
                 </ul>

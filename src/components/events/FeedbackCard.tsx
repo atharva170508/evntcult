@@ -81,7 +81,7 @@ export function FeedbackCard({
     <section
       id="feedback"
       aria-labelledby="fb-h"
-      className="scroll-mt-36 overflow-hidden rounded-[4px] border border-line bg-surface p-6 md:p-7"
+      className="scroll-mt-36 overflow-hidden rounded-[10px] border border-line bg-surface p-6 md:p-7"
     >
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -204,9 +204,9 @@ export function FeedbackCard({
                       aria-pressed={on}
                       onClick={() => toggleTag(tag)}
                       className={cn(
-                        "ui-press inline-flex h-8 items-center gap-1.5 rounded-[4px] px-3 text-[12.5px] font-medium transition-colors",
+                        "ui-press inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium transition-colors",
                         on
-                          ? "bg-[#D4B87A] text-[#161820]"
+                          ? "bg-violet text-white"
                           : "bg-sunken text-ink-2 hover:bg-mist hover:text-ink",
                       )}
                     >
@@ -222,7 +222,7 @@ export function FeedbackCard({
                   <label htmlFor="fb-c" className="text-[13px] font-semibold text-ink">
                     Add a note for {host}
                   </label>
-                  <span className="font-mono text-[11.5px] tabular-nums text-ink-subtle">
+                  <span className="tabular-nums text-[11.5px] text-ink-subtle">
                     {comment.length} / 600
                   </span>
                 </div>
@@ -241,7 +241,7 @@ export function FeedbackCard({
                 <button
                   type="submit"
                   disabled={busy}
-                  className="ui-press inline-flex h-11 items-center gap-2 rounded-[4px] bg-[#D4B87A] px-5 text-[12.5px] font-medium uppercase tracking-[0.12em] text-[#161820] hover:opacity-90 disabled:opacity-50"
+                  className="ui-press inline-flex h-11 items-center gap-2 rounded-full bg-violet px-5 text-[12.5px] font-medium text-white hover:opacity-90 disabled:opacity-50"
                 >
                   {busy ? "Sending…" : "Send feedback"}
                 </button>

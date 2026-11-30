@@ -4,7 +4,7 @@
  */
 import { BrandLogo, BrandMark, BrandTile } from "@/components/site/Brand";
 
-export const LOGO_ACCENT = "#E3264F";
+export const LOGO_ACCENT = "#4B2BD6";
 
 type Motion = "blink" | "still" | "type";
 

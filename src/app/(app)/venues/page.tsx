@@ -31,15 +31,15 @@ export default async function VenuesPage({ searchParams }: { searchParams: Promi
       <PageHero
         title={
           <>
-            Event <span className="text-[#D4B87A]">Venues.</span>
+            Event <em>venues</em>
           </>
         }
         actions={
           <div className="flex items-center gap-4">
             <span className="tr-meta text-ink-muted">{venues.length} spaces</span>
             {liveCount > 0 && (
-              <span className="tr-meta inline-flex items-center gap-2 text-[#D4B87A]">
-                <span className="size-1.5 rounded-full bg-[#D4B87A]" aria-hidden />
+              <span className="tr-meta inline-flex items-center gap-2 text-violet">
+                <span className="size-1.5 rounded-full bg-violet" aria-hidden />
                 {liveCount} live
               </span>
             )}
@@ -65,17 +65,17 @@ export default async function VenuesPage({ searchParams }: { searchParams: Promi
             >
               <div>
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-[11px] tabular-nums text-ink-muted">
+                  <span className="tabular-nums text-[11px] text-ink-muted">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   {live && (
-                    <span className="tr-meta inline-flex items-center gap-1.5 text-[#D4B87A]">
-                      <span className="size-1.5 rounded-full bg-[#D4B87A]" aria-hidden />
+                    <span className="tr-meta inline-flex items-center gap-1.5 text-violet">
+                      <span className="size-1.5 rounded-full bg-violet" aria-hidden />
                       Live
                     </span>
                   )}
                 </div>
-                <h2 className="mt-2 font-display text-[clamp(28px,3.2vw,40px)] font-semibold italic leading-tight text-ink">
+                <h2 className="mt-2 font-display text-[clamp(28px,3.2vw,40px)] leading-tight text-ink">
                   {v.name}
                 </h2>
                 <p className="mt-1.5 text-[14px] font-light text-ink-muted">
@@ -94,12 +94,12 @@ export default async function VenuesPage({ searchParams }: { searchParams: Promi
                           href={`/events/${e.slug}`}
                           className="group flex items-center justify-between gap-4 py-2.5 first:pt-0"
                         >
-                          <span className="min-w-0 truncate text-[15px] font-normal text-ink transition-colors group-hover:text-[#D4B87A]">
+                          <span className="min-w-0 truncate text-[15px] font-normal text-ink transition-colors group-hover:text-violet">
                             {e.title}
                           </span>
-                          <span className="flex shrink-0 items-center gap-2 font-mono text-[11.5px] tabular-nums text-ink-muted">
+                          <span className="flex shrink-0 items-center gap-2 tabular-nums text-[11.5px] text-ink-muted">
                             {fmtDate(new Date(e.startsAt), { day: "numeric", month: "short" })}, {fmtTime(new Date(e.startsAt))}
-                            <ArrowUpRight className="size-3.5 text-[#D4B87A]" aria-hidden />
+                            <ArrowUpRight className="size-3.5 text-violet" aria-hidden />
                           </span>
                         </Link>
                       </li>
@@ -114,7 +114,7 @@ export default async function VenuesPage({ searchParams }: { searchParams: Promi
                     href={url}
                     target="_blank"
                     rel="noreferrer"
-                    className="group inline-flex min-h-[44px] items-center gap-2 rounded-[4px] border border-line-strong px-4 text-[10.5px] font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:border-[#D4B87A] hover:text-[#D4B87A]"
+                    className="group inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border border-line-strong px-4 text-[13px] font-medium text-ink transition-colors hover:border-violet hover:text-violet"
                   >
                     <Navigation className="size-3.5" aria-hidden />
                     <span>Directions</span>

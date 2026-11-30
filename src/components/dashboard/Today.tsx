@@ -212,7 +212,7 @@ function PassOutline() {
       </g>
       <rect x="14" y="90" width="40" height="4" rx="2" fill="#ECE8DC" />
       <rect x="14" y="99" width="26" height="4" rx="2" fill="#ECE8DC" />
-      <circle cx="78" cy="98" r="6" fill="#F0D7FF" />
+      <circle cx="78" cy="98" r="6" fill="#E9E4FF" />
     </svg>
   );
 }

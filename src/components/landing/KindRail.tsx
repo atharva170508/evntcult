@@ -30,7 +30,7 @@ export function KindRail() {
   return (
     <nav
       aria-label="Browse by category"
-      className="no-scrollbar flex gap-7 overflow-x-auto md:gap-9"
+      className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 py-1"
     >
       {KINDS.map((k) => {
         const active = current === k.key;
@@ -40,19 +40,19 @@ export function KindRail() {
             href={k.href}
             aria-current={active ? "true" : undefined}
             className={cn(
-              "tr-meta relative inline-flex min-h-[48px] shrink-0 items-center transition-colors",
-              active ? "text-[#D4B87A]" : "text-ink-muted hover:text-ink",
+              "relative inline-flex h-10 shrink-0 items-center rounded-full px-4 text-[14px] font-medium transition-colors duration-fast",
+              active ? "text-canvas" : "bg-sunken text-ink hover:bg-mist",
             )}
           >
-            {k.label}
             {active && (
               <m.span
-                layoutId="kind-underline"
+                layoutId="kind-pill"
                 aria-hidden
-                className="absolute inset-x-0 bottom-0 h-[1.5px] bg-[#D4B87A]"
+                className="absolute inset-0 rounded-full bg-ink"
                 transition={{ duration: 0.25, ease: EASE }}
               />
             )}
+            <span className="relative">{k.label}</span>
           </Link>
         );
       })}

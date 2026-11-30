@@ -26,7 +26,7 @@ export function Avatars({
       <Users className="size-3.5" aria-hidden />
       <span
         className={cn(
-          "font-mono font-medium tabular-nums",
+          "tabular-nums font-medium",
           onDark ? "text-white" : "text-ink",
         )}
       >

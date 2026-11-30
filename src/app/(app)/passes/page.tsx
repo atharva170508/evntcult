@@ -148,29 +148,29 @@ export default async function PassesPage() {
       <PageHero
         title={
           <>
-            Pass <span className="text-[#D4B87A]">Wallet.</span>
+            Pass <em>wallet</em>
           </>
         }
         actions={
           <dl className="flex items-baseline gap-8">
             <div>
               <dt className="tr-meta text-ink-muted">Active</dt>
-              <dd className="font-display text-[32px] font-semibold italic leading-none tabular-nums text-ink">{upcoming.length}</dd>
+              <dd className="font-display text-[32px] leading-none tabular-nums text-ink">{upcoming.length}</dd>
             </div>
             <div>
               <dt className="tr-meta text-ink-muted">Saved</dt>
-              <dd className="font-display text-[32px] font-semibold italic leading-none tabular-nums text-ink">{saved.length}</dd>
+              <dd className="font-display text-[32px] leading-none tabular-nums text-ink">{saved.length}</dd>
             </div>
             <div>
               <dt className="tr-meta text-ink-muted">Past</dt>
-              <dd className="font-display text-[32px] font-semibold italic leading-none tabular-nums text-ink">{past.length}</dd>
+              <dd className="font-display text-[32px] leading-none tabular-nums text-ink">{past.length}</dd>
             </div>
           </dl>
         }
       />
 
       {upcoming.length === 0 ? (
-        <section className="relative overflow-hidden rounded-[6px] border border-line bg-surface p-8 md:p-14">
+        <section className="relative overflow-hidden rounded-[10px] border border-line bg-surface p-8 md:p-14">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/gate-desk.jpg"
@@ -182,24 +182,24 @@ export default async function PassesPage() {
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "linear-gradient(to right, rgba(22,24,32,0.96) 0%, rgba(22,24,32,0.78) 65%, rgba(22,24,32,0.6) 100%)",
+                "linear-gradient(to right, rgba(26,16,51,0.96) 0%, rgba(26,16,51,0.78) 65%, rgba(26,16,51,0.6) 100%)",
             }}
           />
           <div className="relative z-10 max-w-[520px]">
-            <h2 className="font-display text-[clamp(34px,4.2vw,54px)] font-bold italic leading-[0.94] text-[#EFEAE0]">
+            <h2 className="font-display text-[clamp(34px,4.2vw,54px)] leading-[0.94] text-[#F6F3EC]">
               No active passes yet.
             </h2>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href="/events"
-                className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#D4B87A] px-7 text-[11px] font-medium uppercase tracking-[0.14em] text-[#161820] transition-colors hover:bg-[#E0C78E]"
+                className="group inline-flex h-12 items-center gap-2 rounded-full bg-violet px-7 text-[13px] font-medium text-white transition-colors hover:bg-violet-hover"
               >
                 <span>Explore events</span>
                 <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
               </Link>
               <Link
                 href="/calendar"
-                className="inline-flex h-12 items-center rounded-[4px] border border-[#EFEAE0]/25 px-6 text-[11px] font-medium uppercase tracking-[0.14em] text-[#EFEAE0] transition-colors hover:border-[#D4B87A] hover:text-[#D4B87A]"
+                className="inline-flex h-12 items-center rounded-full border border-[#F6F3EC]/25 px-6 text-[13px] font-medium text-[#F6F3EC] transition-colors hover:border-violet hover:text-violet"
               >
                 Calendar
               </Link>
@@ -296,7 +296,7 @@ export default async function PassesPage() {
 
       {saved.length > 0 && (
         <section aria-labelledby="saved-heading" className="space-y-4">
-          <h2 id="saved-heading" className="border-b border-line pb-3 font-display text-[32px] font-bold italic text-ink">
+          <h2 id="saved-heading" className="border-b border-line pb-3 font-display text-[32px] text-ink">
             Saved
           </h2>
           <ul className="divide-y divide-line border-b border-line">
@@ -307,14 +307,14 @@ export default async function PassesPage() {
                   className="group flex items-center justify-between gap-4 py-4 transition-colors hover:bg-surface sm:px-3"
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-display text-[24px] font-semibold italic text-ink group-hover:text-[#D4B87A]">
+                    <p className="truncate font-display text-[24px] text-ink group-hover:text-violet">
                       {e.title}
                     </p>
                     <p className="tr-meta mt-1 text-ink-muted">
                       {fmtDate(new Date(e.starts_at), { day: "numeric", month: "short" })} · {fmtTime(new Date(e.starts_at))} · {e.venue}
                     </p>
                   </div>
-                  <span className="tr-meta shrink-0 text-[#D4B87A]">
+                  <span className="tr-meta shrink-0 text-violet">
                     {e.full ? "Full" : "Register"}
                   </span>
                 </Link>
@@ -326,14 +326,14 @@ export default async function PassesPage() {
 
       {past.length > 0 && (
         <section aria-labelledby="past-heading" className="space-y-4">
-          <h2 id="past-heading" className="border-b border-line pb-3 font-display text-[32px] font-bold italic text-ink">
+          <h2 id="past-heading" className="border-b border-line pb-3 font-display text-[32px] text-ink">
             Past Events
           </h2>
           <ul className="divide-y divide-line border-b border-line">
             {past.map((r) => (
               <li key={r.id} className="flex items-center justify-between gap-4 py-4">
                 <div className="min-w-0">
-                  <Link href={`/events/${r.slug}`} className="block truncate font-display text-[22px] font-semibold italic text-ink hover:text-[#D4B87A]">
+                  <Link href={`/events/${r.slug}`} className="block truncate font-display text-[22px] text-ink hover:text-violet">
                     {r.title}
                   </Link>
                   <p className="tr-meta mt-1 text-ink-muted">
@@ -341,7 +341,7 @@ export default async function PassesPage() {
                   </p>
                 </div>
                 {r.cert_id ? (
-                  <Link href={`/certificates/${r.cert_id}`} className="tr-meta tr-link shrink-0 text-[#D4B87A]">
+                  <Link href={`/certificates/${r.cert_id}`} className="tr-meta tr-link shrink-0 text-violet">
                     Certificate
                   </Link>
                 ) : (

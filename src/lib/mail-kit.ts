@@ -18,8 +18,8 @@ const PAPER = "#FFFEF6";
 const SUNKEN = "#F6F3EA";
 const DESK = "#ECE7D9";
 const LINE = "#DDD6C5";
-const LAVENDER = "#F0D7FF";
-const CRIMSON = "#E3264F";
+const LAVENDER = "#E9E4FF";
+const CRIMSON = "#4B2BD6";
 
 export const P = (html: string, extra = "") =>
   `<p style="margin:0 0 16px;font-family:${SANS};font-size:15.5px;line-height:1.65;color:${INK2};${extra}">${html}</p>`;

@@ -23,7 +23,7 @@ export function PhoneFields({
           Mobile number
         </label>
         <div className="field mt-1.5 flex items-center gap-2 p-0 focus-within:border-ink focus-within:ring-4 focus-within:ring-ink/[0.06]">
-          <span className="border-r border-line py-3 pl-3.5 pr-3 font-mono text-[14px] text-ink-muted">+91</span>
+          <span className="border-r border-line py-3 pl-3.5 pr-3 tabular-nums text-[14px] text-ink-muted">+91</span>
           <input
             id={`${id}-phone`}
             type="tel"
@@ -34,7 +34,7 @@ export function PhoneFields({
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="98765 43210"
-            className="w-full rounded-r-xl bg-transparent py-3 pr-3.5 font-mono text-[15px] tracking-[0.02em] placeholder:text-ink-subtle focus:outline-none"
+            className="w-full rounded-r-xl bg-transparent py-3 pr-3.5 tabular-nums text-[15px] tracking-[0.02em] placeholder:text-ink-subtle focus:outline-none"
           />
         </div>
       </div>

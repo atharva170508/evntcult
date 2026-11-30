@@ -60,7 +60,7 @@ function PassCutout({ e }: { e: EventSummary | null }) {
         <span className="min-w-0">
           <span className="block text-[13px] text-[#5E5670]">Your pass</span>
           <span className="block font-display text-[22px] leading-tight">Admit one</span>
-          <span className="mt-0.5 block font-mono text-[12px] text-[#5E5670]">EC 0813</span>
+          <span className="mt-0.5 block tabular-nums text-[12px] text-[#5E5670]">EC 0813</span>
         </span>
       </div>
     </div>

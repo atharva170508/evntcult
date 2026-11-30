@@ -79,7 +79,7 @@ export function VolunteerLinks({ eventId, eventTitle, initial }: { eventId: stri
           <div className="min-w-0">
             <p className="text-[15px] font-semibold text-ink">Link for {made.label} is ready</p>
             <p className="mt-1 text-[13.5px] text-ink-muted">They can scan this QR or open the link on their phone. It&apos;s shown only now, so send it before closing.</p>
-            <p className="mt-3 truncate rounded-lg bg-sunken px-3 py-2 font-mono text-[12.5px] text-ink">{made.url}</p>
+            <p className="mt-3 truncate rounded-lg bg-sunken px-3 py-2 tabular-nums text-[12.5px] text-ink">{made.url}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <Button type="button" size="sm" variant="secondary" onClick={() => copy(made.url)}>
                 {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}

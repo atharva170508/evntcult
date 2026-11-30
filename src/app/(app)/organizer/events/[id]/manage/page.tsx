@@ -231,7 +231,7 @@ export default async function ManageEventPage({ params, searchParams }: { params
 
       <div className={pane("stats")}>
       {/* KPIs */}
-      <dl className="mt-6 grid grid-cols-2 overflow-hidden rounded-[4px] border border-line bg-surface sm:flex sm:divide-x sm:divide-line">
+      <dl className="mt-6 grid grid-cols-2 overflow-hidden rounded-[10px] border border-line bg-surface sm:flex sm:divide-x sm:divide-line">
         {kpis.map((k, i) => (
           <div
             key={k.l}
@@ -239,7 +239,7 @@ export default async function ManageEventPage({ params, searchParams }: { params
           >
             <dt className="text-[12.5px] text-ink-muted">{k.l}</dt>
             <dd className="mt-1 flex items-baseline gap-2">
-              <span className={`font-mono text-[22px] font-medium leading-none tracking-[-0.03em] tabular-nums ${k.tone === "warn" ? "text-warn" : "text-ink"}`}>{k.v}</span>
+              <span className={`tabular-nums text-[22px] font-medium leading-none tracking-[-0.03em] ${k.tone === "warn" ? "text-warn" : "text-ink"}`}>{k.v}</span>
               {k.sub && <span className="truncate text-[12px] text-ink-subtle">{k.sub}</span>}
             </dd>
             {k.meter && (
@@ -260,7 +260,7 @@ export default async function ManageEventPage({ params, searchParams }: { params
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3.5 md:px-5">
             <h2 id="att-h" className="text-h4 font-semibold">
               Attendees{" "}
-              <span className="ml-1 font-mono text-[13px] font-normal tabular-nums text-ink-muted">
+              <span className="ml-1 tabular-nums text-[13px] font-normal text-ink-muted">
                 {attendees.length}
                 {q ? " found" : ""}
               </span>
@@ -270,7 +270,7 @@ export default async function ManageEventPage({ params, searchParams }: { params
                 <Search className="size-4 shrink-0 text-ink-subtle" aria-hidden />
                 {filter.key !== "all" && <input type="hidden" name="f" value={filter.key} />}
                 <input id="att-search" name="q" type="search" defaultValue={q} placeholder="Search guests" aria-label="Search attendees" aria-keyshortcuts="/" className="w-full min-w-0 bg-transparent text-[13.5px] focus:outline-none sm:w-52" />
-                <kbd className="hidden rounded-[3px] border border-line bg-canvas px-1.5 font-mono text-[11px] text-ink-muted md:inline" aria-hidden>
+                <kbd className="hidden rounded-[10px] border border-line bg-canvas px-1.5 font-mono text-[11px] text-ink-muted md:inline" aria-hidden>
                   /
                 </kbd>
                 <button className={buttonClass("primary", "sm", "hidden h-7 sm:inline-flex")}>Search</button>
@@ -290,10 +290,10 @@ export default async function ManageEventPage({ params, searchParams }: { params
                   key={x.key}
                   href={filterHref(x.key)}
                   aria-current={on ? "page" : undefined}
-                  className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[4px] px-3 text-[13px] font-medium transition-colors duration-fast ${on ? "bg-[#D4B87A] text-[#161820]" : "text-ink-2 hover:bg-sunken"}`}
+                  className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-colors duration-fast ${on ? "bg-violet text-white" : "text-ink-2 hover:bg-sunken"}`}
                 >
                   {x.label}
-                  <span className={`font-mono text-[12px] tabular-nums ${on ? "text-[#161820]/70" : x.key === "verify" && n ? "font-semibold text-warn" : "text-ink-subtle"}`}>{n}</span>
+                  <span className={`tabular-nums text-[12px] ${on ? "text-[#1A1033]/70" : x.key === "verify" && n ? "font-semibold text-warn" : "text-ink-subtle"}`}>{n}</span>
                 </Link>
               );
             })}
@@ -348,7 +348,7 @@ export default async function ManageEventPage({ params, searchParams }: { params
                       data-email={a.email}
                       data-pass={a.pass_code}
                       data-utr={a.status === "registered" && a.payment_status === "unpaid" && a.upi_utr ? a.upi_utr : undefined}
-                      className="scroll-mt-24 align-top transition-colors max-md:grid max-md:grid-cols-[40px_minmax(0,1fr)_auto] max-md:items-center max-md:pr-4 hover:bg-sunken/60 data-[selected=true]:bg-[#D4B87A]/15 data-[selected=true]:shadow-[inset_3px_0_0_#D4B87A]"
+                      className="scroll-mt-24 align-top transition-colors max-md:grid max-md:grid-cols-[40px_minmax(0,1fr)_auto] max-md:items-center max-md:pr-4 hover:bg-sunken/60 data-[selected=true]:bg-violet/15 data-[selected=true]:shadow-[inset_3px_0_0_#4B2BD6]"
                     >
                       <td className="py-3 pl-4">
                         <label className="relative inline-flex cursor-pointer pt-0.5">
@@ -371,7 +371,7 @@ export default async function ManageEventPage({ params, searchParams }: { params
                       </td>
                       <td className="whitespace-nowrap px-4 py-3 max-md:px-0 max-md:text-right"><span className="block text-[14px] font-medium">{passName(a.pass_code).name}</span><span className="block text-[12px] tabular-nums text-ink-muted">No. {passName(a.pass_code).no}</span></td>
                       <td className="px-4 py-3 max-md:hidden">{a.status === "registered" ? <Chip tone="outline">Registered</Chip> : a.hold_expires_at ? <Chip tone="warn">Seat held</Chip> : <Chip>Waitlist</Chip>}</td>
-                      <td className="px-4 py-3 max-md:hidden">{a.checked_in_at ? <span className="font-mono font-medium text-live">{fmtTime(new Date(a.checked_in_at))}</span> : <span className="text-ink-subtle">-</span>}</td>
+                      <td className="px-4 py-3 max-md:hidden">{a.checked_in_at ? <span className="tabular-nums font-medium text-live">{fmtTime(new Date(a.checked_in_at))}</span> : <span className="text-ink-subtle">-</span>}</td>
                       <td className="px-4 py-3 max-md:hidden">{a.checked_in_at ? <AttendeeCert regId={a.id} certs={certs.filter((c) => c.registrationId === a.id)} /> : <span className="text-ink-subtle">-</span>}</td>
                       {paidEvent && (
                         <td className="px-4 py-3 max-md:hidden">
@@ -387,7 +387,7 @@ export default async function ManageEventPage({ params, searchParams }: { params
           {filtered.length > 0 && <MoreRows tableId="att-table" total={shown.length} />}
           {filtered.length > shown.length && (
             <p className="border-t border-line px-5 py-4 text-[13px] text-ink-muted max-md:hidden">
-              Showing <span className="font-mono">{shown.length}</span> of <span className="font-mono">{filtered.length}</span>.{" "}
+              Showing <span className="tabular-nums">{shown.length}</span> of <span className="tabular-nums">{filtered.length}</span>.{" "}
               <Link href={`?${new URLSearchParams({ ...(q ? { q } : {}), ...(filter.key !== "all" ? { f: filter.key } : {}), all: "1" })}`} className="link">
                 Show all
               </Link>{" "}
@@ -403,7 +403,7 @@ export default async function ManageEventPage({ params, searchParams }: { params
           {e.status === "published" && e.access === "public" && <EmbedCode slug={e.slug} origin={SITE_URL} />}
           {teams && kind && <TeamsCard teams={teams} rule={teamRule(kind, parseConfig(e.category_config))} noun={kind.key === "tournament" ? "Squads" : "Teams"} />}
           {tallies.length > 0 && (
-            <section aria-labelledby="counts-h" className="rounded-[4px] border border-line bg-surface">
+            <section aria-labelledby="counts-h" className="rounded-[10px] border border-line bg-surface">
               <div className="flex items-start justify-between gap-3 border-b border-line px-5 py-4">
                 <div>
                   <h2 id="counts-h" className="text-[16px] font-semibold text-ink">
@@ -421,7 +421,7 @@ export default async function ManageEventPage({ params, searchParams }: { params
                   return (
                     <div key={t.question.id} className="px-5 py-4">
                       <p className="text-[14px] font-semibold text-ink">{t.question.label}</p>
-                      <p className="mt-0.5 font-mono text-[12.5px] tabular-nums text-ink-2">
+                      <p className="mt-0.5 tabular-nums text-[12.5px] text-ink-2">
                         {t.counts.filter((c) => c.n > 0).map((c) => `${c.n} ${c.option}`).join("  |  ") || "No answers yet"}
                       </p>
                       <ul className="mt-3 space-y-1.5">
@@ -431,7 +431,7 @@ export default async function ManageEventPage({ params, searchParams }: { params
                             <span className="h-2 overflow-hidden rounded-full bg-sunken">
                               <span className="block h-full rounded-full bg-ink" style={{ width: `${(c.n / max) * 100}%` }} />
                             </span>
-                            <span className="text-right font-mono tabular-nums text-ink">{c.n}</span>
+                            <span className="text-right tabular-nums tabular-nums text-ink">{c.n}</span>
                           </li>
                         ))}
                       </ul>
@@ -478,31 +478,31 @@ export default async function ManageEventPage({ params, searchParams }: { params
               <Chip tone={connected ? "live" : "warn"}>{connected ? "Connected" : "Not connected"}</Chip>
             </div>
             <p className="mt-2 text-[13px] text-ink-muted">
-              <span className="font-mono tabular-nums text-ink">{outbox.optedIn}</span> attendees opted in
+              <span className="tabular-nums tabular-nums text-ink">{outbox.optedIn}</span> attendees opted in
             </p>
             <ul className="mt-3 divide-y divide-line/70 text-[13.5px]">
               {outbox.next.map((n) => (
                 <li key={n.at + n.template} className="flex justify-between gap-3 py-2.5">
-                  <span className="font-mono text-[12.5px]">{istLabel(n.at)}</span>
+                  <span className="tabular-nums text-[12.5px]">{istLabel(n.at)}</span>
                   <span className="text-ink-muted">{WA_LABEL[n.template] ?? n.template.replace(/_/g, " ")}</span>
                 </li>
               ))}
               <li className="flex justify-between gap-3 py-2.5">
                 <span className="text-ink-2">Sent this event</span>
-                <span className="font-mono tabular-nums">
+                <span className="tabular-nums tabular-nums">
                   {outbox.mostSentToOne} / {MAX_PER_EVENT}
                 </span>
               </li>
               {outbox.dryRun > 0 && (
                 <li className="flex justify-between gap-3 py-2.5">
                   <span className="text-ink-2">Dry run</span>
-                  <span className="font-mono tabular-nums">{outbox.dryRun}</span>
+                  <span className="tabular-nums tabular-nums">{outbox.dryRun}</span>
                 </li>
               )}
               {outbox.failed > 0 && (
                 <li className="flex justify-between gap-3 py-2.5 text-danger">
                   <span>Failed</span>
-                  <span className="font-mono tabular-nums">{outbox.failed}</span>
+                  <span className="tabular-nums tabular-nums">{outbox.failed}</span>
                 </li>
               )}
             </ul>
@@ -539,7 +539,7 @@ export default async function ManageEventPage({ params, searchParams }: { params
                 {merch.map((m) => (
                   <li key={m.id} className="flex flex-wrap items-center justify-between gap-3 py-2.5">
                     <span className="font-medium">{m.variant ? `${m.name}, ${m.variant}` : m.name}</span>
-                    <span className="font-mono text-[12.5px] text-ink-muted">
+                    <span className="tabular-nums text-[12.5px] text-ink-muted">
                       {m.claimed} claimed, {m.left === null ? "unlimited" : `${m.left} left`}
                       {m.left === 0 && <b className="ml-2 font-medium text-warn">Sold out</b>}
                     </span>
@@ -547,7 +547,7 @@ export default async function ManageEventPage({ params, searchParams }: { params
                 ))}
               </ul>
               <p className="mt-3 text-[12.5px] text-ink-muted">
-                Collected <span className="font-mono text-ink">{collected.collected}</span> of <span className="font-mono">{collected.passes}</span> passes
+                Collected <span className="tabular-nums text-ink">{collected.collected}</span> of <span className="tabular-nums">{collected.passes}</span> passes
               </p>
             </section>
           )}

@@ -112,7 +112,7 @@ export function PhotoUploader({ eventId }: { eventId: string }) {
         <div role="status" className="space-y-2">
           <div className="flex items-center justify-between text-[13px]">
             <p className="font-medium">
-              {busy ? "Uploading…" : "Uploaded"} <span className="font-mono tabular-nums">{done}</span> of <span className="font-mono tabular-nums">{items.length}</span>
+              {busy ? "Uploading…" : "Uploaded"} <span className="tabular-nums tabular-nums">{done}</span> of <span className="tabular-nums tabular-nums">{items.length}</span>
             </p>
             {failed > 0 && <p className="font-medium text-danger">{failed} failed</p>}
           </div>

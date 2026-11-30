@@ -63,7 +63,7 @@ export function SavePassButton({ className, ...p }: SavePassProps) {
       ctx.fill();
 
       // Title block on ink, with the signal caret
-      ctx.fillStyle = "#E3264F";
+      ctx.fillStyle = "#4B2BD6";
       ctx.fillRect(PAD + 20, PAD + 14, 8, 40);
       ctx.fillStyle = "rgba(255,255,255,0.6)";
       ctx.font = `500 30px ui-monospace, Menlo, monospace`;

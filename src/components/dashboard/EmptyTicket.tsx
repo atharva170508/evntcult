@@ -36,7 +36,7 @@ export function EmptyTicket({
         subtitle=""
       />
 
-      <div className="relative overflow-hidden rounded-[6px] border border-line bg-surface">
+      <div className="relative overflow-hidden rounded-[10px] border border-line bg-surface">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/rooftop-night.jpg"
@@ -48,13 +48,13 @@ export function EmptyTicket({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(to right, rgba(22,24,32,0.95) 0%, rgba(22,24,32,0.78) 60%, rgba(22,24,32,0.55) 100%)",
+              "linear-gradient(to right, rgba(26,16,51,0.95) 0%, rgba(26,16,51,0.78) 60%, rgba(26,16,51,0.55) 100%)",
           }}
         />
 
         <div className="relative z-10 flex flex-col gap-8 p-7 md:p-12">
-          <h2 className="max-w-[14ch] font-display text-[clamp(38px,5vw,66px)] font-bold italic leading-[0.92] text-[#EFEAE0]">
-            Your next pass starts <span className="text-[#D4B87A]">here.</span>
+          <h2 className="max-w-[14ch] font-display text-[clamp(38px,5vw,66px)] leading-[0.92] text-[#F6F3EC]">
+            Your next pass starts <em>here.</em>
           </h2>
 
           <div className="flex flex-wrap gap-2" role="group" aria-label="Choose category">
@@ -67,10 +67,10 @@ export function EmptyTicket({
                   aria-pressed={active}
                   onClick={() => setIdx(i)}
                   className={cn(
-                    "tr-meta inline-flex min-h-[42px] items-center rounded-[4px] border px-4 transition-colors",
+                    "tr-meta inline-flex min-h-[42px] items-center rounded-[10px] border px-4 transition-colors",
                     active
-                      ? "border-[#D4B87A] bg-[#D4B87A] text-[#161820]"
-                      : "border-[#EFEAE0]/20 bg-[#161820]/60 text-[#EFEAE0]/80 hover:border-[#D4B87A] hover:text-[#D4B87A]",
+                      ? "border-violet bg-violet text-white"
+                      : "border-[#F6F3EC]/20 bg-[#1A1033]/60 text-[#F6F3EC]/80 hover:border-violet hover:text-violet",
                   )}
                 >
                   {item.label}
@@ -82,14 +82,14 @@ export function EmptyTicket({
           <div className="flex flex-wrap items-center gap-4">
             <Link
               href={`/events?type=${current.key}`}
-              className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#D4B87A] px-6 text-[11px] font-medium uppercase tracking-[0.14em] text-[#161820] transition-colors hover:bg-[#E0C78E]"
+              className="group inline-flex h-12 items-center gap-2 rounded-full bg-violet px-6 text-[13px] font-medium text-white transition-colors hover:bg-violet-hover"
             >
               <span>Explore {current.label}</span>
               <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
             </Link>
             <Link
               href={isOrganizer ? "/organizer/events/new" : "/events"}
-              className="inline-flex h-12 items-center rounded-[4px] border border-[#EFEAE0]/25 px-6 text-[11px] font-medium uppercase tracking-[0.14em] text-[#EFEAE0] transition-colors hover:border-[#D4B87A] hover:text-[#D4B87A]"
+              className="inline-flex h-12 items-center rounded-full border border-[#F6F3EC]/25 px-6 text-[13px] font-medium text-[#F6F3EC] transition-colors hover:border-violet hover:text-violet"
             >
               {isOrganizer ? "Create event" : "All events"}
             </Link>

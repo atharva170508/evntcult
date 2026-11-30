@@ -69,7 +69,7 @@ export default async function VaultPage() {
       <PageHero
         title={
           <>
-            Photo <span className="text-[#D4B87A]">Vault.</span>
+            Photo <em>vault</em>
           </>
         }
         actions={
@@ -78,13 +78,13 @@ export default async function VaultPage() {
               {totalPhotos} {totalPhotos === 1 ? "photo" : "photos"}
             </span>
             {viewer.hasFaceId ? (
-              <span className="tr-meta inline-flex items-center gap-1.5 text-[#D4B87A]">
+              <span className="tr-meta inline-flex items-center gap-1.5 text-violet">
                 <CheckCircle2 className="size-3.5" aria-hidden /> Active
               </span>
             ) : (
               <Link
                 href="/profile"
-                className="tr-meta inline-flex min-h-[40px] items-center gap-1.5 rounded-[4px] border border-line-strong px-3.5 text-ink hover:border-[#D4B87A] hover:text-[#D4B87A]"
+                className="tr-meta inline-flex min-h-[40px] items-center gap-1.5 rounded-[10px] border border-line-strong px-3.5 text-ink hover:border-violet hover:text-violet"
               >
                 <ScanFace className="size-3.5" aria-hidden /> Enroll Face ID
               </Link>
@@ -101,7 +101,7 @@ export default async function VaultPage() {
       )}
 
       {byEvent.size === 0 ? (
-        <section className="relative overflow-hidden rounded-[6px] border border-line bg-surface p-8 md:p-14">
+        <section className="relative overflow-hidden rounded-[10px] border border-line bg-surface p-8 md:p-14">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/stage-spotlight.jpg"
@@ -113,24 +113,24 @@ export default async function VaultPage() {
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "linear-gradient(to right, rgba(22,24,32,0.96) 0%, rgba(22,24,32,0.78) 65%, rgba(22,24,32,0.55) 100%)",
+                "linear-gradient(to right, rgba(26,16,51,0.96) 0%, rgba(26,16,51,0.78) 65%, rgba(26,16,51,0.55) 100%)",
             }}
           />
           <div className="relative z-10 max-w-[520px]">
-            <h2 className="font-display text-[clamp(34px,4.2vw,54px)] font-bold italic leading-[0.94] text-[#EFEAE0]">
+            <h2 className="font-display text-[clamp(34px,4.2vw,54px)] leading-[0.94] text-[#F6F3EC]">
               No photos matched yet.
             </h2>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href={galleries.length ? `/events/${galleries[0].slug}/photos` : "/events"}
-                className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#D4B87A] px-7 text-[11px] font-medium uppercase tracking-[0.14em] text-[#161820] transition-colors hover:bg-[#E0C78E]"
+                className="group inline-flex h-12 items-center gap-2 rounded-full bg-violet px-7 text-[13px] font-medium text-white transition-colors hover:bg-violet-hover"
               >
                 <span>{galleries.length ? "Open galleries" : "Explore events"}</span>
                 <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
               </Link>
               <Link
                 href="/passes"
-                className="inline-flex h-12 items-center rounded-[4px] border border-[#EFEAE0]/25 px-6 text-[11px] font-medium uppercase tracking-[0.14em] text-[#EFEAE0] transition-colors hover:border-[#D4B87A] hover:text-[#D4B87A]"
+                className="inline-flex h-12 items-center rounded-full border border-[#F6F3EC]/25 px-6 text-[13px] font-medium text-[#F6F3EC] transition-colors hover:border-violet hover:text-violet"
               >
                 My passes
               </Link>
@@ -144,12 +144,12 @@ export default async function VaultPage() {
             <section key={eventId} aria-label={g.title} className="space-y-5">
               <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line pb-3">
                 <div>
-                  <h2 className="font-display text-[32px] font-bold italic leading-none text-ink">{g.title}</h2>
+                  <h2 className="font-display text-[32px] leading-none text-ink">{g.title}</h2>
                   <p className="tr-meta mt-2 text-ink-muted">
                     {fmtDate(new Date(g.startsAt), { day: "numeric", month: "short", year: "numeric" })} · {count}
                   </p>
                 </div>
-                <Link href={`/events/${g.slug}/photos`} className="tr-meta tr-link inline-flex items-center gap-1 text-[#D4B87A]">
+                <Link href={`/events/${g.slug}/photos`} className="tr-meta tr-link inline-flex items-center gap-1 text-violet">
                   All photos <ArrowRight className="size-3.5" aria-hidden />
                 </Link>
               </div>
@@ -169,7 +169,7 @@ export default async function VaultPage() {
                     <a href={m.downloadUrl} target="_blank" rel="noopener noreferrer" aria-label="Download" className="block size-full">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={m.thumbnailUrl} alt="" loading="lazy" className="size-full object-cover transition-transform duration-slow ease-out group-hover:scale-105" />
-                      <span className="absolute bottom-2 right-2 flex size-7 items-center justify-center rounded-full bg-[#161820]/85 text-[#D4B87A] opacity-0 transition-opacity group-hover:opacity-100">
+                      <span className="absolute bottom-2 right-2 flex size-7 items-center justify-center rounded-full bg-[#1A1033]/85 text-violet opacity-0 transition-opacity group-hover:opacity-100">
                         <Download className="size-3.5" aria-hidden />
                       </span>
                     </a>
@@ -183,7 +183,7 @@ export default async function VaultPage() {
 
       {galleries.length > 0 && (
         <section aria-labelledby="galleries-heading" className="space-y-4">
-          <h2 id="galleries-heading" className="border-b border-line pb-3 font-display text-[32px] font-bold italic text-ink">
+          <h2 id="galleries-heading" className="border-b border-line pb-3 font-display text-[32px] text-ink">
             Event Galleries
           </h2>
           <ul className="divide-y divide-line border-b border-line">
@@ -193,12 +193,12 @@ export default async function VaultPage() {
                   href={`/events/${g.slug}/photos`}
                   className="group flex items-center justify-between gap-4 py-4 transition-colors hover:bg-surface sm:px-3"
                 >
-                  <span className="min-w-0 truncate font-display text-[24px] font-semibold italic text-ink group-hover:text-[#D4B87A]">
+                  <span className="min-w-0 truncate font-display text-[24px] text-ink group-hover:text-violet">
                     {g.title}
                   </span>
                   <span className="tr-meta flex shrink-0 items-center gap-3 text-ink-muted">
                     <span>{g.photos} photos</span>
-                    <ArrowUpRight className="size-4 text-[#D4B87A]" aria-hidden />
+                    <ArrowUpRight className="size-4 text-violet" aria-hidden />
                   </span>
                 </Link>
               </li>

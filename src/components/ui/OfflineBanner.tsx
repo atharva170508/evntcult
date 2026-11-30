@@ -50,7 +50,7 @@ export function OfflineBanner() {
             </span>
             <Link
               href="/passes"
-              className="inline-flex h-7 items-center gap-1.5 rounded-full bg-[#F0D7FF] px-3 text-[12px] font-semibold text-[#1A1A1A] hover:bg-[#E6C4FB]"
+              className="inline-flex h-7 items-center gap-1.5 rounded-full bg-violet-soft px-3 text-[12px] font-semibold text-[#1A1A1A] hover:bg-[#E6C4FB]"
             >
               <Ticket className="size-3.5" aria-hidden />
               Open passes

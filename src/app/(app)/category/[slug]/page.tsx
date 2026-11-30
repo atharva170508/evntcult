@@ -116,7 +116,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
             <section key={m.label} className="space-y-4">
               <div className="flex items-baseline justify-between border-b border-line pb-2.5">
                 <h2 className="font-display text-[28px] leading-none text-ink">{m.label}</h2>
-                <span className="font-mono text-[12px] text-ink-muted">
+                <span className="tabular-nums text-[12px] text-ink-muted">
                   {m.items.length} event{m.items.length === 1 ? "" : "s"}
                 </span>
               </div>

@@ -41,7 +41,7 @@ function tag(e: Ev): [string, ChipTone] | null {
 
 function pill(e: Ev) {
   if (e.status === "cancelled") return "bg-danger-soft text-danger line-through";
-  if (e.mine === "registered") return "bg-[#D4B87A] text-[#161820]";
+  if (e.mine === "registered") return "bg-violet text-white";
   if (e.mine === "waitlisted") return "bg-warn-soft text-warn";
   if (e.hosting) return "bg-accent-soft text-accent-ink";
   return "bg-sunken text-ink-2";
@@ -119,7 +119,7 @@ export function MonthCalendar({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-[4px] border border-line bg-surface",
+        "overflow-hidden rounded-[10px] border border-line bg-surface",
         className,
       )}
     >
@@ -130,17 +130,17 @@ export function MonthCalendar({
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-baseline gap-2.5">
               <h3
-                className="font-display text-[28px] italic leading-none tracking-[-0.02em] text-ink sm:text-[32px]"
+                className="font-display text-[28px] leading-none tracking-[-0.02em] text-ink sm:text-[32px]"
                 aria-live="polite"
               >
                 {data.label}
               </h3>
-              {loading && <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-subtle">Loading...</span>}
+              {loading && <span className="text-[13px] text-ink-subtle">Loading...</span>}
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
               {signedIn && (
-                <div role="group" aria-label="Filter calendar events" className="inline-flex rounded-[4px] border border-line bg-canvas p-0.5">
+                <div role="group" aria-label="Filter calendar events" className="inline-flex rounded-[10px] border border-line bg-canvas p-0.5">
                   {[
                     { mine: false, label: "All" },
                     { mine: true, label: "Mine" },
@@ -151,9 +151,9 @@ export function MonthCalendar({
                       aria-pressed={onlyMine === opt.mine}
                       onClick={() => setOnlyMine(opt.mine)}
                       className={cn(
-                        "h-8 rounded-[3px] px-3.5 text-[12px] font-medium uppercase tracking-[0.1em] transition-colors",
+                        "h-8 rounded-[10px] px-3.5 text-[13px] font-medium transition-colors",
                         onlyMine === opt.mine
-                          ? "bg-[#D4B87A] text-[#161820]"
+                          ? "bg-violet text-white"
                           : "text-ink-muted hover:text-ink",
                       )}
                     >
@@ -163,12 +163,12 @@ export function MonthCalendar({
                 </div>
               )}
 
-              <div className="inline-flex items-center rounded-[4px] border border-line bg-canvas p-0.5">
+              <div className="inline-flex items-center rounded-[10px] border border-line bg-canvas p-0.5">
                 <button
                   type="button"
                   onClick={() => go(data.prev)}
                   aria-label="Previous month"
-                  className="grid size-8 place-items-center rounded-[3px] text-ink-2 transition-colors hover:bg-surface hover:text-ink"
+                  className="grid size-8 place-items-center rounded-[10px] text-ink-2 transition-colors hover:bg-surface hover:text-ink"
                 >
                   <ChevronLeft className="size-4" aria-hidden />
                 </button>
@@ -176,7 +176,7 @@ export function MonthCalendar({
                   type="button"
                   onClick={() => go(initial.key)}
                   disabled={data.key === initial.key}
-                  className="h-8 rounded-[3px] px-3 text-[12px] font-medium uppercase tracking-[0.1em] text-ink transition-colors hover:bg-surface disabled:opacity-40"
+                  className="h-8 rounded-[10px] px-3 text-[13px] font-medium text-ink transition-colors hover:bg-surface disabled:opacity-40"
                 >
                   Today
                 </button>
@@ -184,7 +184,7 @@ export function MonthCalendar({
                   type="button"
                   onClick={() => go(data.next)}
                   aria-label="Next month"
-                  className="grid size-8 place-items-center rounded-[3px] text-ink-2 transition-colors hover:bg-surface hover:text-ink"
+                  className="grid size-8 place-items-center rounded-[10px] text-ink-2 transition-colors hover:bg-surface hover:text-ink"
                 >
                   <ChevronRight className="size-4" aria-hidden />
                 </button>
@@ -193,7 +193,7 @@ export function MonthCalendar({
           </div>
 
           {failed && (
-            <p role="alert" className="mb-4 rounded-[4px] bg-danger-soft px-4 py-2.5 text-[13.5px] font-medium text-danger">
+            <p role="alert" className="mb-4 rounded-[10px] bg-danger-soft px-4 py-2.5 text-[13.5px] font-medium text-danger">
               That month didn&apos;t load. Try again.
             </p>
           )}
@@ -204,7 +204,7 @@ export function MonthCalendar({
               <div
                 key={d}
                 className={cn(
-                  "text-center font-mono text-[10px] uppercase tracking-[0.14em]",
+                  "text-center text-[13px] ",
                   idx >= 5 ? "text-ink-subtle" : "text-ink-muted",
                 )}
               >
@@ -226,7 +226,7 @@ export function MonthCalendar({
           >
             {data.cells.map((day, i) => {
               if (!day) {
-                return <div key={`b${i}`} role="presentation" className="min-h-[52px] rounded-[4px] md:min-h-[72px]" />;
+                return <div key={`b${i}`} role="presentation" className="min-h-[52px] rounded-[10px] md:min-h-[72px]" />;
               }
               const list = byDay.get(day) ?? [];
               const mine = list.filter(yours);
@@ -248,9 +248,9 @@ export function MonthCalendar({
                   }`}
                   onClick={() => setSelected(day)}
                   className={cn(
-                    "group relative flex min-h-[52px] min-w-0 flex-col items-center rounded-[4px] p-1.5 text-left transition-all duration-150 md:min-h-[72px] md:items-start md:p-2",
+                    "group relative flex min-h-[52px] min-w-0 flex-col items-center rounded-[10px] p-1.5 text-left transition-all duration-150 md:min-h-[72px] md:items-start md:p-2",
                     isSel
-                      ? "bg-sunken ring-1 ring-inset ring-[#D4B87A]/60"
+                      ? "bg-sunken ring-1 ring-inset ring-violet/60"
                       : isWeekend
                         ? "bg-canvas/55 hover:bg-sunken/70"
                         : "hover:bg-sunken/70",
@@ -258,11 +258,11 @@ export function MonthCalendar({
                 >
                   <span
                     className={cn(
-                      "grid size-7 place-items-center rounded-[3px] text-[13px] tabular-nums transition-colors",
+                      "grid size-7 place-items-center rounded-[10px] text-[13px] tabular-nums transition-colors",
                       isToday
-                        ? "bg-[#D4B87A] font-semibold text-[#161820]"
+                        ? "bg-violet font-semibold text-white"
                         : isSel
-                          ? "bg-[#EFEAE0] font-semibold text-[#161820]"
+                          ? "bg-[#F6F3EC] font-semibold text-[#1A1033]"
                           : list.length
                             ? "font-semibold text-ink"
                             : "font-medium text-ink-2 group-hover:text-ink",
@@ -279,7 +279,7 @@ export function MonthCalendar({
                           key={e.id}
                           className={cn(
                             "size-1.5 rounded-full",
-                            yours(e) ? "bg-[#D4B87A]" : "bg-ink/45",
+                            yours(e) ? "bg-violet" : "bg-ink/45",
                           )}
                         />
                       ))}
@@ -293,7 +293,7 @@ export function MonthCalendar({
                         <span
                           key={e.id}
                           className={cn(
-                            "truncate rounded-[3px] px-1.5 py-0.5 text-[11px] font-medium leading-tight",
+                            "truncate rounded-[10px] px-1.5 py-0.5 text-[11px] font-medium leading-tight",
                             pill(e),
                           )}
                         >
@@ -313,9 +313,9 @@ export function MonthCalendar({
           </div>
 
           {signedIn && (
-            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-line pt-3 font-mono text-[10.5px] uppercase tracking-[0.12em] text-ink-muted">
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-line pt-3 text-[13px] text-ink-muted">
               <span className="inline-flex items-center gap-1.5">
-                <span className="size-2 rounded-full bg-[#D4B87A]" aria-hidden /> Today &amp; Passes
+                <span className="size-2 rounded-full bg-violet" aria-hidden /> Today &amp; Passes
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="size-2 rounded-full bg-ink/40" aria-hidden /> All events
@@ -334,7 +334,7 @@ export function MonthCalendar({
             {/* Editorial date block */}
             <div className="flex items-start justify-between gap-3 border-b border-line pb-4">
               <div className="flex items-baseline gap-3">
-                <span className="font-display text-[48px] italic leading-[0.86] tracking-[-0.03em] tabular-nums text-[#D4B87A]">
+                <span className="font-display text-[48px] leading-[0.86] tracking-[-0.03em] tabular-nums text-violet">
                   {selDayNum}
                 </span>
                 <div>
@@ -349,7 +349,7 @@ export function MonthCalendar({
                 </div>
               </div>
               {selected === data.today && (
-                <span className="rounded-[3px] border border-[#D4B87A]/40 bg-[#D4B87A]/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#D4B87A]">
+                <span className="rounded-[10px] border border-violet/40 bg-violet/15 px-2 py-0.5 text-[13px] text-violet">
                   Today
                 </span>
               )}
@@ -365,7 +365,7 @@ export function MonthCalendar({
                     <button
                       type="button"
                       onClick={() => setSelected(nextBusyDay)}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-[4px] bg-[#D4B87A] px-3.5 text-[12px] font-medium uppercase tracking-[0.1em] text-[#161820] transition-opacity hover:opacity-90"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-violet px-3.5 text-[13px] font-medium text-white transition-opacity hover:opacity-90"
                     >
                       <CalendarDays className="size-3.5" aria-hidden />
                       Next: {dayLabel(nextBusyDay).split(",")[1]?.trim() || nextBusyDay}
@@ -373,7 +373,7 @@ export function MonthCalendar({
                   )}
                   <Link
                     href="/events"
-                    className="inline-flex h-9 items-center gap-1 rounded-[4px] border border-line bg-surface px-3.5 text-[12px] font-medium uppercase tracking-[0.1em] text-ink transition-colors hover:border-[#D4B87A]/60"
+                    className="inline-flex h-9 items-center gap-1 rounded-full border border-line bg-surface px-3.5 text-[13px] font-medium text-ink transition-colors hover:border-violet/60"
                   >
                     Browse
                     <ArrowUpRight className="size-3.5" aria-hidden />
@@ -388,19 +388,19 @@ export function MonthCalendar({
                   return (
                     <li key={e.id} className="py-3.5">
                       <div className="flex items-center justify-between gap-2 text-[12px] tabular-nums text-ink-muted">
-                        <span className="font-mono text-[#D4B87A]">{time(e.startsAt)}</span>
+                        <span className="tabular-nums text-violet">{time(e.startsAt)}</span>
                         {t && <Chip tone={t[1]}>{t[0]}</Chip>}
                       </div>
                       {signedIn ? (
                         <Link
                           href={href}
-                          className="group mt-1 flex items-start justify-between gap-2 font-display text-[20px] italic text-ink transition-colors hover:text-[#D4B87A]"
+                          className="group mt-1 flex items-start justify-between gap-2 font-display text-[20px] text-ink transition-colors hover:text-violet"
                         >
                           <span>{e.title}</span>
-                          <ArrowUpRight className="mt-1 size-4 shrink-0 text-ink-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#D4B87A]" aria-hidden />
+                          <ArrowUpRight className="mt-1 size-4 shrink-0 text-ink-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-violet" aria-hidden />
                         </Link>
                       ) : (
-                        <p className="mt-1 font-display text-[20px] italic text-ink">{e.title}</p>
+                        <p className="mt-1 font-display text-[20px] text-ink">{e.title}</p>
                       )}
                       {e.venue && (
                         <p className="mt-1 flex items-center gap-1.5 truncate text-[12.5px] text-ink-muted">
@@ -418,7 +418,7 @@ export function MonthCalendar({
           {!signedIn && dayEvents.length > 0 && (
             <Link
               href="/signin?mode=signup"
-              className="mt-4 flex h-11 w-full items-center justify-center rounded-[4px] bg-[#D4B87A] text-[12px] font-medium uppercase tracking-[0.14em] text-[#161820] transition-opacity hover:opacity-90"
+              className="mt-4 flex h-11 w-full items-center justify-center rounded-full bg-violet text-[13px] font-medium text-white transition-opacity hover:opacity-90"
             >
               Sign up to register
             </Link>

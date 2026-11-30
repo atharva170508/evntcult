@@ -21,11 +21,11 @@ const TICKETS = [
 
 const SECRET_TICKETS: Record<number, { title: string; tag: string; venue: string; accent: string; gold: boolean }> = {
   4: { title: "Free Samosa", tag: "Rare drop", venue: "Canteen Back Door", accent: "#C6861E", gold: true },
-  7: { title: "VIP Backstage", tag: "Act casual", venue: "Green Room", accent: "#E3264F", gold: true },
+  7: { title: "VIP Backstage", tag: "Act casual", venue: "Green Room", accent: "#4B2BD6", gold: true },
   11: { title: "Touch Grass", tag: "Mandatory", venue: "Outside Campus", accent: "#11796D", gold: true },
 };
 
-const CONFETTI = ["#E3264F", "#F0D7FF", "#FFD27A", "#5EE0A8", "#8FBAFF", "#E3264F", "#F0D7FF", "#FFD27A", "#1A1A1A", "#5EE0A8"];
+const CONFETTI = ["#4B2BD6", "#E9E4FF", "#FFD27A", "#5EE0A8", "#8FBAFF", "#4B2BD6", "#E9E4FF", "#FFD27A", "#1A1A1A", "#5EE0A8"];
 
 /** Synthesize subtle mechanical printer sounds via Web Audio API (zero external files). */
 function playSound(kind: "click" | "step" | "tear", ctxRef: React.MutableRefObject<AudioContext | null>) {
@@ -123,7 +123,7 @@ function Ticket({
         <BrandMark className="size-3.5" />
         <span
           className={cn(
-            "font-mono text-[7.5px] font-semibold tracking-[0.04em]",
+            "tabular-nums text-[7.5px] font-semibold tracking-[0.04em]",
             t.gold ? "text-[#A66A00]" : "text-ink-muted",
           )}
         >
@@ -141,7 +141,7 @@ function Ticket({
             <span key={k} className={on ? "bg-ink" : ""} />
           ))}
         </div>
-        <span className="font-mono text-[7.5px] leading-tight tabular-nums text-ink-muted">
+        <span className="tabular-nums text-[7.5px] leading-tight text-ink-muted">
           No. {String(41 + n).padStart(4, "0")}
           <br />
           Sat 12 Dec
@@ -385,7 +385,7 @@ export function MiniPrinter() {
                     : { opacity: 0 }
               }
               transition={{ repeat: Infinity, duration: phase === "feed" ? 0.55 : 0.4, ease: "easeInOut" }}
-              className="absolute inset-y-0 left-0 w-1/2 rounded-full bg-[linear-gradient(90deg,transparent,#F0D7FF,#E3264F,transparent)]"
+              className="absolute inset-y-0 left-0 w-1/2 rounded-full bg-[linear-gradient(90deg,transparent,#E9E4FF,#4B2BD6,transparent)]"
             />
           </div>
 
@@ -408,7 +408,7 @@ export function MiniPrinter() {
               >
                 {soundOn ? <Volume2 className="size-3" aria-hidden /> : <VolumeX className="size-3" aria-hidden />}
               </button>
-              <span className="inline-flex items-center font-mono text-[9.5px] font-semibold tabular-nums text-white/55">
+              <span className="inline-flex items-center tabular-nums text-[9.5px] font-semibold text-white/55">
                 {count < 10 ? "00" : count < 100 ? "0" : ""}
                 <Odometer value={count} />
               </span>
@@ -418,10 +418,10 @@ export function MiniPrinter() {
                   phase === "idle"
                     ? count
                       ? "bg-[#5EE0A8] shadow-[0_0_8px_#5EE0A8]"
-                      : "bg-brand shadow-[0_0_6px_#E3264F]"
+                      : "bg-brand shadow-[0_0_6px_#4B2BD6]"
                     : phase === "warm"
                       ? "hp-blink bg-[#FFC266] shadow-[0_0_8px_#FFC266]"
-                      : "bg-[#F0D7FF] shadow-[0_0_10px_#F0D7FF]",
+                      : "bg-violet-soft shadow-[0_0_10px_#E9E4FF]",
                 )}
                 aria-hidden
               />
@@ -429,8 +429,8 @@ export function MiniPrinter() {
           </div>
 
           {/* Miniature recessed OLED status strip */}
-          <div className="mt-2 flex items-center justify-between rounded-md bg-black/75 px-2.5 py-1.5 font-mono text-[8.5px] tracking-[0.08em] text-[#A8E6CF]/85 ring-1 ring-inset ring-white/[0.08]">
-            <span className={cn(busy ? "text-[#F0D7FF]" : "text-[#A8E6CF]")}>{oledText}</span>
+          <div className="mt-2 flex items-center justify-between rounded-md bg-black/75 px-2.5 py-1.5 tabular-nums text-[8.5px] tracking-[0.08em] text-[#A8E6CF]/85 ring-1 ring-inset ring-white/[0.08]">
+            <span className={cn(busy ? "text-violet-soft" : "text-[#A8E6CF]")}>{oledText}</span>
             <span className="truncate pl-2 text-white/55">
               {TICKETS[count % TICKETS.length].title.split(" ")[0]}
             </span>

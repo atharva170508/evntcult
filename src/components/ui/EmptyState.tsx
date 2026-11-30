@@ -71,7 +71,7 @@ const LINE = "#DCD6C6";
 const ART: Record<Art, React.ReactNode> = {
   pass: (
     <svg width="132" height="150" viewBox="0 0 132 150" fill="none" aria-hidden>
-      <rect x="56" y="0" width="20" height="38" rx="2" fill="#E3264F" />
+      <rect x="56" y="0" width="20" height="38" rx="2" fill="#4B2BD6" />
       <rect x="48" y="34" width="36" height="10" rx="5" fill={INK} />
       <g style={{ transformOrigin: "66px 40px" }}>
         <rect x="16" y="40" width="100" height="106" rx="16" fill="#fff" stroke={LINE} strokeWidth="1.5" />
@@ -93,7 +93,7 @@ const ART: Record<Art, React.ReactNode> = {
       <rect x="48" y="62" width="64" height="5" rx="2.5" fill={LINE} />
       <circle cx="80" cy="98" r="16" fill="#C9A45C" />
       <circle cx="80" cy="98" r="10" fill="#E3C988" />
-      <path d="M70 110l-6 18 8-4 5 7 3-17M90 110l6 18-8-4-5 7-3-17" fill="#E3264F" />
+      <path d="M70 110l-6 18 8-4 5 7 3-17M90 110l6 18-8-4-5 7-3-17" fill="#4B2BD6" />
     </svg>
   ),
   photos: (
@@ -113,7 +113,7 @@ const ART: Record<Art, React.ReactNode> = {
   calendar: (
     <svg width="140" height="130" viewBox="0 0 140 130" fill="none" aria-hidden>
       <rect x="14" y="16" width="112" height="104" rx="14" fill="#fff" stroke={LINE} strokeWidth="1.5" />
-      <path d="M14 30a14 14 0 0114-14h84a14 14 0 0114 14v14H14z" fill="#E3264F" />
+      <path d="M14 30a14 14 0 0114-14h84a14 14 0 0114 14v14H14z" fill="#4B2BD6" />
       <rect x="40" y="8" width="6" height="18" rx="3" fill={INK} />
       <rect x="94" y="8" width="6" height="18" rx="3" fill={INK} />
       {[0, 1, 2, 3].map((r) =>

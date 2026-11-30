@@ -140,7 +140,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
             <section key={g.label} className="space-y-4">
               <div className="flex items-baseline justify-between border-b border-line pb-2.5">
                 <h2 className="font-display text-[28px] leading-none text-ink">{g.label}</h2>
-                <span className="font-mono text-[12px] text-ink-muted">
+                <span className="tabular-nums text-[12px] text-ink-muted">
                   {g.items.length} event{g.items.length === 1 ? "" : "s"}
                 </span>
               </div>

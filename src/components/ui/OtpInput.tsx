@@ -38,7 +38,7 @@ export function OtpInput({
         key={i}
         aria-hidden
         className={cn(
-          "relative flex h-14 flex-1 items-center justify-center rounded-xl border bg-surface font-mono text-[24px] font-semibold tabular-nums text-ink transition-[border-color,box-shadow,background-color,transform] duration-fast sm:h-16 sm:text-[26px]",
+          "relative flex h-14 flex-1 items-center justify-center rounded-xl border bg-surface tabular-nums text-[24px] font-semibold text-ink transition-[border-color,box-shadow,background-color,transform] duration-fast sm:h-16 sm:text-[26px]",
           hasError
             ? "border-danger bg-danger-soft/40 text-danger"
             : isActive
