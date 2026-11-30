@@ -91,7 +91,7 @@ export function AppShell({
         {!isPublicLanding && <AutoBack pathname={pathname} />}
         {children}
       </main>
-      {ws !== "admin" && <SiteFooter viewer={viewer} />}
+      {ws !== "admin" && <SiteFooter />}
       <TabBar signedIn={!!viewer} />
       <BackToTop />
       <SearchDialog open={searchOpen} onClose={closeSearch} isOrganizer={!!viewer?.isOrganizer} onEnterCode={viewer ? () => setCodeOpen(true) : undefined} />
