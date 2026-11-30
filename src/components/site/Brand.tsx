@@ -14,7 +14,7 @@ export function BrandMark({
       fill="none"
       className={cn(
         "shrink-0",
-        tone === "white" ? "text-[#EFEAE0]" : tone === "ink" ? "text-[#161820]" : "text-[#D4B87A]",
+        tone === "white" ? "text-white" : tone === "ink" ? "text-[#1A1033]" : "text-violet",
         className,
       )}
       aria-hidden
@@ -26,7 +26,7 @@ export function BrandMark({
   );
 }
 
-/** Cormorant Garamond italic luxury wordmark in champagne gold. */
+/** Lowercase Instrument Serif italic wordmark in aubergine ink (white on violet blocks). */
 export function BrandLogo({
   className,
   tone = "brand",
@@ -37,25 +37,24 @@ export function BrandLogo({
   return (
     <span
       className={cn(
-        "inline-flex items-baseline font-display font-semibold italic tracking-[-0.015em] leading-none",
-        tone === "white" ? "text-[#D4B87A]" : tone === "ink" ? "text-[#161820]" : "text-[#D4B87A]",
+        "inline-flex items-baseline font-display italic tracking-[-0.02em] leading-none",
+        tone === "white" ? "text-white" : tone === "ink" ? "text-[#1A1033]" : "text-ink",
         className,
       )}
     >
-      EvntCult
+      evntcult
     </span>
   );
 }
 
-/** App icon tile: deep charcoal square with champagne gold rotary pass emblem. */
+/** App icon tile: violet square with a white pass emblem. */
 export function BrandTile({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" fill="none" className={cn("shrink-0", className)} role="img" aria-label="EvntCult">
-      <rect width="64" height="64" rx="14" fill="#161820" />
-      <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" stroke="#D4B87A" strokeOpacity="0.28" strokeWidth="1.5" />
-      <circle cx="32" cy="32" r="17" stroke="#D4B87A" strokeWidth="1.6" />
-      <circle cx="32" cy="32" r="6" stroke="#D4B87A" strokeWidth="1.6" />
-      <path d="M32 15v6M32 43v6M15 32h6M43 32h6" stroke="#D4B87A" strokeWidth="1.6" />
+      <rect width="64" height="64" rx="16" fill="#4B2BD6" />
+      <circle cx="32" cy="32" r="17" stroke="#FFFFFF" strokeWidth="1.8" />
+      <circle cx="32" cy="32" r="6" stroke="#FFFFFF" strokeWidth="1.8" />
+      <path d="M32 15v6M32 43v6M15 32h6M43 32h6" stroke="#FFFFFF" strokeWidth="1.8" />
     </svg>
   );
 }

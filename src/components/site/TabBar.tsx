@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { ATTEND_NAV, VISITOR_HREF, isMainActive, workspaceFor } from "@/components/shell/nav";
 
-/** Flush editorial mobile tab bar: 1px hairline border, ink ground, warm gold active state. */
+/** Phone tab bar: cream ground, 1px top hairline, violet active tab on a soft pill. */
 export function TabBar({ signedIn = true }: { signedIn?: boolean }) {
   const pathname = usePathname();
   const ws = workspaceFor(pathname);
@@ -34,12 +34,14 @@ export function TabBar({ signedIn = true }: { signedIn?: boolean }) {
                 href={!signedIn && VISITOR_HREF[item.href] ? VISITOR_HREF[item.href] : item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-[58px] flex-col items-center justify-center gap-1 transition-colors",
-                  active ? "text-[#D4B87A]" : "text-ink-muted hover:text-ink",
+                  "flex min-h-[60px] flex-col items-center justify-center gap-1 transition-colors duration-fast",
+                  active ? "text-violet" : "text-ink-muted hover:text-ink",
                 )}
               >
-                <Icon className="size-[19px]" strokeWidth={active ? 2 : 1.5} aria-hidden />
-                <span className="font-mono text-[10px] uppercase tracking-[0.05em]">
+                <span className={cn("grid h-7 w-12 place-items-center rounded-full transition-colors duration-fast", active && "bg-violet/10")}>
+                  <Icon className="size-[20px]" strokeWidth={active ? 2.1 : 1.6} aria-hidden />
+                </span>
+                <span className="text-[12px] font-medium">
                   {item.short ?? item.label}
                 </span>
               </Link>

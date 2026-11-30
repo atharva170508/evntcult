@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, IBM_Plex_Mono, Inter } from "next/font/google";
+import { IBM_Plex_Mono, Instrument_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 import { THEME_SCRIPT } from "@/components/site/ThemeSwitch";
@@ -7,16 +7,16 @@ import { MotionProvider } from "@/components/motion/MotionProvider";
 import { Toaster } from "@/components/ui/Toaster";
 import { PlayfulExtras } from "@/components/site/PlayfulExtras";
 
-const serif = Cormorant_Garamond({
+const serif = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
+  weight: ["400"],
   style: ["normal", "italic"],
   variable: "--font-serif",
   display: "swap",
 });
-const sans = Inter({
+const sans = Instrument_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500", "600"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -44,12 +44,12 @@ export const metadata: Metadata = {
   authors: [{ name: "Synchronous Labs", url: "mailto:evntcult@gmail.com" }],
   creator: "Synchronous Labs",
   publisher: "Synchronous Labs",
-  appleWebApp: { capable: true, title: "EvntCult", statusBarStyle: "black-translucent" },
+  appleWebApp: { capable: true, title: "EvntCult", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#161820",
-  colorScheme: "dark light",
+  themeColor: "#F6F3EC",
+  colorScheme: "light dark",
   viewportFit: "cover",
 };
 
@@ -62,7 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a
           href="#main"
-          className="fixed left-3 top-3 z-[100] -translate-y-20 rounded-[6px] bg-[#D4B87A] px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#161820] transition-transform focus:translate-y-0"
+          className="fixed left-3 top-3 z-[100] -translate-y-20 rounded-full bg-[#1A1033] px-4 py-2.5 text-[14px] font-medium text-white transition-transform focus:translate-y-0"
         >
           Skip to content
         </a>

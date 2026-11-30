@@ -19,14 +19,14 @@ import AlignmentPattern from "qrcode/lib/core/alignment-pattern";
 export type QrKind = "pass" | "upi" | "verify" | "volunteer" | "link" | "gate";
 
 export interface QrOptions {
-  /** Main colour: the event accent, or brand red. Darkened automatically for the data. */
+  /** Main colour: the event accent, or brand violet. Darkened automatically for the data. */
   accent?: string;
   /** Darkest colour; defaults to near-black. */
   ink?: string;
   kind?: QrKind;
 }
 
-const BRAND = "#E3264F";
+const BRAND = "#4B2BD6";
 
 /** Back-compat: the pass art used before (ink + accent). */
 export function qrArtSvg(payload: string, opts: { ink: string; accent: string }): string {

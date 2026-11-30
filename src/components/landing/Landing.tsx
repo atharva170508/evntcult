@@ -25,6 +25,7 @@ import { ChapterNav } from "./ChapterNav";
 import { DiscoverFeed } from "./DiscoverFeed";
 import { OrganizerBento } from "./OrganizerBento";
 import { EventArt } from "@/components/ui/EventArt";
+import { getLandingData } from "@/lib/data/landing";
 import { TapeLanding } from "./TapeLanding";
 
 const FAQ: [string, string][] = [
@@ -147,8 +148,10 @@ function CampusCalendar({ month }: { month: MonthPayload }) {
  * questions and sign-up. Nothing real (event names, dates, venues, people or counts) is shown or
  * even loaded until someone signs in.
  */
-export function PublicHome() {
-  return <TapeLanding />;
+export async function PublicHome() {
+  const data = await getLandingData();
+  const events = data.discover.length > 0 ? data.discover : data.ticker;
+  return <TapeLanding events={events} />;
 }
 
 function Questions() {

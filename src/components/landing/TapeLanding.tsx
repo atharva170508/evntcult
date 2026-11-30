@@ -1,305 +1,195 @@
-"use client";
-
 import Link from "next/link";
-import { m, useReducedMotion } from "motion/react";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { CATEGORY_HUBS } from "@/lib/discovery";
+import { brandQr } from "@/lib/qr-art";
+import { formatINR } from "@/lib/money";
+import { fmtDate, fmtTime } from "@/lib/utils";
+import { EventCard } from "./EventCard";
+import type { EventSummary } from "@/lib/data/types";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
-
-const PILLARS = [
-  { title: "Offline QR", sub: "Works without WiFi" },
-  { title: "Direct UPI", sub: "Zero platform fee" },
-  { title: "Photo Vault", sub: "Private face match" },
-  { title: "Certificates", sub: "Verified by link" },
+const FLOW = [
+  { n: "01", title: "Book in seconds", body: "Pick a night, tap once, and your pass is ready.", share: 35, cls: "bg-coral text-[#1A1033]" },
+  { n: "02", title: "Walk in offline", body: "Your QR works at the door even with no signal.", share: 40, cls: "bg-mint text-[#1A1033]" },
+  { n: "03", title: "Keep the photos", body: "Every shot you're in lands in your Photo Vault.", share: 25, cls: "bg-violet text-white" },
 ] as const;
 
-const STEPS = [
-  { num: "01", title: "Discover", sub: "Find what is on." },
-  { num: "02", title: "Claim", sub: "Free or direct UPI." },
-  { num: "03", title: "Enter", sub: "Scan offline at doors." },
-  { num: "04", title: "Keep", sub: "Photos & signed certs." },
+const SHOWCASE = [
+  { src: "/images/hero-hall.jpg", title: "Live concerts", href: "/category/cultural" },
+  { src: "/images/rooftop-night.jpg", title: "Rooftop nights", href: "/category/party" },
+  { src: "/images/stage-spotlight.jpg", title: "Talks and keynotes", href: "/category/talk" },
 ] as const;
 
-const GALLERY = [
-  {
-    src: "/images/rooftop-night.jpg",
-    title: "Rooftop Evenings",
-    href: "/category/party",
-    aspect: "aspect-[4/3]",
-  },
-  {
-    src: "/images/stage-spotlight.jpg",
-    title: "Keynotes & Panels",
-    href: "/category/talk",
-    aspect: "aspect-[3/4]",
-  },
-  {
-    src: "/images/hero-hall.jpg",
-    title: "Live Concerts",
-    href: "/category/cultural",
-    aspect: "aspect-[3/4]",
-  },
-  {
-    src: "/images/gate-desk.jpg",
-    title: "Instant Gate Entry",
-    href: "/passes",
-    aspect: "aspect-[4/3]",
-  },
-] as const;
+const DOT = ["bg-violet", "bg-coral", "bg-mint", "bg-sunny"] as const;
 
-/**
- * Luxury Minimal EvntCult Landing Page:
- * Deep charcoal (#161820), warm ivory (#EFEAE0), champagne gold (#D4B87A),
- * Cormorant Garamond 700 italic + Inter 300 — zero tag-strip clutter, zero calculators.
- */
-export function TapeLanding() {
-  const reduce = useReducedMotion();
+/** The pass preview in the hero: a tilted, fully coded phone card (no mockup images). */
+function PassCutout({ e }: { e: EventSummary | null }) {
+  const title = e?.title ?? "Rooftop Sessions";
+  const venue = e?.venueName ?? "Skyline Terrace";
+  const when = e ? `${fmtDate(e.startsAt, { weekday: "short", day: "numeric", month: "short" })}, ${fmtTime(e.startsAt)}` : "Sat 13 Dec, 8:00 pm";
+  const cap = e?.capacity ?? 200;
+  const taken = Math.min(cap, e?.registered ?? 142);
+  const qr = brandQr(`https://evntcult.caliper.workers.dev/events/${e?.slug ?? ""}`, { accent: "#4B2BD6", ink: "#1A1033", kind: "pass" });
+  const paid = Math.round(taken * 0.55);
+  const free = Math.round(taken * 0.3);
 
   return (
-    <div className="bg-[#161820] text-[#EFEAE0]">
-      {/* 1. HERO — Pure full-bleed photography, monumental serif, search & CTAs */}
-      <section
-        aria-labelledby="hero-h"
-        className="relative flex min-h-[clamp(560px,92vh,880px)] flex-col items-center justify-end overflow-hidden bg-[#161820] px-5 pb-[8vh] pt-28 text-center md:px-10"
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/hero-hall.jpg"
-          alt="Warm timber performance hall lit by tungsten pendant lamps"
-          fetchPriority="high"
-          className="absolute inset-0 size-full object-cover object-center"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to bottom, rgba(22,24,32,0.52) 0%, rgba(22,24,32,0.16) 40%, rgba(22,24,32,0.94) 100%)",
-          }}
-        />
+    <div className="relative mx-auto w-full max-w-[340px] rotate-2 rounded-[32px] border-4 border-[#1A1033] bg-white p-5 text-[#1A1033] motion-safe:animate-[pass-in_420ms_cubic-bezier(0.22,1,0.36,1)_both]">
+      <div className="flex items-center justify-between">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-mint px-2.5 py-1 text-[13px] font-medium">
+          <span className="size-1.5 rounded-full bg-[#0F7A4D]" aria-hidden /> On sale
+        </span>
+        <span className="text-[13px] tabular-nums text-[#5E5670]">{e?.feePaise ? formatINR(e.feePaise) : "Free"}</span>
+      </div>
+      <p className="mt-4 font-display text-[30px] leading-[1.02]">{title}</p>
+      <p className="mt-1.5 text-[14px] tabular-nums text-[#5E5670]">
+        {when}, {venue}
+      </p>
+      <div className="mt-5">
+        <div className="flex items-baseline justify-between text-[13px] tabular-nums">
+          <span className="font-medium">{taken} going</span>
+          <span className="text-[#5E5670]">{cap} seats</span>
+        </div>
+        <div className="mt-2 flex h-3 overflow-hidden rounded-full bg-[#ECE7DC]" aria-hidden>
+          <span className="bg-coral" style={{ width: `${(paid / cap) * 100}%` }} />
+          <span className="bg-mint" style={{ width: `${(free / cap) * 100}%` }} />
+          <span className="bg-violet" style={{ width: `${((taken - paid - free) / cap) * 100}%` }} />
+        </div>
+      </div>
+      <div className="mt-5 flex items-center gap-4 rounded-[20px] bg-[#F6F3EC] p-3">
+        <span className="size-[88px] shrink-0 rounded-[12px] bg-white p-1.5" dangerouslySetInnerHTML={{ __html: qr }} />
+        <span className="min-w-0">
+          <span className="block text-[13px] text-[#5E5670]">Your pass</span>
+          <span className="block font-display text-[22px] leading-tight">Admit one</span>
+          <span className="mt-0.5 block font-mono text-[12px] text-[#5E5670]">EC 0813</span>
+        </span>
+      </div>
+    </div>
+  );
+}
 
-        <div className="relative z-10 mx-auto flex w-full max-w-[920px] flex-col items-center">
-          <m.h1
-            id="hero-h"
-            initial={reduce ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: EASE }}
-            className="font-display font-bold italic leading-[0.88] tracking-[-0.02em] text-[#EFEAE0]"
-            style={{ fontSize: "clamp(60px, 9.4vw, 140px)" }}
-          >
-            Every Event.
-            <br />
-            <span className="text-[#D4B87A]">One Pass.</span>
-          </m.h1>
+/** Logged-out home: violet hero, one statement, the three-step bar, live events, categories, CTA. */
+export function TapeLanding({ events }: { events: EventSummary[] }) {
+  const lead = events[0] ?? null;
 
-          <m.div
-            initial={reduce ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.2, ease: EASE }}
-            className="mt-10 flex w-full max-w-[500px] flex-col items-center gap-5"
-          >
-            <form
-              action="/events"
-              method="get"
-              role="search"
-              className="flex w-full items-center gap-2 rounded-[4px] border border-[#EFEAE0]/25 bg-[#161820]/75 px-4 backdrop-blur-md transition-colors focus-within:border-[#D4B87A]"
-            >
-              <Search className="size-4 shrink-0 text-[#D4B87A]" aria-hidden />
-              <label htmlFor="hero-q" className="sr-only">
-                Search events
-              </label>
-              <input
-                id="hero-q"
-                name="q"
-                type="search"
-                placeholder="Search events or venues..."
-                className="h-12 min-w-0 flex-1 bg-transparent text-[14.5px] font-light text-[#EFEAE0] outline-none placeholder:text-[#EFEAE0]/55 [&::-webkit-search-cancel-button]:hidden"
-              />
-              <button
-                type="submit"
-                className="tr-meta inline-flex h-10 shrink-0 items-center gap-1 pl-2 text-[#D4B87A] hover:text-[#EFEAE0]"
-              >
-                Find <ArrowRight className="size-3.5" aria-hidden />
-              </button>
-            </form>
-
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link
-                href="/signin?mode=signup"
-                className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#D4B87A] px-7 text-[11px] font-medium uppercase tracking-[0.14em] text-[#161820] transition-colors hover:bg-[#E0C78E]"
-              >
-                <span>Claim a seat</span>
-                <ArrowRight className="size-3.5 transition-transform duration-base group-hover:translate-x-0.5" aria-hidden />
+  return (
+    <div className="px-3 pb-6 md:px-6">
+      <section aria-labelledby="hero-h" className="mx-auto mt-2 max-w-[1200px] overflow-hidden rounded-[32px] bg-violet text-white">
+        <div className="grid items-center gap-12 px-6 py-12 md:grid-cols-[1.15fr_1fr] md:px-14 md:py-20">
+          <div>
+            <p className="inline-flex rounded-full bg-mint px-3 py-1 text-[14px] font-medium text-[#1A1033]">Live events, zero friction</p>
+            <h1 id="hero-h" className="mt-6 font-display text-display-2xl">
+              Every live night, one <em>pass.</em>
+            </h1>
+            <p className="mt-5 max-w-[440px] text-[17px] leading-[1.5] text-[#D9D2FF]">
+              Find what&apos;s on near you, book in a tap and walk in with your phone.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/events" className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[16px] font-medium text-[#1A1033] transition-opacity duration-fast hover:opacity-90">
+                Explore events
               </Link>
-              <Link
-                href="/events"
-                className="inline-flex h-12 items-center rounded-[4px] border border-[#EFEAE0]/30 px-7 text-[11px] font-medium uppercase tracking-[0.14em] text-[#EFEAE0] transition-colors hover:border-[#D4B87A] hover:text-[#D4B87A]"
-              >
-                Explore
+              <Link href="/host" className="inline-flex h-12 items-center rounded-full border border-white/45 px-6 text-[16px] font-medium text-white transition-colors duration-fast hover:bg-white/10">
+                Host an event
               </Link>
             </div>
-          </m.div>
+          </div>
+          <PassCutout e={lead} />
         </div>
       </section>
 
-      {/* 2. PILLARS STRIP — 4 crisp phrases only */}
-      <section className="border-y border-[#2E3342] border-t-[#D4B87A]/70 bg-[#1E212B] py-12 md:py-14">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-8 px-5 lg:grid-cols-4 md:px-10">
-          {PILLARS.map((item, i) => (
-            <m.div
-              key={item.title}
-              initial={reduce ? false : { opacity: 0, x: -12 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.45, delay: i * 0.08, ease: EASE }}
-            >
-              <h2 className="font-display text-[28px] font-semibold italic leading-tight text-[#D4B87A]">
-                {item.title}
-              </h2>
-              <p className="mt-1.5 text-[13.5px] font-light text-[#9D978C]">{item.sub}</p>
-            </m.div>
+      <section className="mx-auto max-w-[900px] px-2 py-20 text-center md:py-28">
+        <p className="font-display text-[clamp(28px,3.6vw,44px)] leading-[1.15] tracking-[-0.01em] text-ink">
+          Built for <em>concerts</em>, <em>workshops</em>, <em>screenings</em>, <em>run clubs</em> and <em>late nights</em> across your city.
+        </p>
+      </section>
+
+      <section aria-labelledby="flow-h" className="mx-auto max-w-[1200px] px-2 md:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 id="flow-h" className="font-display text-display-xl text-ink">
+            One tap, start <em>to finish.</em>
+          </h2>
+          <p className="max-w-[340px] text-[16px] text-ink-muted">From booking to the photos afterwards, it all lives on one pass.</p>
+        </div>
+        <div className="mt-10 flex h-16 overflow-hidden rounded-full md:h-20">
+          {FLOW.map((f) => (
+            <div key={f.n} className={`flex items-center px-5 text-[14px] font-medium md:px-7 md:text-[16px] ${f.cls}`} style={{ width: `${f.share}%` }}>
+              <span className="truncate">
+                <span className="tabular-nums">{f.n}</span>
+                <span className="hidden sm:inline"> · {f.title}</span>
+              </span>
+            </div>
           ))}
         </div>
+        <ol className="mt-8 grid gap-6 md:grid-cols-3 md:gap-10">
+          {FLOW.map((f) => (
+            <li key={f.n} className="border-t border-line pt-5">
+              <p className="font-display text-[26px] leading-tight text-ink">{f.title}</p>
+              <p className="mt-2 text-[16px] text-ink-muted">{f.body}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      {/* 3. CATEGORIES — Pure architectural index rows */}
-      <section className="bg-[#161820] py-24 md:py-32">
-        <div className="mx-auto max-w-[1200px] px-5 md:px-10">
-          <div className="flex items-end justify-between gap-4">
-            <h2 className="font-display text-[clamp(42px,5.4vw,72px)] font-bold italic leading-[0.94] text-[#EFEAE0]">
-              Explore
-            </h2>
-            <Link
-              href="/events"
-              className="tr-meta tr-link inline-flex min-h-[44px] items-center text-[#9D978C] hover:text-[#D4B87A]"
-            >
-              All events
-            </Link>
-          </div>
-
-          <m.div
-            initial={reduce ? false : { scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55, ease: EASE }}
-            className="mt-8 h-px origin-left bg-[#D4B87A]/50"
-          />
-
-          <ul className="divide-y divide-[#2E3342] border-b border-[#2E3342]">
-            {CATEGORY_HUBS.map((hub, i) => (
-              <li key={hub.slug}>
-                <Link
-                  href={`/category/${hub.slug}`}
-                  className="group flex items-center justify-between gap-6 px-2 py-6 transition-colors duration-base hover:bg-[#1E212B] md:px-5 md:py-7"
-                >
-                  <div className="flex items-baseline gap-5 md:gap-8">
-                    <span className="font-mono text-[11px] tabular-nums text-[#9D978C]">
-                      0{i + 1}
-                    </span>
-                    <span className="font-display text-[clamp(30px,3.6vw,48px)] font-semibold italic leading-tight text-[#EFEAE0] transition-colors group-hover:text-[#D4B87A]">
-                      {hub.name}
-                    </span>
-                  </div>
-                  <ArrowRight
-                    className="size-5 shrink-0 text-[#D4B87A] transition-transform duration-base group-hover:translate-x-1.5"
-                    aria-hidden
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 4. EDITORIAL GALLERY — Sharp 3px-gap photography showcase */}
-      <section className="border-y border-[#2E3342] bg-[#1E212B] py-24 md:py-32">
-        <div className="mx-auto max-w-[1200px] px-5 md:px-10">
-          <h2 className="font-display text-[clamp(42px,5.4vw,72px)] font-bold italic leading-[0.94] text-[#EFEAE0]">
-            The Atmosphere
+      <section aria-labelledby="soon-h" className="mx-auto max-w-[1200px] px-2 pt-24 md:px-8 md:pt-32">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 id="soon-h" className="font-display text-display-xl text-ink">
+            Happening <em>soon</em>
           </h2>
-
-          <div className="mt-10 grid grid-cols-1 gap-[3px] md:grid-cols-2">
-            {GALLERY.map((item, idx) => (
-              <m.div
-                key={item.title}
-                initial={reduce ? false : { opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.55, delay: idx * 0.08, ease: EASE }}
-              >
-                <Link
-                  href={item.href}
-                  className={`group relative block overflow-hidden bg-[#161820] ${item.aspect}`}
-                >
+          <Link href="/events" className="inline-flex h-10 items-center gap-1.5 rounded-full border border-ink/20 px-4 text-[14px] font-medium text-ink transition-colors duration-fast hover:bg-sunken">
+            All events <ArrowRight className="size-4" aria-hidden />
+          </Link>
+        </div>
+        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {events.slice(0, 3).map((e) => (
+            <li key={e.id}>
+              <EventCard e={e} />
+            </li>
+          ))}
+          {SHOWCASE.slice(0, Math.max(0, 3 - events.length)).map((sc) => (
+            <li key={sc.src}>
+              <Link href={sc.href} className="group block h-full rounded-[20px] border border-line bg-surface p-2.5 transition-colors duration-base hover:border-line-strong">
+                <span className="relative block aspect-[4/3] overflow-hidden rounded-[14px] bg-sunken">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={item.src}
-                    alt={item.title}
-                    loading="lazy"
-                    className="size-full object-cover transition-transform duration-slow ease-out group-hover:scale-[1.03]"
-                  />
-                  <div className="absolute inset-0 flex items-end bg-[#161820]/0 p-6 transition-colors duration-base group-hover:bg-[#161820]/70 md:p-8">
-                    <div className="flex w-full items-center justify-between opacity-95 transition-opacity duration-base md:opacity-0 md:group-hover:opacity-100">
-                      <span className="font-display text-[32px] font-semibold italic leading-none text-[#EFEAE0]">
-                        {item.title}
-                      </span>
-                      <ArrowRight className="size-5 text-[#D4B87A]" aria-hidden />
-                    </div>
-                  </div>
-                </Link>
-              </m.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. FOUR STEPS — Minimal editorial cadence */}
-      <section className="bg-[#161820] py-24 md:py-28">
-        <div className="mx-auto max-w-[1200px] px-5 md:px-10">
-          <ol className="grid grid-cols-2 gap-10 lg:grid-cols-4 lg:gap-8">
-            {STEPS.map((step) => (
-              <li key={step.num} className="relative pt-10">
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute -top-2 left-0 select-none font-display text-[88px] font-bold italic leading-none text-[#D4B87A]/[0.09]"
-                >
-                  {step.num}
+                  <img src={sc.src} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-slow ease-out group-hover:scale-[1.03]" />
                 </span>
-                <p className="tr-meta relative text-[#D4B87A]">{step.num}</p>
-                <h3 className="relative mt-2 font-display text-[32px] font-semibold italic leading-tight text-[#EFEAE0]">
-                  {step.title}
-                </h3>
-                <p className="relative mt-2 text-[14.5px] font-light text-[#9D978C]">
-                  {step.sub}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </div>
+                <span className="block px-2 pb-2 pt-3.5">
+                  <span className="inline-flex rounded-full bg-sunken px-2.5 py-0.5 text-[13px] font-medium text-ink">Browse</span>
+                  <span className="mt-2.5 block font-display text-[24px] leading-[1.08] text-ink">{sc.title}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* 6. CHAMPAGNE GOLD CTA BAND — Monumental & silent */}
-      <section className="bg-[#D4B87A] py-20 text-[#161820] md:py-28">
-        <div className="mx-auto flex max-w-[920px] flex-col items-center px-5 text-center md:px-10">
-          <h2 className="font-display text-[clamp(44px,6.4vw,88px)] font-bold italic leading-[0.9] tracking-[-0.02em] text-[#161820]">
-            Your Next Event Starts Here.
-          </h2>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/signin?mode=signup"
-              className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#161820] px-7 text-[11px] font-medium uppercase tracking-[0.14em] text-[#EFEAE0] transition-colors hover:bg-[#262A36]"
-            >
-              <span>Sign up free</span>
-              <ArrowRight className="size-3.5 transition-transform duration-base group-hover:translate-x-0.5" aria-hidden />
-            </Link>
-            <Link
-              href="/host"
-              className="inline-flex h-12 items-center rounded-[4px] border border-[#161820]/35 px-7 text-[11px] font-medium uppercase tracking-[0.14em] text-[#161820] transition-colors hover:border-[#161820]"
-            >
-              Host an event
-            </Link>
-          </div>
+      <section aria-labelledby="cats-h" className="mx-auto max-w-[1200px] px-2 pt-24 md:px-8 md:pt-32">
+        <h2 id="cats-h" className="font-display text-display-xl text-ink">
+          Explore by <em>category</em>
+        </h2>
+        <ul className="mt-8 border-t border-line">
+          {CATEGORY_HUBS.map((c, i) => (
+            <li key={c.slug} className="border-b border-line">
+              <Link href={`/category/${c.slug}`} className="group flex min-h-[72px] items-center gap-5 py-4">
+                <span className="w-8 text-[14px] tabular-nums text-ink-muted">{String(i + 1).padStart(2, "0")}</span>
+                <span className={`size-3 shrink-0 rounded-full ${DOT[i % DOT.length]}`} aria-hidden />
+                <span className="flex-1 font-display text-[clamp(24px,2.6vw,32px)] leading-tight text-ink">{c.name}</span>
+                <ArrowUpRight className="size-5 shrink-0 text-ink-muted transition-transform duration-fast group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" aria-hidden />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="cta-h" className="mx-auto mt-24 max-w-[1200px] rounded-[32px] bg-[#1A1033] px-6 py-16 text-center text-white md:mt-32 md:py-20">
+        <h2 id="cta-h" className="mx-auto max-w-[640px] font-display text-display-xl">
+          Your next night out <em>starts here.</em>
+        </h2>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link href="/signin?mode=signup" className="inline-flex h-12 items-center rounded-full bg-white px-6 text-[16px] font-medium text-[#1A1033] transition-opacity duration-fast hover:opacity-90">
+            Get started
+          </Link>
+          <Link href="/host" className="inline-flex h-12 items-center rounded-full border border-white/45 px-6 text-[16px] font-medium text-white transition-colors duration-fast hover:bg-white/10">
+            Host an event
+          </Link>
         </div>
       </section>
     </div>

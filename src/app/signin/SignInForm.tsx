@@ -14,7 +14,7 @@ type ApiErr = { error?: { code: string; message: string } };
 const OWNER_EMAIL = "evntcult@gmail.com";
 
 const inputCls =
-  "mt-1.5 h-12 w-full rounded-tile border border-line bg-surface px-4 text-[15px] shadow-[inset_0_1px_1px_rgba(0,0,0,0.03)] transition-[border-color,box-shadow] duration-fast placeholder:text-ink-subtle hover:border-line-strong focus:border-ink focus:outline-none focus:ring-4 focus:ring-ink/[0.06]";
+  "mt-1.5 h-12 w-full rounded-[12px] border border-line bg-canvas px-4 text-[16px] transition-[border-color,box-shadow] duration-fast placeholder:text-ink-subtle hover:border-line-strong focus:border-violet focus:outline-none focus:ring-4 focus:ring-violet/10";
 
 /**
  * Sign in / sign up.
@@ -220,7 +220,7 @@ export function SignInForm({
       <form onSubmit={submit} className="mt-6 space-y-4">
         {step === "email" ? (
           <label className="block">
-            <span className="text-[13px] font-medium text-ink-2">Email</span>
+            <span className="text-[14px] font-medium text-ink-2">Email</span>
             <input
               type="email"
               required
@@ -247,7 +247,7 @@ export function SignInForm({
               </span>
             </p>
             <div className="block">
-              <span className="mb-2 block text-[13px] font-medium text-ink-2">
+              <span className="mb-2 block text-[14px] font-medium text-ink-2">
                 Enter 6-digit code
               </span>
               <OtpInput
@@ -267,7 +267,7 @@ export function SignInForm({
         {needName && (
           <>
             <label className="block">
-              <span className="text-[13px] font-medium text-ink-2">
+              <span className="text-[14px] font-medium text-ink-2">
                 Your name
               </span>
               <input
@@ -301,7 +301,7 @@ export function SignInForm({
 
         <button
           disabled={busy || (step === "code" && code.length !== 6)}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-[4px] whitespace-nowrap bg-[#D4B87A] text-[11px] font-medium uppercase tracking-[0.14em] text-[#161820] transition-colors duration-fast hover:bg-[#E0C78E] disabled:opacity-50"
+          className="flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-violet text-[16px] font-medium text-white transition-colors duration-fast hover:bg-violet-hover disabled:opacity-50"
         >
           {busy && <Loader2 className="size-4 animate-spin" aria-hidden />}
           {codeLogin && step === "email"

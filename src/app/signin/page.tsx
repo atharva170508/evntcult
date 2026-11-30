@@ -22,103 +22,51 @@ export default async function SignInPage({
   if (await getViewer()) redirect(next);
 
   return (
-    <main id="main" className="grid min-h-dvh bg-[#161820] text-[#EFEAE0] lg:grid-cols-[1.05fr_1fr]">
-      {/* Left half: full-bleed warm tungsten auditorium photograph */}
-      <aside className="relative hidden flex-col justify-between overflow-hidden border-r border-[#2E3342] bg-[#161820] p-12 text-[#EFEAE0] lg:flex xl:p-16">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/hero-hall.jpg"
-          alt=""
-          className="absolute inset-0 size-full object-cover opacity-55"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to bottom, rgba(22,24,32,0.6) 0%, rgba(22,24,32,0.32) 45%, rgba(22,24,32,0.92) 100%)",
-          }}
-        />
+    <main id="main" className="flex min-h-dvh flex-col bg-canvas px-4 py-5 text-ink md:px-8">
+      <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between">
+        <Link href="/dashboard" aria-label="EvntCult home">
+          <BrandLogo className="text-[30px]" />
+        </Link>
+        <Link href="/dashboard" className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-[14px] font-medium text-ink-2 hover:bg-sunken hover:text-ink">
+          <ArrowLeft className="size-4" aria-hidden />
+          Home
+        </Link>
+      </div>
 
-        <div className="relative z-10 flex items-center justify-between">
-          <Link href="/dashboard" aria-label="EvntCult home">
-            <BrandLogo className="text-[30px]" />
-          </Link>
-          <Link
-            href="/dashboard"
-            className="tr-meta tr-link inline-flex items-center gap-1.5 text-[#EFEAE0]/80 hover:text-[#D4B87A]"
-          >
-            <ArrowLeft className="size-3.5" aria-hidden />
-            Back
-          </Link>
-        </div>
-
-        <div className="relative z-10 my-auto py-12">
-          <h1 className="max-w-[11ch] font-display text-[clamp(52px,5.4vw,82px)] font-bold italic leading-[0.9] tracking-[-0.02em] text-[#EFEAE0]">
-            Every Event.
-            <br />
-            <span className="text-[#D4B87A]">One Pass.</span>
-          </h1>
-        </div>
-
-        <p className="tr-meta relative z-10 text-[#9D978C]">
-          EvntCult · Synchronous Labs
-        </p>
-      </aside>
-
-      {/* Right half: deep charcoal editorial sign-in form */}
-      <section className="flex flex-col justify-between bg-canvas px-5 py-6 md:px-10 lg:px-16 lg:py-12">
-        <div className="flex items-center justify-between lg:hidden">
-          <Link href="/dashboard" aria-label="EvntCult home">
-            <BrandLogo className="text-[28px]" />
-          </Link>
-          <Link href="/dashboard" className="tr-meta text-ink-muted hover:text-ink">
-            Home
-          </Link>
-        </div>
-
-        <div className="mx-auto my-auto w-full max-w-[440px] py-10">
-          <p className="tr-meta text-[#D4B87A]">
-            {signup ? "Create Account" : "Member Sign In"}
-          </p>
-          <h2 className="mt-3 font-display text-[48px] font-bold italic leading-[0.94] tracking-[-0.02em] text-ink">
+      <div className="mx-auto my-auto w-full max-w-[440px] py-10">
+        <div className="rounded-[24px] border border-line bg-surface p-6 md:p-8">
+          <h1 className="font-display text-[44px] leading-none tracking-[-0.015em] text-ink">
             {signup ? (
               <>
-                Get your <span className="text-[#D4B87A]">pass.</span>
+                Get your <em>pass.</em>
               </>
             ) : (
               <>
-                Welcome <span className="text-[#D4B87A]">back.</span>
+                Welcome <em>back.</em>
               </>
             )}
-          </h2>
-
+          </h1>
           <SignInForm next={next} signup={signup} codeLogin={codeLoginOn()} />
-
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 text-[14px] text-ink-muted">
-            <p>
-              {signup ? "Already have an account? " : "New here? "}
-              <Link
-                href={`/signin?${signup ? "" : "mode=signup&"}next=${encodeURIComponent(next)}`}
-                className="link"
-              >
-                {signup ? "Log in" : "Create an account"}
-              </Link>
-            </p>
-            <Link href="/dashboard" className="tr-meta text-ink-muted hover:text-ink">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5 text-[14px] text-ink-muted">
+            <Link
+              href={`/signin?${signup ? "" : "mode=signup&"}next=${encodeURIComponent(next)}`}
+              className="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink"
+            >
+              {signup ? "Log in instead" : "Create an account"}
+            </Link>
+            <Link href="/dashboard" className="hover:text-ink">
               Continue as guest
             </Link>
           </div>
         </div>
-
-        <p className="text-center text-[12.5px] font-light text-ink-muted lg:text-left">
+        <p className="mt-5 text-center text-[13px] text-ink-muted">
           By continuing you agree to our{" "}
           <Link href="/terms" className="underline underline-offset-4 hover:text-ink">
             Terms
           </Link>
           .
         </p>
-      </section>
+      </div>
     </main>
   );
 }

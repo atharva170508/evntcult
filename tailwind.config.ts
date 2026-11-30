@@ -2,9 +2,8 @@ import type { Config } from "tailwindcss";
 import animate from "tailwindcss-animate";
 
 /**
- * EvntCult Cinematic Editorial Design Tokens.
- * Deep charcoal (#161820), warm ivory (#EFEAE0), champagne gold (#D4B87A),
- * Cormorant Garamond 600/700 italic display, Inter 300/400/500 body & micro labels.
+ * EvntCult design tokens: warm cream (#F6F3EC), aubergine ink (#1A1033), violet (#4B2BD6),
+ * mint, coral and sun accents. Instrument Serif display, Instrument Sans UI, Plex Mono for codes.
  */
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
@@ -12,7 +11,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: "#EFEAE0",
+        paper: "#F6F3EC",
         canvas: "rgb(var(--c-canvas) / <alpha-value>)",
         surface: "rgb(var(--c-surface) / <alpha-value>)",
         sunken: "rgb(var(--c-sunken) / <alpha-value>)",
@@ -21,7 +20,18 @@ const config: Config = {
           DEFAULT: "rgb(var(--c-line) / <alpha-value>)",
           strong: "rgb(var(--c-line-strong) / <alpha-value>)",
         },
-        cream: "#EFEAE0",
+        cream: "#F6F3EC",
+        violet: {
+          DEFAULT: "rgb(var(--c-violet) / <alpha-value>)",
+          hover: "rgb(var(--c-violet-hover) / <alpha-value>)",
+          soft: "rgb(var(--c-accent-soft) / <alpha-value>)",
+          on: "#FFFFFF",
+          muted: "#D9D2FF",
+        },
+        mint: "#B8F5D4",
+        coral: "#FFB8A3",
+        sunny: "#FFE08A",
+        aubergine: { DEFAULT: "#1A1033", 2: "#241A45", deep: "#140F24" },
         lavender: {
           DEFAULT: "rgb(var(--c-lavender) / <alpha-value>)",
           hover: "rgb(var(--c-lavender-hover) / <alpha-value>)",
@@ -31,20 +41,20 @@ const config: Config = {
           2: "rgb(var(--c-ink-2) / <alpha-value>)",
           muted: "rgb(var(--c-ink-muted) / <alpha-value>)",
           subtle: "rgb(var(--c-ink-subtle) / <alpha-value>)",
-          inverse: "#161820",
+          inverse: "#FFFFFF",
         },
         night: {
-          DEFAULT: "#161820",
-          2: "#1E212B",
-          3: "#101218",
-          line: "rgba(239,234,224,0.14)",
+          DEFAULT: "#1A1033",
+          2: "#241A45",
+          3: "#140F24",
+          line: "rgba(255,255,255,0.16)",
         },
         accent: {
-          DEFAULT: "#D4B87A",
-          hover: "#E0C78E",
+          DEFAULT: "rgb(var(--c-violet) / <alpha-value>)",
+          hover: "rgb(var(--c-violet-hover) / <alpha-value>)",
           soft: "rgb(var(--c-accent-soft) / <alpha-value>)",
           ink: "rgb(var(--c-accent-ink) / <alpha-value>)",
-          foreground: "#161820",
+          foreground: "#FFFFFF",
         },
         background: "rgb(var(--c-canvas) / <alpha-value>)",
         foreground: "rgb(var(--c-ink) / <alpha-value>)",
@@ -70,20 +80,20 @@ const config: Config = {
         },
         destructive: {
           DEFAULT: "rgb(var(--c-danger) / <alpha-value>)",
-          foreground: "#EFEAE0",
+          foreground: "#FFFFFF",
         },
         border: "rgb(var(--c-line) / <alpha-value>)",
         input: "rgb(var(--c-line-strong) / <alpha-value>)",
-        ring: "#D4B87A",
+        ring: "rgb(var(--c-violet) / <alpha-value>)",
         gold: {
-          DEFAULT: "#D4B87A",
+          DEFAULT: "rgb(var(--c-violet) / <alpha-value>)",
           soft: "rgb(var(--c-gold-soft) / <alpha-value>)",
           ink: "rgb(var(--c-gold-ink) / <alpha-value>)",
         },
         live: {
           DEFAULT: "rgb(var(--c-live) / <alpha-value>)",
           soft: "rgb(var(--c-live-soft) / <alpha-value>)",
-          dot: "#D4B87A",
+          dot: "#0F7A4D",
         },
         warn: {
           DEFAULT: "rgb(var(--c-warn) / <alpha-value>)",
@@ -93,14 +103,14 @@ const config: Config = {
           DEFAULT: "rgb(var(--c-danger) / <alpha-value>)",
           soft: "rgb(var(--c-danger-soft) / <alpha-value>)",
         },
-        volt: { DEFAULT: "#D4B87A", hover: "#E0C78E" },
+        volt: { DEFAULT: "rgb(var(--c-violet) / <alpha-value>)", hover: "rgb(var(--c-violet-hover) / <alpha-value>)" },
         brand: {
-          DEFAULT: "#D4B87A",
-          hover: "#E0C78E",
+          DEFAULT: "rgb(var(--c-violet) / <alpha-value>)",
+          hover: "rgb(var(--c-violet-hover) / <alpha-value>)",
           soft: "rgb(var(--c-accent-soft) / <alpha-value>)",
           ink: "rgb(var(--c-accent-ink) / <alpha-value>)",
         },
-        sun: "rgb(var(--c-warn) / <alpha-value>)",
+        sun: "#FFE08A",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "-apple-system", "sans-serif"],
@@ -111,16 +121,16 @@ const config: Config = {
         brand: ["var(--font-serif)", "ui-serif", "Georgia", "serif"],
       },
       fontSize: {
-        "display-2xl": ["clamp(44px, 5.8vw, 76px)", { lineHeight: "0.94", letterSpacing: "-0.02em" }],
-        "display-xl": ["clamp(36px, 4.2vw, 56px)", { lineHeight: "0.98", letterSpacing: "-0.02em" }],
-        "display-lg": ["clamp(28px, 3vw, 42px)", { lineHeight: "1.04", letterSpacing: "-0.015em" }],
+        "display-2xl": ["clamp(48px, 6.2vw, 84px)", { lineHeight: "0.96", letterSpacing: "-0.02em" }],
+        "display-xl": ["clamp(36px, 4.4vw, 56px)", { lineHeight: "1", letterSpacing: "-0.015em" }],
+        "display-lg": ["clamp(28px, 3.6vw, 44px)", { lineHeight: "1.04", letterSpacing: "-0.015em" }],
         "display-md": ["clamp(22px, 2.2vw, 28px)", { lineHeight: "1.14", letterSpacing: "-0.01em" }],
         h3: ["22px", { lineHeight: "1.25", letterSpacing: "-0.01em" }],
         h4: ["16px", { lineHeight: "1.35" }],
-        body: ["16px", { lineHeight: "1.6" }],
+        body: ["16px", { lineHeight: "1.55" }],
         lead: ["18px", { lineHeight: "1.55" }],
         small: ["14px", { lineHeight: "1.5" }],
-        micro: ["10.5px", { lineHeight: "1.3", letterSpacing: "0.14em" }],
+        micro: ["13px", { lineHeight: "1.35", letterSpacing: "0" }],
       },
       letterSpacing: {
         tightest: "-0.025em",
@@ -135,9 +145,9 @@ const config: Config = {
         prose: "680px",
       },
       borderRadius: {
-        tile: "8px",
-        card: "8px",
-        panel: "20px",
+        tile: "10px",
+        card: "16px",
+        panel: "32px",
         "4xl": "24px",
       },
       boxShadow: {

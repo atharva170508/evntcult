@@ -3,32 +3,29 @@ import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * Buttons. Anatomy: 8/12/14px corners by size, semibold label, a soft light that follows the
- * cursor (ui-sheen), a 1px lift on hover and a 0.975 press (ui-press). Add `rounded-full` for pills.
- * `accent` is the call to action: lavender with a 2px dark outline (Register, Sign up, Create).
- * `primary` is solid dark; `secondary` is white with a dark outline.
+ * Buttons. Pills for page and hero actions (md, lg); 12px corners for compact inline ones (sm).
+ * `primary` is solid aubergine on cream. `accent` is violet, the register and hero call to action.
+ * `light` and `outlineLight` sit on violet or aubergine blocks. Only transform and opacity animate.
  */
 const variants = {
   primary: "bg-ink text-canvas hover:opacity-90",
-  accent:
-    "whitespace-nowrap bg-[#D4B87A] text-[#161820] hover:bg-[#E0C78E]",
-  secondary:
-    "border border-line-strong bg-transparent text-ink hover:border-[#D4B87A] hover:text-[#D4B87A]",
-  ghost: "text-ink-muted hover:bg-surface hover:text-ink",
-  soft: "border border-line bg-surface text-ink hover:border-line-strong",
-  danger:
-    "border border-line-strong bg-surface text-danger hover:bg-danger-soft",
-  light: "bg-[#EFEAE0] text-[#161820] hover:bg-[#EFEAE0]/90",
+  accent: "whitespace-nowrap bg-violet text-white hover:bg-violet-hover",
+  secondary: "border border-ink/20 bg-transparent text-ink hover:bg-sunken",
+  ghost: "text-ink-muted hover:bg-sunken hover:text-ink",
+  soft: "bg-sunken text-ink hover:bg-mist",
+  danger: "border border-ink/20 bg-transparent text-danger hover:bg-danger-soft",
+  light: "bg-white text-[#1A1033] hover:opacity-90",
+  outlineLight: "border border-white/45 bg-transparent text-white hover:bg-white/10",
 
-  volt: "whitespace-nowrap bg-[#D4B87A] text-[#161820] hover:bg-[#E0C78E]",
-  brand: "whitespace-nowrap bg-[#D4B87A] text-[#161820] hover:bg-[#E0C78E]",
-  glass: "border border-line bg-surface text-ink hover:border-line-strong",
+  volt: "whitespace-nowrap bg-violet text-white hover:bg-violet-hover",
+  brand: "whitespace-nowrap bg-violet text-white hover:bg-violet-hover",
+  glass: "bg-sunken text-ink hover:bg-mist",
 } as const;
 
 const sizes = {
-  sm: "h-9 gap-1.5 rounded-[8px] px-3.5 text-[13px]",
-  md: "h-11 gap-2 rounded-[8px] px-5 text-[14px]",
-  lg: "h-12 gap-2 rounded-full px-6 text-[15px]",
+  sm: "h-9 gap-1.5 rounded-[12px] px-3.5 text-[14px]",
+  md: "h-11 gap-2 rounded-full px-5 text-[15px]",
+  lg: "h-12 gap-2 rounded-full px-6 text-[16px]",
 } as const;
 
 export type ButtonVariant = keyof typeof variants;

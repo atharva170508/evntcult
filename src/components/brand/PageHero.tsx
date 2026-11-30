@@ -1,18 +1,22 @@
 import { cn } from "@/lib/utils";
 import { Entrance } from "@/components/motion/MaskedLines";
 
+const PILL = { mint: "bg-mint", coral: "bg-coral", sun: "bg-sunny", violet: "bg-violet text-white" } as const;
+
 /**
- * Editorial Page Masthead: monumental Cormorant Garamond italic heading,
- * champagne-gold bottom accent rule, quiet metadata and actions on the right.
+ * Page masthead: Instrument Serif heading (wrap one word in <em> for the italic accent), an
+ * optional mint or coral pill eyebrow, a one-line muted subtitle, pill actions on the right.
  */
 export function PageHero({
   eyebrow,
+  eyebrowTone = "mint",
   title,
   sub,
   actions,
   className,
 }: {
   eyebrow?: React.ReactNode;
+  eyebrowTone?: keyof typeof PILL;
   title: React.ReactNode;
   sub?: React.ReactNode;
   actions?: React.ReactNode;
@@ -22,18 +26,20 @@ export function PageHero({
   return (
     <header
       className={cn(
-        "flex flex-wrap items-end justify-between gap-x-8 gap-y-5 border-b border-line pb-7 pt-6 md:pb-8 md:pt-8",
+        "flex flex-wrap items-end justify-between gap-x-8 gap-y-5 border-b border-line pb-7 pt-6 md:pb-8 md:pt-10",
         className,
       )}
     >
       <Entrance delay={0.04} className="min-w-0 max-w-3xl">
-        {eyebrow && <p className="tr-meta mb-2 text-[#D4B87A]">{eyebrow}</p>}
-        <h1 className="font-display text-[clamp(40px,5.2vw,68px)] font-bold italic leading-[0.94] tracking-[-0.02em] text-ink">
-          {title}
-        </h1>
-        {sub && <div className="mt-2.5 text-[15px] font-light text-ink-muted">{sub}</div>}
+        {eyebrow && (
+          <p className={cn("mb-3 inline-flex rounded-full px-3 py-1 text-[13px] font-medium text-[#1A1033]", PILL[eyebrowTone])}>
+            {eyebrow}
+          </p>
+        )}
+        <h1 className="font-display text-display-xl text-ink">{title}</h1>
+        {sub && <div className="mt-3 text-[16px] text-ink-muted">{sub}</div>}
       </Entrance>
-      {actions && <div className="flex flex-wrap items-center gap-3">{actions}</div>}
+      {actions && <div className="flex flex-wrap items-center gap-2.5">{actions}</div>}
     </header>
   );
 }
