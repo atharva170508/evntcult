@@ -24,13 +24,6 @@ async function logout() {
   window.location.href = "/dashboard";
 }
 
-const PUBLIC_LINKS = [
-  { href: "/events", label: "Events" },
-  { href: "/calendar", label: "Calendar" },
-  { href: "/passes", label: "Passes" },
-  { href: "/host", label: "Host" },
-];
-
 const SIGNED_IN_LINKS = [
   { href: "/dashboard", label: "Home" },
   { href: "/events", label: "Events" },
@@ -68,7 +61,8 @@ export function SiteHeader({
 
   useEffect(() => setMobileMenu(false), [pathname]);
 
-  const navLinks = ws === "admin" ? [] : viewer ? SIGNED_IN_LINKS : PUBLIC_LINKS;
+  // Visitors get a bare header (logo, Log in, Sign up): no menu, no search, no hosting.
+  const navLinks = ws === "admin" || !viewer ? [] : SIGNED_IN_LINKS;
   const pill =
     "inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-ink px-5 text-[14px] font-medium text-canvas transition-opacity duration-fast hover:opacity-90";
 
@@ -115,7 +109,7 @@ export function SiteHeader({
           )}
 
           <div className="flex items-center justify-end gap-2">
-            {ws !== "admin" && (
+            {ws !== "admin" && viewer && (
               <button
                 type="button"
                 onClick={onSearch}
@@ -138,17 +132,23 @@ export function SiteHeader({
                 </>
               ) : ws !== "admin" ? (
                 <Link href={viewer.isOrganizer ? "/organizer/events/new" : "/host"} className={pill}>
-                  Host event
+                  {viewer.isOrganizer ? "Host an Event" : "Apply to host"}
                 </Link>
               ) : null}
               {viewer && <AccountMenu viewer={viewer} ws={ws} onEnterCode={onEnterCode} />}
             </div>
             <div className="flex items-center gap-1 md:hidden">
               {!viewer && (
-                <Link href="/signin?mode=signup" className="inline-flex h-10 items-center rounded-full bg-ink px-4 text-[14px] font-medium text-canvas">
-                  Sign up
-                </Link>
+                <>
+                  <Link href="/signin" className="inline-flex h-10 items-center rounded-full px-3 text-[14px] font-medium text-ink-2 hover:text-ink">
+                    Log in
+                  </Link>
+                  <Link href="/signin?mode=signup" className="inline-flex h-10 items-center rounded-full bg-ink px-4 text-[14px] font-medium text-canvas">
+                    Sign up
+                  </Link>
+                </>
               )}
+              {viewer && (
               <button
                 type="button"
                 onClick={() => setMobileMenu(true)}
@@ -164,6 +164,7 @@ export function SiteHeader({
                   <Menu className="size-5" aria-hidden />
                 )}
               </button>
+              )}
             </div>
           </div>
         </div>
@@ -298,7 +299,7 @@ function MobileDrawer({
   return (
     <BottomSheet label="Navigation menu" onClose={onClose}>
       <nav aria-label="Mobile navigation" className="divide-y divide-line border-t border-line">
-        {(viewer ? SIGNED_IN_LINKS : PUBLIC_LINKS).map((item) => (
+        {(viewer ? SIGNED_IN_LINKS : []).map((item) => (
           <Link
             key={item.href}
             href={item.href}

@@ -1,18 +1,13 @@
 import Link from "next/link";
 import { ThemeSwitch } from "./ThemeSwitch";
 import { BrandLogo } from "./Brand";
-import type { NavViewer } from "./SiteHeader";
 
-/** Compact footer: an inset violet block with the wordmark, five links and the theme switch. */
-export function SiteFooter({ viewer }: { viewer: NavViewer | null }) {
-  const links = [
-    { href: "/events", label: "Events" },
-    { href: "/calendar", label: "Calendar" },
-    { href: "/passes", label: "Passes" },
-    { href: viewer?.isOrganizer ? "/organizer" : "/host", label: "Host" },
-    { href: "/terms", label: "Terms" },
-  ];
-
+/**
+ * Compact footer: an inset violet block with the wordmark, the Terms link, the Synchronous Labs
+ * credit and contact email, and the theme switch. The same for everyone; page links live in the header
+ * and tab bar.
+ */
+export function SiteFooter() {
   return (
     <footer className="px-3 pb-24 pt-10 print:hidden md:px-6 md:pb-6">
       <div className="mx-auto max-w-[1200px] rounded-[32px] bg-violet px-6 py-10 text-white md:px-12 md:py-12">
@@ -21,19 +16,25 @@ export function SiteFooter({ viewer }: { viewer: NavViewer | null }) {
             <BrandLogo tone="white" className="text-[44px] md:text-[56px]" />
           </Link>
           <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-1">
-            {links.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-white/85 transition-colors duration-fast hover:text-white"
-              >
-                {item.label}
-              </Link>
-            ))}
+            <Link
+              href="/terms"
+              className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-white/85 underline decoration-white/35 underline-offset-4 transition-colors duration-fast hover:text-white hover:decoration-white"
+            >
+              Terms &amp; Conditions
+            </Link>
           </nav>
         </div>
-        <div className="mt-8 flex flex-col gap-4 border-t border-white/20 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[14px] text-[#D9D2FF]">© {new Date().getFullYear()} EvntCult</p>
+        <div className="mt-8 grid gap-6 border-t border-white/20 pt-6 sm:grid-cols-[1fr_auto] sm:items-end">
+          <div className="space-y-1 text-[14px]">
+            <p className="font-medium text-white">Made by Synchronous Labs</p>
+            <p className="text-violet-muted">Many minds. One momentum.</p>
+            <p className="pt-2">
+              <a href="mailto:evntcult@gmail.com" className="text-white/85 underline decoration-white/35 underline-offset-4 hover:text-white hover:decoration-white">
+                evntcult@gmail.com
+              </a>
+            </p>
+            <p className="pt-2 text-violet-muted">© {new Date().getFullYear()} EvntCult</p>
+          </div>
           <ThemeSwitch className="max-w-[240px] bg-white/10 [&_[aria-checked=false]]:text-white/80 [&_[aria-checked=true]]:bg-white [&_[aria-checked=true]]:text-[#1A1033]" />
         </div>
       </div>

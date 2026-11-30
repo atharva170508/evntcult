@@ -252,7 +252,8 @@ Loaded with `next/font/google` in `src/app/layout.tsx`: **Instrument Serif** 400
 ## Layout
 
 - **Shell:** content sits in a centred column of 1200px (`max-w-shell`, 1320px for wide views like the calendar) with a fluid gutter `px-gutter` (20–40px). Long text is capped at 680px (`max-w-prose`).
-- **Header:** sticky, 72px, paper background with no blur; logo on the left, the five main links as pills in the middle on `md+` (Home, Discover, Calendar, My Passes, Certificates), then search, code, Host an Event (organizers only), notifications and the account menu.
+- **Header:** sticky, 72px, paper background with no blur. Signed in: logo on the left, the five main links as pills in the middle on `md+` (Home, Discover, Calendar, My Passes, Certificates), then search, Host an Event (organizers) or Apply to host (everyone else), notifications and the account menu. Logged out: only the logo, Log in and Sign up, with no menu and no search.
+- **Footer:** an inset violet block with the wordmark, the Terms & Conditions link, "Made by Synchronous Labs", the tagline "Many minds. One momentum.", evntcult@gmail.com and the theme switch. No page links.
 - **Phones:** below `md` the header collapses to logo, search and avatar, and a fixed **tab bar** with the same five destinations sits at the bottom (paper, 1px top hairline, 60px tabs, the active icon on a faint violet pill, safe-area padding). Sub-pages get a top-left Back button.
 - **Sections** are separated by generous space (`py-section`, 88–140px on landing pages) and hairlines, not boxes.
 - **Breakpoints** are Tailwind's defaults (`sm` 640, `md` 768, `lg` 1024, `xl` 1280). Every screen must work at 320px with no sideways scroll.
@@ -282,7 +283,7 @@ Shared building blocks live in `src/components/ui/`. Use them rather than restyl
 - **Segmented control** (`.ui-seg`): a sunken capsule; the selected item is an ink pill with paper text that slides between options.
 - **Switch and checkbox** (`.ui-switch`, `.ui-checkbox`): violet when on; the checkmark draws in.
 - **Event card** (`components/landing/EventCard.tsx`) and **PassCard** (`components/dashboard/PassCard.tsx`) as described under Shapes.
-- **Homepage:** a violet 32px-corner hero block with one serif statement and a tilted, fully coded pass card (no mockup images), then a three-step "how it works" bar, upcoming events, categories and a closing call to action.
+- **Logged-out homepage** (`components/landing/PublicLanding.tsx`): a violet 32px-corner hero introducing EvntCult, beside a glimpse of the signed-in home (made-up content, tagged "Example"); then **OnePass** (what it is, with a 5-step timeline from sign-up to door, updates and questions); then **Photo Vault** (an example photo grid with your photos picked out by face identification); then an aubergine "Organizers keep 100%" block (zero platform cut, no middlemen, no hidden fees); then a sign-up close. No real events and no hosting links.
 - **Logo** (`BrandLogo`): the lowercase serif wordmark "evntcult" in ink (white on violet), with the pass emblem (`LogoIcon`).
 - **Motion:** easing `cubic-bezier(0.22, 1, 0.36, 1)`; durations 160ms (tap), 180–250ms (UI, menus), 550ms (entrances). Buttons press to 98.5%. Entrances are short fades and rises (`Entrance`, `Reveal`). Looping animation is only for things that are genuinely live (the gate scanner line, a live sweep). Everything respects `prefers-reduced-motion`.
 

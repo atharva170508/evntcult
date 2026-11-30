@@ -24,8 +24,7 @@ import { ChapterNav } from "./ChapterNav";
 import { DiscoverFeed } from "./DiscoverFeed";
 import { OrganizerBento } from "./OrganizerBento";
 import { EventArt } from "@/components/ui/EventArt";
-import { getLandingData } from "@/lib/data/landing";
-import { TapeLanding } from "./TapeLanding";
+import { PublicLanding } from "./PublicLanding";
 
 const FAQ: [string, string][] = [
   [
@@ -143,14 +142,12 @@ function CampusCalendar({ month }: { month: MonthPayload }) {
 }
 
 /**
- * The homepage for visitors: welcome, OnePass, a labelled example of the signed-in home, the app,
- * questions and sign-up. Nothing real (event names, dates, venues, people or counts) is shown or
- * even loaded until someone signs in.
+ * The homepage for visitors: hero with a labelled glimpse of the signed-in home, OnePass, Photo Vault,
+ * organizers keep 100%, sign up. Nothing real (event names, dates, venues, people or counts) is
+ * shown or even loaded until someone signs in.
  */
-export async function PublicHome() {
-  const data = await getLandingData();
-  const events = data.discover.length > 0 ? data.discover : data.ticker;
-  return <TapeLanding events={events} />;
+export function PublicHome() {
+  return <PublicLanding />;
 }
 
 function Questions() {
