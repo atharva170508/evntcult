@@ -258,7 +258,7 @@ export function SearchDialog({
             <span ref={pill} aria-hidden className="pointer-events-none absolute inset-x-2 top-0 rounded-xl bg-sunken opacity-0 transition-[transform,height] duration-150 ease-[var(--ease-menu)]" />
             {items.length === 0 && !loading && (
               <p className="px-4 py-10 text-center text-[15px] text-ink-muted">
-                No events match &ldquo;{q.trim()}&rdquo;. Try a club, a venue or a kind of event.
+                No events match &ldquo;{q.trim()}&rdquo;. Try a host, a venue or a kind of event.
               </p>
             )}
             {items.map((it, i) => {

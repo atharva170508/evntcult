@@ -18,7 +18,7 @@ const KINDS: { key: string; label: string; href: string }[] = [
   { key: "free", label: "Free", href: "/events?price=free" },
 ];
 
-/** Minimal editorial category rail: uppercase tracked labels with champagne-gold underline. */
+/** Category pills: the active one is a solid ink pill. */
 export function KindRail() {
   const pathname = usePathname();
   const params = useSearchParams();

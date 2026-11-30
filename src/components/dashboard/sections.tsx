@@ -42,7 +42,7 @@ import { formatINR } from "@/lib/money";
 import { cn, fmtDate, fmtRange, fmtTime, relative } from "@/lib/utils";
 
 export const CATEGORY_LABEL: Record<string, string> = {
-  FEST: "Fest",
+  FEST: "Festival",
   PARTY: "Party",
   SPORTS: "Sports",
   GAMING: "Gaming",

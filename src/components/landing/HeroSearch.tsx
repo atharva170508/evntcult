@@ -41,7 +41,7 @@ export function HeroSearch() {
         <input
           name="q"
           type="search"
-          placeholder="Search concerts, hackathons, workshops, or clubs…"
+          placeholder="Search concerts, hackathons, workshops, or hosts…"
           className="h-12 min-w-0 flex-1 bg-transparent text-[15.5px] text-ink outline-none focus-visible:shadow-none placeholder:text-ink-subtle [&::-webkit-search-cancel-button]:hidden"
         />
       </label>

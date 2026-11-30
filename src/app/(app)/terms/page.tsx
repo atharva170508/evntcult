@@ -31,7 +31,7 @@ const SECTIONS: { id: string; title: string; body: React.ReactNode }[] = [
       <>
         <p>EvntCult is a tool. It lists events, lets you register, gives you a pass, and helps organizers check people in, share updates, photos and certificates.</p>
         <p>
-          <b>Events are run by their organizers</b> (people, clubs, communities and companies), not by EvntCult or Synchronous Labs. The organizer is responsible for the event itself: what
+          <b>Events are run by their organizers</b> (people, groups, communities and companies), not by EvntCult or Synchronous Labs. The organizer is responsible for the event itself: what
           happens there, its timing, venue, safety, pricing, refunds and any changes or cancellations.
         </p>
       </>

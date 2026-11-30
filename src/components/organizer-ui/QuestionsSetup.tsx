@@ -5,12 +5,12 @@ import { Button, Section, Segmented, apiJson } from "./primitives";
 import type { Question } from "@/lib/data/questions";
 import { CheckMark, SwitchMark } from "@/components/ui/Switch";
 
-/** One-click questions college fests and hackathons ask for, ready to count and export. */
+/** One-click questions hosts and hackathons ask for, ready to count and export. */
 const PRESETS: { name: string; label: string; kind: "text" | "choice"; options?: string[]; required: boolean }[] = [
   { name: "Food", label: "Food preference", kind: "choice", options: ["Veg", "Non-veg", "Jain", "Vegan", "Eggetarian"], required: true },
   { name: "Allergies", label: "Allergies or food you can't eat", kind: "text", required: false },
   { name: "T-shirt size", label: "T-shirt size", kind: "choice", options: ["XS", "S", "M", "L", "XL", "XXL"], required: true },
-  { name: "College", label: "College", kind: "text", required: true },
+  { name: "Organization", label: "Organization", kind: "text", required: true },
   { name: "Year", label: "Year of study", kind: "choice", options: ["1st year", "2nd year", "3rd year", "4th year", "Other"], required: true },
   { name: "Roll number", label: "Roll number", kind: "text", required: false },
   { name: "GitHub or LinkedIn", label: "GitHub or LinkedIn", kind: "text", required: false },

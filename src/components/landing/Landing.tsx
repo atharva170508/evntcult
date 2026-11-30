@@ -19,7 +19,6 @@ import { OnePassInteractive } from "./OnePassInteractive";
 import { VaultSpotlight } from "./VaultSpotlight";
 import { ThemeStudioDemo } from "./ThemeStudioDemo";
 import { SocialPulseDemo } from "./SocialPulseDemo";
-import { SavingsCalculator } from "./SavingsCalculator";
 import { ExploreHubsBand } from "./ExploreHubsBand";
 import { ChapterNav } from "./ChapterNav";
 import { DiscoverFeed } from "./DiscoverFeed";

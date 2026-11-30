@@ -541,16 +541,17 @@
 .bg-ink.text-white svg { color: inherit; }
 
 /* Dark mode: map literal white fills onto the aubergine surface. */
-.dark .bg-white { background-color: rgb(var(--c-surface)); }
+.dark .bg-white:not(.bg-violet .bg-white, .paper-keep .bg-white, .paper-keep.bg-white) { background-color: rgb(var(--c-surface)); }
 .dark .bg-white\/95,
 .dark .bg-white\/90 { background-color: rgb(var(--c-surface) / 0.95); }
 .dark .bg-ink.text-white,
 .dark .bg-ink .text-white { color: #140F24; }
 .dark .ring-ink { --tw-ring-color: rgba(246, 243, 236, 0.25); }
 
-/* Always-light areas: scannable passes and printed paper. */
+/* Always-light areas: scannable passes, printed paper and white cards on violet. */
 .paper-keep,
-.tr-paper {
+.tr-paper,
+.bg-violet .bg-white {
   --c-canvas: 246 243 236;
   --c-surface: 255 255 255;
   --c-sunken: 236 231 220;

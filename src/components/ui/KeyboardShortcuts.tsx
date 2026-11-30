@@ -138,7 +138,7 @@ export function KeyboardShortcuts({
           <button
             aria-label="Close shortcuts"
             onClick={() => setHelpOpen(false)}
-            className="absolute inset-0 bg-night/45 backdrop-blur-[3px]"
+            className="absolute inset-0 bg-[#1A1033]/40"
           />
           <div className="relative mx-auto mt-[14vh] w-[calc(100%-32px)] max-w-[440px] rounded-[20px] border border-line-strong bg-surface p-6 shadow-pop">
             <div className="flex items-baseline justify-between border-b border-line pb-3">

@@ -98,7 +98,7 @@ export function TapeLanding({ events }: { events: EventSummary[] }) {
 
       <section className="mx-auto max-w-[900px] px-2 py-20 text-center md:py-28">
         <p className="font-display text-[clamp(28px,3.6vw,44px)] leading-[1.15] tracking-[-0.01em] text-ink">
-          Built for <em>concerts</em>, <em>workshops</em>, <em>screenings</em>, <em>run clubs</em> and <em>late nights</em> across your city.
+          Built for <em>concerts</em>, <em>workshops</em>, <em>screenings</em>, <em>comedy nights</em> and <em>late nights</em> across your city.
         </p>
       </section>
 

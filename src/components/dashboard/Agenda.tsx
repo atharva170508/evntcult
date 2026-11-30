@@ -114,15 +114,15 @@ export function Agenda({
                   : "flex flex-col items-center rounded-[10px] border border-line bg-surface py-2.5 text-ink transition-colors hover:border-violet/50"
               }
             >
-              <span className={isToday ? "tabular-nums text-[10px] uppercase text-[#1A1033]/75" : "tabular-nums text-[10px] uppercase text-ink-muted"}>
+              <span className={isToday ? "text-[13px] text-[#D9D2FF]" : "text-[13px] text-ink-muted"}>
                 {fmtDate(d, { weekday: "short" })}
               </span>
               <span className="mt-1 font-display text-[24px] leading-none tabular-nums">
                 {fmtDate(d, { day: "numeric" })}
               </span>
               <span className="mt-1.5 flex h-1.5 items-center gap-1" aria-hidden>
-                {hasMine && <span className={isToday ? "size-1.5 rounded-full bg-[#1A1033]" : "size-1.5 rounded-full bg-violet"} />}
-                {hasOther && <span className={isToday ? "size-1.5 rounded-full bg-[#1A1033]/45" : "size-1.5 rounded-full bg-ink-muted"} />}
+                {hasMine && <span className={isToday ? "size-1.5 rounded-full bg-mint" : "size-1.5 rounded-full bg-violet"} />}
+                {hasOther && <span className={isToday ? "size-1.5 rounded-full bg-white/60" : "size-1.5 rounded-full bg-mint"} />}
               </span>
             </Link>
           );
@@ -153,8 +153,8 @@ export function Agenda({
         <ol className="mt-3">
           {rows.map((r, i) =>
             r.kind === "empty" ? (
-              <li key={i} className="grid gap-x-6 border-b border-line py-3.5 text-[13.5px] font-light text-ink-muted sm:grid-cols-[110px_minmax(0,1fr)]">
-                <span className="tabular-nums text-[11px] uppercase">
+              <li key={i} className="grid gap-x-6 border-b border-line py-3.5 text-[14px] text-ink-muted sm:grid-cols-[110px_minmax(0,1fr)]">
+                <span className="tabular-nums">
                   {istYmd(r.from) === istYmd(r.to) ? label(r.from) : `${short(r.from)} / ${short(r.to)}`}
                 </span>
                 <span>Open</span>

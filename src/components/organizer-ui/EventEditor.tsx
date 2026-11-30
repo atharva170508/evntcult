@@ -105,7 +105,7 @@ const CAT_GLOW: Record<string, string> = {
 
 const QUICK_STARTERS = [
   { label: "Hackathon", title: "Hack Night '26", category: "TECH", durationMinutes: 360, tagline: "Build, ship, and demo before sunrise.", capacity: "120" },
-  { label: "Fest Night", title: "Sunset Sessions", category: "PARTY", durationMinutes: 240, tagline: "Live DJ set, lights, and campus night energy.", capacity: "300" },
+  { label: "Party Night", title: "Sunset Sessions", category: "PARTY", durationMinutes: 240, tagline: "Live DJ set, lights, and late-night energy.", capacity: "300" },
   { label: "Box Cricket", title: "Box Cricket League", category: "SPORTS", durationMinutes: 240, tagline: "6-a-side floodlit turf tournament.", capacity: "96" },
   { label: "Workshop", title: "Design in 90 Mins", category: "WORKSHOP", durationMinutes: 120, tagline: "Hands-on studio session with certificate.", capacity: "60" },
   { label: "Open Mic", title: "Courtyard Open Mic", category: "CULTURAL", durationMinutes: 180, tagline: "Poetry, stand-up, and acoustic sets.", capacity: "150" },
@@ -229,7 +229,7 @@ export function EventEditor({ initial, host, today, lastVenue, defaultUpi, place
   const errors = {
     title: blocked.title ?? (touched.title && !f.title.trim() ? "Give your event a name." : null),
     price: touched.price && f.paid && !(pricePaise > 0) ? "Enter a ticket price above ₹0." : null,
-    upi: touched.upi && f.paid && (!upi || !isValidUpi(upi)) ? "Enter a valid UPI ID, like club@okaxis." : null,
+    upi: touched.upi && f.paid && (!upi || !isValidUpi(upi)) ? "Enter a valid UPI ID, like name@okaxis." : null,
     capacity:
       touched.capacity && f.capacity !== "" && !(Number(f.capacity) > 0)
         ? "Capacity must be 1 or more, or blank for unlimited."
@@ -572,7 +572,7 @@ export function EventEditor({ initial, host, today, lastVenue, defaultUpi, place
         }}
       >
       <div className="mx-auto max-w-[1160px] px-gutter pb-20 pt-6 md:pt-10">
-        {/* 1-tap campus starters for brand-new events */}
+        {/* 1-tap starters for brand-new events */}
         {!initial && !f.title.trim() && (
           <div className="mb-6 flex flex-wrap items-center gap-2">
             <span className="mr-1 text-[13px] font-semibold text-ink-muted">Start fast:</span>
@@ -815,7 +815,7 @@ export function EventEditor({ initial, host, today, lastVenue, defaultUpi, place
                     </div>
                     <div>
                       <label htmlFor="ev-upi" className="text-[12.5px] font-semibold text-ink-muted">
-                        Club UPI ID
+                        Your UPI ID
                       </label>
                       <input
                         id="ev-upi"

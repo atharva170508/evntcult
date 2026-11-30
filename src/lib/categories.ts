@@ -87,7 +87,7 @@ const TEAM: PresetQuestion = {
 export const KINDS: Record<KindKey, Kind> = {
   hackathon: {
     key: "hackathon",
-    name: "Hackathon or tech fest",
+    name: "Hackathon or tech meetup",
     blurb: "Teams, tracks and the logistics of an overnight build.",
     fields: [
       {

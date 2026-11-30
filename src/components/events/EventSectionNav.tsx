@@ -63,7 +63,7 @@ export function EventSectionNav({ sections }: { sections: { id: string; label: s
   if (sections.length < 3) return null;
   return (
     <nav ref={nav} aria-label="On this page" className="sticky top-[calc(var(--header-h)+8px)] z-20 -mx-1 mt-8 px-1 py-2">
-      <div className="ui-seg-scroll w-fit max-w-full rounded-[16px] bg-canvas/85 shadow-[0_10px_28px_-14px_rgba(60,40,10,0.4)] backdrop-blur-xl">
+      <div className="ui-seg-scroll w-fit max-w-full rounded-full border border-line bg-canvas">
         <div ref={wrap} className="ui-seg">
           {pill && <span className="ui-seg-pill" style={{ transform: `translateX(${pill.x}px)`, width: pill.w }} aria-hidden />}
           {sections.map((s) => (

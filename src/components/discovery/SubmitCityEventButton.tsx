@@ -128,7 +128,7 @@ export function SubmitCityEventButton({ citySlug, cityName }: { citySlug: string
                   </div>
                   <div>
                     <label htmlFor="sub-note" className="block text-[13.5px] font-semibold text-ink">
-                      Short note <span className="font-normal text-ink-muted">(date, venue, club)</span>
+                      Short note <span className="font-normal text-ink-muted">(date, venue, host)</span>
                     </label>
                     <textarea
                       id="sub-note"

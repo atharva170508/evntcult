@@ -125,11 +125,11 @@ export function SiteHeader({
                 <Search className="size-[18px]" aria-hidden />
               </button>
             )}
-            <div className="hidden items-center gap-2 md:flex">
+            <div className="hidden shrink-0 items-center gap-2 md:flex">
               {viewer && <NotificationBell />}
               {!viewer ? (
                 <>
-                  <Link href="/signin" className="rounded-full px-3.5 py-2 text-[14px] font-medium text-ink-2 hover:text-ink">
+                  <Link href="/signin" className="whitespace-nowrap rounded-full px-3.5 py-2 text-[14px] font-medium text-ink-2 hover:text-ink">
                     Log in
                   </Link>
                   <Link href="/signin?mode=signup" className={pill}>

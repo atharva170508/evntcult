@@ -7,7 +7,6 @@ import { organizerEvents, type HomeEvent } from "@/lib/data/organizer-events";
 import { MISSING_LABEL, istTime, missingForPublish, ticketDate } from "@/lib/organizer/shared";
 import { ArrowRight, CalendarDays, CalendarPlus, Plus, ScanLine } from "lucide-react";
 import { DuplicateButton } from "@/components/organizer-ui/EventActions";
-import { EventArt } from "@/components/ui/EventArt";
 import { Chip } from "@/components/ui/Chip";
 import { Meter } from "@/components/ui/Meter";
 import { LinkButton, buttonClass } from "@/components/ui/Button";
@@ -16,20 +15,15 @@ import { DeleteDraftButton } from "@/components/organizer-ui/DeleteDraftButton";
 export const metadata: Metadata = { title: "Your events" };
 export const dynamic = "force-dynamic";
 
-const CAT_ACCENT: Record<string, string> = { PARTY: "violet", CULTURAL: "pink", TECH: "blue", GAMING: "teal", SPORTS: "orange", WORKSHOP: "green", TALK: "red" };
-
 function EventRow({ e, draft }: { e: HomeEvent; draft?: boolean }) {
   const missing = draft ? missingForPublish(e).map((m) => MISSING_LABEL[m]) : [];
   const start = new Date(e.starts_at);
   const live = !draft && +start <= Date.now() && Date.parse(e.ends_at) > Date.now();
   return (
     <li className="group grid grid-cols-[56px_minmax(0,1fr)_auto] items-center gap-4 border-t border-line/70 px-4 py-3.5 first:border-t-0 sm:px-5 md:grid-cols-[56px_minmax(0,1fr)_200px_140px_auto]">
-      <div className="relative isolate grid h-14 w-14 place-items-center overflow-hidden rounded-xl text-center text-white">
-        <EventArt accent={CAT_ACCENT[e.category ?? ""] ?? "blue"} seed={e.id} scrim={false} flat />
-        <div className="relative leading-none">
-          <div className="text-[12.5px] ">{ticketDate(e.starts_at).split(" ")[2]}</div>
-          <div className="mt-0.5 text-[19px] font-semibold tabular-nums">{ticketDate(e.starts_at).split(" ")[1]}</div>
-        </div>
+      <div className="w-14 overflow-hidden rounded-[12px] border border-line bg-surface text-center leading-none">
+        <div className="bg-violet py-1 text-[12px] font-medium text-white">{ticketDate(e.starts_at).split(" ")[2]}</div>
+        <div className="py-1.5 font-display text-[22px] tabular-nums text-ink">{ticketDate(e.starts_at).split(" ")[1]}</div>
       </div>
       <div className="min-w-0">
         <Link href={draft ? `/organizer/events/${e.id}` : `/organizer/events/${e.id}/manage`} className="block truncate text-[15px] font-semibold tracking-[-0.01em] hover:underline hover:decoration-line-strong hover:underline-offset-4">

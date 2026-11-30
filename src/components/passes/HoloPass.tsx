@@ -1144,7 +1144,6 @@ function LiveProof({ accent }: { accent: string }) {
       </div>
       <p className="mt-2 flex items-center justify-center gap-2 text-[12.5px] font-semibold text-ink-2">
         <span className="relative flex size-2">
-          <span className="absolute inline-flex size-full animate-ping rounded-full opacity-60" style={{ background: accent }} />
           <span className="relative inline-flex size-2 rounded-full" style={{ background: accent }} />
         </span>
         Live pass

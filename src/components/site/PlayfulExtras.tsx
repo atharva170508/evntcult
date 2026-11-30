@@ -8,7 +8,7 @@ const AWAY_TITLES = [
   "Your pass is getting cold...",
   "Come back, the DJ just started",
   "Psst, don't miss the afterparty",
-  "1 unread campus plan",
+  "1 unread weekend plan",
 ];
 
 const STUBS = [
